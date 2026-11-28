@@ -328,6 +328,16 @@
       "year": 1986,
       "lead": "Dubbelval på höjden av Japans ekonomiska boom kring järnvägsprivatisering, skatter och försvar.",
       "description": "Premiärminister Yasuhiro Nakasone utlyser ett oväntat dubbelval till både under- och överhuset. Valstriden står mellan LDP:s linje för styckning av statsjärnvägen, avreglering och stärkt försvar och oppositionens försvar för fredsgrundlagen, fackliga rättigheter och motstånd mot ny konsumtionsskatt."
+    },
+    {
+      "id": "fr-1848",
+      "category": "Europeiska val",
+      "active": true,
+      "file": "election-fr-1848-se.json",
+      "title": "Valet till konstituerande nationalförsamlingen i Frankrike 1848",
+      "year": 1848,
+      "lead": "Allmän manlig rösträtt och kampen om den nya franska republikens själ.",
+      "description": "Efter februarirevolutionen 1848 skulle en folkvald nationalförsamling skriva Frankrikes nya grundlag. Striden stod mellan rätt till arbete, nationalverkstäder, kyrkans skolinflytande och presidentmaktens utformning."
     }
   ]
 }
