@@ -1,0 +1,286 @@
+{
+  "id": "cl-1970",
+  "title": "Presidentvalet i Chile 1970",
+  "year": 1970,
+  "country": "Chile",
+  "electionResults": {
+    "seatsTotal": 200,
+    "summary": "Presidentvalet den 4 september 1970 var en jämn trefrontskamp mellan vänsterkoalitionen Unidad Populars kandidat Salvador Allende (36,6 procent), den oberoende högerkandidaten Jorge Alessandri (35,3 procent) och kristdemokraten Radomiro Tomic (28,1 procent). Eftersom ingen kandidat uppnådde egen majoritet i folkvalet avgjordes valet den 24 oktober 1970 i en gemensam omröstning i Chiles kongress (200 ledamöter), där Salvador Allende valdes till president med 153 röster mot 35 för Jorge Alessandri efter att ha undertecknat ett konstitutionellt garantipaket med Kristdemokraterna.",
+    "government": {
+      "type": "Minoritetsregering (Unidad Popular-koalitionen under president Salvador Allende)",
+      "primeMinister": "Salvador Allende (President, Socialistpartiet / Unidad Popular)",
+      "rulingParties": [
+        "Unidad Popular (Socialistpartiet, Kommunistpartiet, Radikala partiet m.fl.)"
+      ],
+      "supportParties": [],
+      "opposition": [
+        "Nationella partiet (Partido Nacional)",
+        "Kristdemokratiska partiet (PDC)"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "up",
+      "name": "Unidad Popular (Salvador Allende)",
+      "shortName": "Unidad Popular (Allende)",
+      "color": "#CC0000",
+      "seats": 153,
+      "seatChange": 153,
+      "votePercentage": 36.6,
+      "description": "Bred vänsterkoalition bestående av Socialistpartiet, Kommunistpartiet, Radikala partiet och mindre vänstergrupper under Salvador Allende. Förespråkade en parlamentarisk väg till socialism med fullständigt förstatligande av koppargruvorna och strategiska storföretag, avgiftsfri nationell hälsovård, statlig varu- och priskontroll, storskaliga bostadsprogram och alliansfri utrikespolitik.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 2,
+        "Q6": 2,
+        "Q7": -2,
+        "Q8": 2,
+        "Q9": 2,
+        "Q10": -1,
+        "Q11": 2,
+        "Q12": -1,
+        "Q13": 2,
+        "Q14": 1,
+        "Q15": 2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "pn",
+      "name": "Oberoende / Nationella partiet (Jorge Alessandri)",
+      "shortName": "Högern / PN (Alessandri)",
+      "color": "#0033A0",
+      "seats": 35,
+      "seatChange": 35,
+      "votePercentage": 35.3,
+      "description": "Konservativt-liberalt högerblock kring den tidigare presidenten Jorge Alessandri och Partido Nacional. Värnade privat äganderätt, fri marknadsekonomi och begränsad statsmakt, krävde skärpt lag och ordning mot mark- och fabriksockupationer samt nära ekonomiska och säkerhetspolitiska band till västvärlden.",
+      "answers": {
+        "Q1": -2,
+        "Q2": -2,
+        "Q3": -2,
+        "Q4": -2,
+        "Q5": -1,
+        "Q6": -1,
+        "Q7": 2,
+        "Q8": 0,
+        "Q9": -2,
+        "Q10": -2,
+        "Q11": -2,
+        "Q12": 2,
+        "Q13": -1,
+        "Q14": -2,
+        "Q15": -1,
+        "Q16": -1
+      }
+    },
+    {
+      "id": "pdc",
+      "name": "Kristdemokratiska partiet (Radomiro Tomic)",
+      "shortName": "Kristdemokraterna (Tomic)",
+      "color": "#007A33",
+      "seats": 0,
+      "seatChange": 0,
+      "votePercentage": 28.1,
+      "description": "Center-vänsterorienterat kristdemokratiskt reformparti under Radomiro Tomic. Förespråkade en kommunitär tredje väg med chilenisering av koppargruvorna, arbetarägda kooperativ och vinstdelning i privata bolag, sociala bostads- och hälsoreformer samt strikta konstitutionella garantier för medier, fack och universitet.",
+      "answers": {
+        "Q1": 0,
+        "Q2": 1,
+        "Q3": -2,
+        "Q4": 1,
+        "Q5": 1,
+        "Q6": 2,
+        "Q7": 1,
+        "Q8": 2,
+        "Q9": -1,
+        "Q10": 2,
+        "Q11": 0,
+        "Q12": 2,
+        "Q13": 1,
+        "Q14": -2,
+        "Q15": 1,
+        "Q16": 0
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Industripolitik & Ägande",
+      "title": "Statligt övertagande av strategiska storföretag (Área de Propiedad Social)",
+      "statement": "Staten bör ta över ägandet i landets 90 största strategiska industriföretag inom textil, cement, stål, fiske och livsmedel och driva dem med arbetarstyrelser.",
+      "context": "En central del av Unidad Populars ekonomiska program var att bygga upp en samhällsägd sektor av nyckelindustrier för att bryta privata monopol och styra investeringar.",
+      "pro": "Samhälleligt ägande av basindustrier ger löntagarna inflytande och gör det möjligt att planera produktionen efter folkets behov snarare än privat vinst.",
+      "con": "Omfattande förstatliganden skrämmer bort investerare, skapar ineffektiv byråkrati och hotar äganderätten i hela näringslivet.",
+      "outcome": "Under åren 1971–1973 togs hundratals företag över av staten genom uppköp och äldre undantagslagar, vilket ledde till hård konflikt med kongressen."
+    },
+    {
+      "id": "Q2",
+      "quick": true,
+      "category": "Naturresurser & Gruvor",
+      "title": "Fullständigt förstatligande av koppargruvorna utan skadestånd för övervinster",
+      "statement": "Staten bör ta över 100 procent av de stora koppargruvorna från amerikanska bolag och räkna av deras historiska \"övervinster\" mot eventuellt skadestånd.",
+      "context": "Koppar stod för merparten av Chiles exportintäkter och de största gruvorna ägdes fortfarande helt eller delvis av utländska bolag trots tidigare steg mot delstatligt ägande.",
+      "pro": "Chiles viktigaste naturresurs måste tillhöra nationen fullt ut, och bolag som redan tagit ut enorma vinster bör inte få ytterligare skadestånd.",
+      "con": "Att expropriera utländska tillgångar utan full ersättning riskerar att utlösa internationella sanktioner, kreditstopp och rättstvister.",
+      "outcome": "I juli 1971 antog Chiles kongress enhälligt grundlagsändringen som förstatligade de stora koppargruvorna med avdrag för historiska övervinster."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Författning & Kongress",
+      "title": "Enkammarig \"Folkets församling\" (Asamblea del Pueblo)",
+      "statement": "Chiles traditionella deputeradekammare och senat bör avskaffas och ersättas av en enda folkvald kammare som utser domare i Högsta domstolen och kan avsätta ministrar direkt.",
+      "context": "Unidad Popular föreslog en genomgripande författningsreform för att ersätta tvåkammarkongressen med en enda folklig församling med utökade befogenheter.",
+      "pro": "En enkammarig församling speglar folkviljan snabbare och bryter blockeringar från konservativa institutioner.",
+      "con": "Att samla lagstiftande makt och kontroll över domstolarna i en enda kammare raserar maktdelningen och hotar rättsstaten.",
+      "outcome": "Förslaget om en enkammarig folkförsamling saknade majoritet i kongressen och genomfördes aldrig."
+    },
+    {
+      "id": "Q4",
+      "quick": false,
+      "category": "Dryckeskultur & Vardag",
+      "title": "Statlig vino popular och folkpilsner till låga priser",
+      "statement": "Staten bör låta statliga vingårdar och bryggerier producera ett billigt, standardiserat vardagsvin (vino popular) och öl för arbetarklassen istället för att låta privata vingårdar sätta priserna.",
+      "context": "Priset på basvaror och drycker var en återkommande vardagsfråga i Chile, samtidigt som vinproduktionen dominerades av större privata vingårdar.",
+      "pro": "Prisvärda och kvalitetskontrollerade vardagsdrycker motverkar ockerpriser och gagnar vanliga hushåll.",
+      "con": "Staten bör inte lägga skattemedel på att tillverka och subventionera alkoholdrycker i konkurrens med privata producenter.",
+      "outcome": "Under tidigt 1970-tal lanserades statligt distribuerat vardagsvin som en symbolisk välfärds- och prisåtgärd."
+    },
+    {
+      "id": "Q5",
+      "quick": true,
+      "category": "Musik & Folkkultur",
+      "title": "Stöd till Nueva Canción Chilena framför importerad pop",
+      "statement": "Statliga medier och kulturanslag bör prioritera inhemsk folkmusik och andinsk/traditionell musik framför importerad amerikansk pop och schlager.",
+      "context": "Musikströmningen Nueva Canción Chilena kombinerade traditionella andinska instrument med samhällsengagerade texter och utmanade den kommersiella musikmarknaden.",
+      "pro": "Stöd till inhemsk folkmusik stärker den kulturella identiteten och lyfter fram Chiles egna artister och traditioner.",
+      "con": "Kulturliv och musikprogram bör styras av publikens fria val och konstnärlig bredd snarare än politiska prioriteringar.",
+      "outcome": "Nueva Canción Chilena fick stort genomslag i kulturliv och offentliga medier under perioden 1970–1973."
+    },
+    {
+      "id": "Q6",
+      "quick": false,
+      "category": "Hälso- & Sjukvård",
+      "title": "Avgiftsfri nationell hälsovård och kliniker i poblaciones",
+      "statement": "Den separata sjukförsäkringen för tjänstemän och arbetare bör slås samman till en enhetlig, avgiftsfri offentlig sjukvård med lokala vårdcentraler i storstädernas kåkstäder.",
+      "context": "Sjukvårdssystemet i Chile var uppdelat mellan olika yrkeskategorier och privata alternativ, samtidigt som inflyttningen till storstäderna skapade stora vårdbehov i förorterna.",
+      "pro": "En sammanhållen och avgiftsfri vård ger alla medborgare lika tillgång till läkare och förebyggande hälsovård oavsett inkomst.",
+      "con": "En snabb sammanslagning riskerar att överbelasta det offentliga vårdsystemet och försämra kvaliteten för befintliga försäkringstagare.",
+      "outcome": "Lokala hälsokliniker byggdes ut i förorterna, medan en fullständig sammanslagning av försäkringssystemen bromsades av läkarstrejker och budgetkris."
+    },
+    {
+      "id": "Q7",
+      "quick": true,
+      "category": "Rättsordning & Äganderätt",
+      "title": "Hårda polisiära insatser mot olagliga mark- och fabriksockupationer (tomas)",
+      "statement": "Polisen (Carabineros) bör ges uttryckliga order att omedelbart utrymma jordbruksfastigheter, bostadsmark och fabriker som ockuperas utan domstolsbeslut.",
+      "context": "Inför valet 1970 ökade antalet ockupationer (tomas) av jordbruksmark, bostadstomter och industrier som påtryckningsmedel för snabbare reformer.",
+      "pro": "Utan respekt för lagliga domstolsbeslut och äganderätt riskerar samhället att glida in i rättsosäkerhet och socialt kaos.",
+      "con": "Hårda polisinsatser mot fattiga lantarbetare och bostadslösa förvärrar sociala konflikter som måste lösas genom reformer.",
+      "outcome": "Efter valet 1970 undvek regeringen i stor utsträckning polisiära vräkningar vid ockupationer, vilket utlöste skarp kritik från oppositionen."
+    },
+    {
+      "id": "Q8",
+      "quick": false,
+      "category": "Bostäder & Stadsbyggnad",
+      "title": "Storskaligt statligt bostadsprogram för kåkstäderna (callampas)",
+      "statement": "Staten bör bygga hundratusentals nya subventionerade arbetarbostäder och ge invånarna i de provisoriska tält- och plåtlägren i Santiago fasta tomter med vatten och el.",
+      "context": "Snabb urbanisering hade lett till att hundratusentals människor bodde i provisoriska bosättningar (callampas) runt Santiago utan grundläggande infrastruktur.",
+      "pro": "Trygga bostäder med vatten och elektricitet är en grundläggande mänsklig rättighet och avgörande för folkhälsan.",
+      "con": "Ett alltför stort offentligt byggprogram driver upp budgetunderskottet och inflationen om finansieringen inte är säkrad.",
+      "outcome": "Bostadsbyggandet och utdelningen av tomter utökades kraftigt under 1971 innan materialbrist och inflation bromsade takten."
+    },
+    {
+      "id": "Q9",
+      "quick": true,
+      "category": "Varuförsörjning & Priser",
+      "title": "Statliga kvartersnämnder för pris- och varukontroll (JAP)",
+      "statement": "Lokala medborgarnämnder bör ges befogenhet att övervaka butikspriser, motverka hamstring och fördela basvaror i bostadsområdena.",
+      "context": "Frågan om hur prisstegringar, varubrist och svartabörshandel skulle bekämpas var central i debatten mellan statlig priskontroll och fri prisbildning.",
+      "pro": "Kvartersnämnder gör det möjligt för vanliga hushåll att stoppa hamstring och säkerställa att basvaror når fram till rättvisa priser.",
+      "con": "Lokala priskontrollnämnder skapar politisk godtycklighet, gynnar regeringstrogna och förvärrar varubristen.",
+      "outcome": "Försörjnings- och prisnämnder (JAP) infördes från 1971 och blev en av de mest omstridda institutionerna i det chilenska samhället."
+    },
+    {
+      "id": "Q10",
+      "quick": false,
+      "category": "Företagsdemokrati & Vinst",
+      "title": "Arbetarägda kooperativ och vinstdelning i privata bolag",
+      "statement": "Istället för att förstatliga industrin bör lagstiftningen tvinga större privata företag att dela vinsten med de anställda och låta personalen välja representanter i bolagsstyrelserna.",
+      "context": "Kristdemokraterna förespråkade en kommunitär reformmodell som alternativ till både ren privatkapitalism och statligt ägande.",
+      "pro": "Vinstdelning och styrelserepresentation förenar privat initiativkraft med verkligt medbestämmande för de anställda.",
+      "con": "Tvångsmässig vinstdelning och styrelseplatser inskränker ägarnas beslutanderätt utan att skapa en sammanhållen samhällsplanering.",
+      "outcome": "Modellen fick begränsat genomslag på nationell nivå när politiken polariserades mellan förstatligande och privat ägande."
+    },
+    {
+      "id": "Q11",
+      "quick": true,
+      "category": "Försvar & Utrikesallianser",
+      "title": "Uppsägning av militära biståndsavtal med USA och interamerikanska pakten",
+      "statement": "Chile bör avsluta det militära samarbetet med Pentagon och sluta ta emot amerikansk militärutbildning i Panamakanalzonen.",
+      "context": "Under kalla kriget hade Chile nära militära band och utbildningsavtal med USA, vilket kritiserades av vänstern som ett hot mot landets självständighet.",
+      "pro": "En verkligt alliansfri utrikespolitik kräver att Chile frigör sig från amerikanskt militärt inflytande i Latinamerika.",
+      "con": "Att bryta det militära samarbetet med USA försvagar försvarets utrustning och försämrar relationerna med västvärlden.",
+      "outcome": "Allendes regering intog en alliansfri utrikeslinje men behöll av hänsyn till militären vissa befintliga materiel- och utbildningskontakter."
+    },
+    {
+      "id": "Q12",
+      "quick": false,
+      "category": "Fri- & Rättigheter",
+      "title": "Konstitutionellt garantipaket för fristående medier, fack och universitet",
+      "statement": "Grundlagen bör uttryckligen förbjuda statligt monopol på tidningspapper, radio och television samt skydda oberoende fackföreningar och universitet från statlig styrning.",
+      "context": "Inför kongressens presidentval i oktober 1970 krävde Kristdemokraterna ett särskilt konstitutionellt garantipaket (Estatuto de Garantías Constitucionales) för att stödja Allende.",
+      "pro": "Tydliga grundlagsgarantier är nödvändiga för att säkerställa pressfrihet, facklig pluralism och akademisk frihet under en socialistisk regering.",
+      "con": "Särskilda tilläggsvillkor uttrycker misstro mot folkviljan och kan användas för att begränsa regeringens reformutrymme.",
+      "outcome": "Garantipaketet antogs av kongressen i oktober 1970 och blev avgörande för att Kristdemokraterna skulle rösta fram Allende."
+    },
+    {
+      "id": "Q13",
+      "quick": true,
+      "category": "Fotboll & Publikkultur",
+      "title": "Subventionerade \"folkläktare\" på Estadio Nacional",
+      "statement": "Staten och fotbollsförbundet bör införa billiga eller subventionerade \"folkläktare\" och sänkta biljettpriser till de stora matcherna i Santiago så att arbetarfamiljer har råd att gå.",
+      "context": "Fotbollen var Chiles största folknöje, men stigande biljettpriser gjorde det svårare för låginkomsttagare att se de stora klubb- och landskamperna på plats.",
+      "pro": "Idrott och stora fotbollsevenemang bör vara tillgängliga för hela folket, inte bara för dem som har råd med dyra biljetter.",
+      "con": "Fotbollsklubbarnas ekonomi och arenadrift måste bära sina egna kostnader utan att subventioneras med skattemedel.",
+      "outcome": "Satsningar på breddidrott och subventionerade biljettkvoter genomfördes periodvis under tidigt 1970-tal."
+    },
+    {
+      "id": "Q14",
+      "quick": false,
+      "category": "Reproduktiv Hälsa & Lag",
+      "title": "Uppluckrat abortförbud och avgiftsfria preventivmedel i vården",
+      "statement": "Den strikta strafflagen mot avbrytande av havandeskap bör mjukas upp av medicinska och sociala skäl, och familjeplanering göras avgiftsfri på alla vårdcentraler.",
+      "context": "Osäkra illegala aborter utgjorde ett allvarligt hälsoproblem för fattiga kvinnor i Chile, samtidigt som katolska kyrkan och konservativa försvarade den strikta lagstiftningen.",
+      "pro": "Tillgång till familjeplanering och lagliga medicinska ingrepp räddar kvinnors liv och minskar social ojämlikhet i vården.",
+      "con": "Att lätta på abortförbudet strider mot skyddet för det ofödda livet och djupt förankrade moraliska värderingar i samhället.",
+      "outcome": "Familjeplanering byggdes ut inom mödravården, men strafflagens abortförbud ändrades inte under perioden."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Skatter & Statsfinansiering",
+      "title": "Förmögenhets- och lyxskatt för att finansiera reformer utan sedelpressar",
+      "statement": "Statsbudgeten bör balanseras genom en kraftigt höjd skatt på stora förmögenheter, herrgårdar och lyxvaror istället för att täcka underskott med nya lån från centralbanken.",
+      "context": "Chile plågades av kronisk inflation och stora budgetunderskott, och frågan om hur nya sociala reformer skulle finansieras stod i centrum för den ekonomiska debatten.",
+      "pro": "Skatt på stora förmögenheter och lyxkonsumtion fördelar bördorna rättvist och motverkar inflationsdrivande sedelpressfinansiering.",
+      "con": "Kraftigt höjda förmögenhetsskatter hämmar sparande och investeringar och kan leda till kapitalflykt ur landet.",
+      "outcome": "Skattehöjningar lades fram men bromsades delvis i kongressen, medan växande budgetunderskott bidrog till kraftig inflation 1972–1973."
+    },
+    {
+      "id": "Q16",
+      "quick": false,
+      "category": "Medieetik & Jämställdhet",
+      "title": "Avskaffande av Miss Chile och modekungörelser i offentliga medier",
+      "statement": "Offentliga medier och kommunala evenemang bör sluta arrangera och sända skönhetstävlingar och ytliga modeuppvisningar som objektifierar kvinnor.",
+      "context": "Runt 1970 växte kritiken från kvinnoorganisationer och kulturarbetare mot kommersiella skönhetstävlingar och traditionella könsroller i medier och reklam.",
+      "pro": "Offentliga medier bör främja jämställdhet och kvinnors samhällsroll i stället för att reducera kvinnor till utseendebedömning.",
+      "con": "Skönhetstävlingar och modeprogram är harmlös folkunderhållning som inte bör förbjudas genom politiska pekpinnar.",
+      "outcome": "Debatten kring kvinnorollen i medier intensifierades, men skönhetstävlingar fortsatte att arrangeras i Chile."
+    }
+  ]
+}
