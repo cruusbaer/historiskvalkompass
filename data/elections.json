@@ -318,6 +318,16 @@
       "year": 1970,
       "lead": "Tre samhällsmodeller ställs mot varandra i ett dramatiskt chilenskt presidentval.",
       "description": "Chile går till val mellan Salvador Allendes vänsterkoalition Unidad Popular, högerkandidaten Jorge Alessandri och kristdemokraten Radomiro Tomic. Striden gäller förstatligandet av koppargruvorna och storindustrin, jordbruksreformer, rättsordning och landets väg mellan kapitalism, kristdemokratisk reformism och socialism."
+    },
+    {
+      "id": "jp-1986",
+      "category": "Internationella val",
+      "active": true,
+      "file": "election-jp-1986-se.json",
+      "title": "Parlaments- och överhusvalet i Japan 1986",
+      "year": 1986,
+      "lead": "Dubbelval på höjden av Japans ekonomiska boom kring järnvägsprivatisering, skatter och försvar.",
+      "description": "Premiärminister Yasuhiro Nakasone utlyser ett oväntat dubbelval till både under- och överhuset. Valstriden står mellan LDP:s linje för styckning av statsjärnvägen, avreglering och stärkt försvar och oppositionens försvar för fredsgrundlagen, fackliga rättigheter och motstånd mot ny konsumtionsskatt."
     }
   ]
 }
