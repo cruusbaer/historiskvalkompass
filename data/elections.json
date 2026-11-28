@@ -308,6 +308,16 @@
       "year": 1945,
       "lead": "Fredssamhällets utformning och kampen om efterkrigstidens Storbritannien.",
       "description": "När kriget i Europa var över men striderna i Stilla havet fortsatte ställdes välfärdsreformer, förstatliganden, ransoneringar och imperiets framtid i centrum."
+    },
+    {
+      "id": "cl-1970",
+      "category": "Internationella val",
+      "active": true,
+      "file": "election-cl-1970-se.json",
+      "title": "Presidentvalet i Chile 1970",
+      "year": 1970,
+      "lead": "Tre samhällsmodeller ställs mot varandra i ett dramatiskt chilenskt presidentval.",
+      "description": "Chile går till val mellan Salvador Allendes vänsterkoalition Unidad Popular, högerkandidaten Jorge Alessandri och kristdemokraten Radomiro Tomic. Striden gäller förstatligandet av koppargruvorna och storindustrin, jordbruksreformer, rättsordning och landets väg mellan kapitalism, kristdemokratisk reformism och socialism."
     }
   ]
 }
