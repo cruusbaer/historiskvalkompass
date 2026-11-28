@@ -1,0 +1,287 @@
+{
+  "id": "fr-1848",
+  "title": "Valet till konstituerande nationalförsamlingen i Frankrike 1848",
+  "year": 1848,
+  "country": "Frankrike",
+  "electionResults": {
+    "seatsTotal": 880,
+    "summary": "Valet den 23–24 april 1848 var det första nationella valet i Europas historia med allmän manlig rösträtt, där över 83 procent av de nyblivna väljarna deltog. De moderata republikanerna vann en tydlig majoritet med omkring 500 av den konstituerande nationalförsamlingens 880 mandat, medan konservativa och rojalistiska grupper i Ordningspartiet tog omkring 300 mandat och de radikala demokratiska socialisterna omkring 80 mandat. Resultatet banade väg för en moderat-konservativ republikansk grundlag, nedläggningen av nationalverkstäderna och införande av direkt folkval av republikens president.",
+    "government": {
+      "type": "Republikansk majoritetskoalition",
+      "primeMinister": "Verkställande kommissionen (Arago / Cavaignac)",
+      "rulingParties": [
+        "Moderata republikaner"
+      ],
+      "supportParties": [
+        "Ordningspartiet"
+      ],
+      "opposition": [
+        "Demokratiska socialister"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "moderates",
+      "name": "Moderata republikaner",
+      "shortName": "Moderata rep.",
+      "color": "#0055A4",
+      "seats": 500,
+      "seatChange": 0,
+      "votePercentage": 56.8,
+      "description": "Borgerliga och liberala republikaner samlade kring tidningen Le National med profiler som Alphonse de Lamartine, François Arago och Louis-Eugène Cavaignac. Försvarade den parlamentariska republiken, allmän manlig rösträtt, enkammarsystem och äganderätten, men ville avveckla de kostsamma nationalverkstäderna och hålla ordning mot sociala omvälvningar.",
+      "answers": {
+        "Q1": -1,
+        "Q2": 1,
+        "Q3": -1,
+        "Q4": 1,
+        "Q5": 2,
+        "Q6": 2,
+        "Q7": -1,
+        "Q8": -1,
+        "Q9": -1,
+        "Q10": 0,
+        "Q11": 1,
+        "Q12": -1,
+        "Q13": 0,
+        "Q14": -2,
+        "Q15": 2,
+        "Q16": 1
+      }
+    },
+    {
+      "id": "parti-ordre",
+      "name": "Ordningspartiet",
+      "shortName": "Ordningspartiet",
+      "color": "#1D3557",
+      "seats": 300,
+      "seatChange": 0,
+      "votePercentage": 34.1,
+      "description": "Konservativa godsägare, borgare och rojalister (både legitimister och orleanister) som samlades kring parollen om ordning, egendom, familj och religion. Accepterade republiken tills vidare, krävde att nationalverkstäderna stängdes, försvarade kyrkans frihet att driva skolor och stödde direkt folkval av presidenten.",
+      "answers": {
+        "Q1": -2,
+        "Q2": 2,
+        "Q3": -2,
+        "Q4": 2,
+        "Q5": -2,
+        "Q6": -1,
+        "Q7": 2,
+        "Q8": -2,
+        "Q9": -2,
+        "Q10": -2,
+        "Q11": -2,
+        "Q12": -2,
+        "Q13": -2,
+        "Q14": -2,
+        "Q15": -1,
+        "Q16": -2
+      }
+    },
+    {
+      "id": "democ-socs",
+      "name": "Demokratiska socialister",
+      "shortName": "Demok. socialister",
+      "color": "#E4003B",
+      "seats": 80,
+      "seatChange": 0,
+      "votePercentage": 9.1,
+      "description": "Radikala republikaner, montagnarder och tidiga socialister kring Ledru-Rollin, Louis Blanc och tidningen La Réforme. Drev krav på grundlagsfäst rätt till arbete, permanenta nationalverkstäder och arbetarkooperativ, progressiva skatter, förstatligande av järnvägar och banker samt aktivt stöd till frihetsrörelser i Europa.",
+      "answers": {
+        "Q1": 2,
+        "Q2": -2,
+        "Q3": 2,
+        "Q4": -1,
+        "Q5": 2,
+        "Q6": 2,
+        "Q7": -2,
+        "Q8": 2,
+        "Q9": 2,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 1,
+        "Q15": 1,
+        "Q16": 2
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Arbete & Socialpolitik",
+      "title": "Grundlagsfäst rätt till arbete",
+      "statement": "Den nya republikanska författningen bör slå fast att varje medborgare har en lagstadgad rätt till arbete och att staten är skyldig att ordna sysselsättning åt alla arbetslösa.",
+      "context": "Under februarirevolutionen 1848 hade den provisoriska regeringen utfärdat ett dekret som lovade arbete åt alla medborgare, vilket ledde till intensiv debatt om huruvida detta skulle skrivas in som en juridisk rättighet i grundlagen.",
+      "pro": "Utan tryggad försörjning och rätt till arbete blir politisk frihet och rösträtt tomma ord för fattiga arbetare.",
+      "con": "En grundlagsfäst rätt till arbete tvingar staten att ständigt driva dyra nödarbeten och undergräver fri företagsamhet och sunda statsfinanser.",
+      "outcome": "I grundlagsdebatten hösten 1848 röstades kravet på en juridisk rätt till arbete ned och ersattes med en mer allmän formulering om samhällets moraliska ansvar att hjälpa behövande."
+    },
+    {
+      "id": "Q2",
+      "quick": false,
+      "category": "Statsfinanser & Välfärd",
+      "title": "Avveckling av de statliga nationalverkstäderna",
+      "statement": "De statligt finansierade nationalverkstäderna i Paris och andra städer bör avvecklas så snart som möjligt eftersom de belastar statskassan och snedvrider arbetsmarknaden.",
+      "context": "För att möta den akuta arbetslösheten våren 1848 hade regeringen upprättat nationalverkstäder (ateliers nationaux), där över 100 000 män i Paris fick daglön för enklare mark- och anläggningsarbeten finansierade med höjda skatter.",
+      "pro": "Nationalverkstäderna dränerar statsbudgeten, retar upp skattebetalande bönder och samlar tiotusentals sysslolösa arbetare i huvudstaden.",
+      "con": "Att stänga verkstäderna utan att erbjuda andra jobb kastar tiotusentals familjer rakt ut i svält och bryter revolutionens löften.",
+      "outcome": "I juni 1848 beslutade nationalförsamlingen att stänga nationalverkstäderna, vilket utlöste det blodiga Juniupproret i Paris."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Skatter & Rättvisa",
+      "title": "Införande av progressiv inkomst- och arvsskatt",
+      "statement": "Skattesystemet bör reformeras så att tunga konsumtionsskatter på basvaror ersätts med en progressiv skatt på höga inkomster, lyx och stora arv.",
+      "context": "Frankrikes statsintäkter vilade till stor del på indirekta skatter på salt, drycker och livsmedel samt en proportionell fastighetsskatt, vilket drabbade låginkomsttagare hårdast.",
+      "pro": "Skatt ska betalas efter bärkraft så att förmögna bär ett större ansvar och vardagsvaror blir billigare för vanligt folk.",
+      "con": "Progressiv beskattning fungerar som en bestraffning av sparsamhet och flit och riskerar att leda till kapitalflykt och konfiskering av egendom.",
+      "outcome": "Förslagen om progressiv inkomst- och arvsskatt avvisades av nationalförsamlingens majoritet under 1848."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Konstitution & Statsskick",
+      "title": "Direkt folkval av republikens president",
+      "statement": "Republikens president bör väljas direkt av hela folket genom allmän rösträtt snarare än att utses av nationalförsamlingen.",
+      "context": "När den nya konstitutionen skulle utformas stod en central strid om hur den verkställande makten skulle legitimeras och hur stark presidenten skulle vara gentemot parlamentet.",
+      "pro": "I en demokrati med allmän rösträtt bör statsöverhuvudet hämta sitt mandat direkt från väljarna och inte genom politiskt rävspel i församlingen.",
+      "con": "En folkvald president med egen legitimitet kan frestas att utmana parlamentet och bana väg för en ny kejsare eller diktator.",
+      "outcome": "Nationalförsamlingen beslutade om direkt folkval av presidenten, och i december 1848 vann Louis-Napoléon Bonaparte stort."
+    },
+    {
+      "id": "Q5",
+      "quick": false,
+      "category": "Parlament & Maktfördelning",
+      "title": "Enkammarsystem framför tvåkammarsystem",
+      "statement": "Republikens lagstiftande makt bör samlas i en enda folkvald kammare utan ett konservativt överhus eller senat som kan bromsa reformer.",
+      "context": "Under julimonarkin hade en kammare av ärftliga och utnämnda pärer fungerat som motvikt till den folkvalda deputeradekammaren, vilket många republikaner såg som ett odemokratiskt hinder.",
+      "pro": "Folkviljan är odelbar och ska uttryckas direkt genom en enda folkvald församling utan aristokratiska bromsklossar.",
+      "con": "Utan en andra kammare saknas en nykter granskning och konstitutionell motvikt mot förhastade beslut och tillfälliga stämningar.",
+      "outcome": "Konstitutionen i november 1848 införde ett enkammarsystem med en lagstiftande nationalförsamling på 750 ledamöter."
+    },
+    {
+      "id": "Q6",
+      "quick": true,
+      "category": "Symboler & Offentlighet",
+      "title": "Bevarande av Frihetsträden på torg och gator",
+      "statement": "Städer och kommuner bör bevara och vårda de nyplanterade frihetsträden på offentliga platser som levande symboler för republiken.",
+      "context": "Under veckorna efter februarirevolutionen planterades tusentals popplar och ekar (arbres de la liberté) på torg och gator över hela Frankrike under festliga ceremonier.",
+      "pro": "Frihetsträden förenar medborgarna kring republikens ideal om frihet, jämlikhet och broderskap i varje by och stadsdel.",
+      "con": "Många träd har planterats oordnat mitt i gator och torg där de hindrar trafiken och fungerar som samlingspunkter för politisk oro.",
+      "outcome": "Frihetsträden vårdades under republikens första tid, men många höggs ned av myndigheterna under den konservativa reaktionen 1850–1852."
+    },
+    {
+      "id": "Q7",
+      "quick": true,
+      "category": "Skola & Religion",
+      "title": "Full undervisningsfrihet för katolska kyrkan",
+      "statement": "Katolska kyrkan och privata religiösa ordnar bör ha full rätt att driva skolor och läroverk utan statligt universitetsmonopol eller statlig detaljstyrning.",
+      "context": "Sedan Napoleontiden hade det statliga universitetet haft ett övergripande monopol och tillsynsansvar över högre undervisning och examen, vilket katolska grupper länge bekämpat.",
+      "pro": "Föräldrar måste ha frihet att ge sina barn en kristen och moralisk fostran utan ett sekulärt statligt skolmonopol.",
+      "con": "Ett gemensamt offentligt skolväsende är nödvändigt för att fostra upplysta medborgare och förhindra att kyrkan återtar makten över samhället.",
+      "outcome": "Efter valsegern för de konservativa genomfördes undervisningsfriheten genom Loi Falloux år 1850, som gav kyrkan stort inflytande över skolväsendet."
+    },
+    {
+      "id": "Q8",
+      "quick": true,
+      "category": "Ekonomi & Ägande",
+      "title": "Förstatligande av järnvägar, banker och försäkringsbolag",
+      "statement": "Staten bör köpa upp och förstatliga Frankrikes järnvägsnät, större banker och försäkringsbolag för att bryta finansaristokratins makt.",
+      "context": "Järnvägsutbyggnaden hade under 1840-talet präglats av spekulation och ekonomiska kriser, och många bolag stod våren 1848 nära konkurs.",
+      "pro": "Samhällsbärande infrastruktur och krediter ska styras för allmännyttan och nationens utveckling, inte för privata spekulanters vinster.",
+      "con": "Statliga uppköp i miljardklassen skulle ruinera statsfinanserna i ett läge när statens kredit redan är hårt pressad.",
+      "outcome": "Ett förslag om att förstatliga järnvägarna lades fram våren 1848 men drogs tillbaka och föll efter junidagarna."
+    },
+    {
+      "id": "Q9",
+      "quick": true,
+      "category": "Utrikespolitik & Krig",
+      "title": "Militärt stöd till frihetsrörelser i Italien, Polen och Tyskland",
+      "statement": "Frankrike bör bryta med fredsfördragen från 1815 och aktivt bistå – även militärt – de demokratiska och nationella upproren i Italien, Polen och Tyskland.",
+      "context": "Revolutionerna 1848 spred sig över stora delar av Europa, och i Paris krävde radikala klubbar och polska exilgrupper att den franska republiken skulle rycka ut till Europas folks försvar.",
+      "pro": "Den franska republiken har en historisk plikt att hjälpa förtryckta folk som reser sig mot kejsardömen och envälde.",
+      "con": "Ett militärt korståg riskerar att ena Europas stormakter mot Frankrike och utlösa ett förödande storkrig likt revolutionskrigen på 1790-talet.",
+      "outcome": "Regeringen valde försiktighet och avstod från militär intervention i Polen och norra Italien, trots stora demonstrationer i Paris i maj 1848."
+    },
+    {
+      "id": "Q10",
+      "quick": false,
+      "category": "Arbetsmarknad & Reglering",
+      "title": "Lagstadgad 10–11 timmars maximal arbetsdag",
+      "statement": "Den provisoriska regeringens dekret om en maximerad arbetsdag på 10 timmar i Paris och 11 timmar i landsorten bör behållas och skärpas i lag.",
+      "context": "I början av mars 1848 hade regeringen efter påtryckningar från arbetare infört en lagstadgad begränsning av den dagliga arbetstiden, vilket mötte starkt motstånd från många fabriksägare.",
+      "pro": "Orimligt långa arbetsdagar bryter ned arbetarnas hälsa och familjeliv; lagstadgad arbetstid är ett grundläggande socialt skydd.",
+      "con": "Stelbent lagstiftning om arbetstider fördyrar produktionen, minskar konkurrenskraften och hämmar ekonomisk återhämtning.",
+      "outcome": "Dekretet mjukades upp i september 1848 då maxgränsen höjdes till 12 timmar per dag i hela landet, men principen om lagstadgad maxarbetstid blev kvar."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Försvar & Medborgarskap",
+      "title": "Avskaffande av friköp från värnplikten",
+      "statement": "Förmögna medborgares rätt att betala en ersättare (remplacement) för att slippa sin sjuåriga militärtjänst bör avskaffas så att alla unga män tjänstgör på lika villkor.",
+      "context": "Enligt den franska värnpliktslagen lottades unga män ut till lång militärtjänst, men den som hade råd kunde betala en fattigare man att ta hans plats i armén.",
+      "pro": "I en jämlik republik ska försvarsbördan bäras lika av alla medborgare och inte kunna köpas bort med pengar.",
+      "con": "Friköpssystemet gör att unga män som behövs i familjeföretag, studier eller jordbruk kan ersättas av frivilliga yrkessoldater.",
+      "outcome": "Förslaget att avskaffa friköpet röstades ned i nationalförsamlingen hösten 1848, och systemet behölls fram till 1872."
+    },
+    {
+      "id": "Q12",
+      "quick": true,
+      "category": "Vardag & Klädkod",
+      "title": "Rätt för kvinnor att bära långbyxor offentligt",
+      "statement": "Parispolisens förordning från år 1800 – som förbjuder kvinnor att bära långbyxor offentligt utan särskilt läkarintyg eller polistillstånd – bör upphävas omedelbart.",
+      "context": "Under 1848 väckte tidiga kvinnorättsgrupper och författare som George Sand debatt om klädkoder och kvinnors rörelsefrihet i det offentliga rummet.",
+      "pro": "Praktiska kläder är en fråga om personlig frihet och rörelsefrihet i vardag och arbete utan förnedrande polistillstånd.",
+      "con": "Traditionell klädsel upprätthåller ordning och skillnaden mellan könen i det offentliga rummet.",
+      "outcome": "Förordningen upphävdes inte 1848; den blev kvar i lagboken i över två sekel och avskaffades formellt först 2013."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Näringsliv & Kooperativ",
+      "title": "Statsstöd till arbetarägda produktionskooperativ",
+      "statement": "Staten bör avsätta miljonbelopp i förmånliga krediter för att hjälpa arbetare att starta egna kooperativa verkstäder och fabriker utan privata ägare.",
+      "context": "Socialistiska tänkare som Louis Blanc förespråkade 'sociala verkstäder' där arbetarna själva ägde produktionsmedlen och delade på överskottet med initialt startkapital från staten.",
+      "pro": "Arbetarkooperativ frigör arbetarna från löneslaveri och skapar varaktiga företag där vinsten tillfaller dem som utför arbetet.",
+      "con": "Statliga subventioner till kooperativ snedvrider konkurrensen gentemot vanliga hantverkare och företagare som tar egna risker.",
+      "outcome": "Sommaren 1848 anslog nationalförsamlingen ett begränsat belopp på tre miljoner francs till arbetarföreningar, men stödet avvecklades snart."
+    },
+    {
+      "id": "Q14",
+      "quick": false,
+      "category": "Tid & Tradition",
+      "title": "Återinförande av den revolutionära kalendern",
+      "statement": "Republiken bör överge den gregorianska kalendern och återinföra 1793 års republikanska kalender med månaderna Germinal, Floréal och Thermidor samt tiodagarsveckor.",
+      "context": "Våren 1848 började vissa radikala tidningar och klubbar åter datera sina skrifter efter den första republikens revolutionskalender i protest mot kyrkliga traditioner.",
+      "pro": "En ny republikansk tidsålder bör bryta med monarkins och kyrkans tideräkning och hylla förnuftet och naturens årstider.",
+      "con": "Att byta kalender och ta bort den sjundagliga söndagsvilan skapar kaos i handel, jordbruk och vardagsliv och stöter bort majoriteten av folket.",
+      "outcome": "Den gregorianska kalendern behölls helt oförändrad och den revolutionära kalendern återinfördes aldrig."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Jordbruk & Kredit",
+      "title": "Statligt system för jordbrukskrediter",
+      "statement": "Staten bör upprätta offentliga hypoteksbanker (Crédit foncier) som ger bönder billiga lån mot säkerhet i jord för att rädda dem undan privata ockrare.",
+      "context": "Många franska småbönder var hårt skuldsatta hos privata långivare med skyhöga räntor och led svårt av kreditbristen efter revolutionen.",
+      "pro": "Billiga och trygga jordbrukskrediter gör att bönderna kan modernisera sina gårdar och slippa gå under vid dåliga skördar.",
+      "con": "Staten bör inte ta på sig rollen som bankir eller binda offentligt kapital i långfristiga fastighetslån.",
+      "outcome": "Efter flera utredningar under Andra republiken inrättades Crédit Foncier de France år 1852."
+    },
+    {
+      "id": "Q16",
+      "quick": false,
+      "category": "Jämlikhet & Titlar",
+      "title": "Avskaffande av adliga titlar och vapensköldar",
+      "statement": "Alla adliga titlar som markis, greve och baron samt adliga vapensköldar bör avskaffas i lag och förbjudas i offentliga handlingar.",
+      "context": "Den provisoriska regeringen utfärdade i februari 1848 ett dekret som avskaffade gamla adelstitlar i jämlikhetens namn, men frågan var omstridd inför den permanenta lagstiftningen.",
+      "pro": "I en republik där alla medborgare är födda jämlika hör feodala titlar och bördsprivilegier inte hemma.",
+      "con": "Historiska familjenamn och titlar utan politiska privilegier skadar ingen och utgör en del av Frankrikes historia och tradition.",
+      "outcome": "Adelstitlarna förblev avskaffade under Andra republiken, men återinfördes av Napoleon III under Andra kejsardömet 1852."
+    }
+  ]
+}
