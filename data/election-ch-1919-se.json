@@ -1,0 +1,345 @@
+{
+  "id": "ch-1919",
+  "title": "Parlamentsvalet i Schweiz 1919",
+  "year": 1919,
+  "country": "Schweiz",
+  "electionResults": {
+    "seatsTotal": 189,
+    "summary": "Valet den 26 oktober 1919 var det första schweiziska valet till Nationalrådet med proportionellt valsystem och bröt Frisinnade demokratiska partiets (FDP) absoluta majoritet som varat sedan förbundsstatens grundande 1848. FDP tappade 43 mandat men förblev störst med 60 mandat (28,85 %), följt av Socialdemokratiska partiet (SP) som ökade kraftigt till 41 mandat (23,46 %) och Katolsk-konservativa folkpartiet (KVP) med 41 mandat (20,97 %), medan det nybildade Bonde-, hantverkar- och borgarpartiet (BGB) slog igenom med 30 mandat (15,33 %) och Liberal-demokratiska partiet (LPS) fick 9 mandat (3,81 %). Regeringsmakten i Förbundsrådet låg fortsatt hos en borgerlig koalition mellan FDP och KVP.",
+    "government": {
+      "type": "Borgerlig koalitionsregering i Förbundsrådet",
+      "primeMinister": "Förbundsrådet (kollektiv regering med FDP och KVP)",
+      "rulingParties": [
+        "Frisinnade demokratiska partiet (FDP)",
+        "Katolsk-konservativa folkpartiet (KVP)"
+      ],
+      "supportParties": [
+        "Liberal-demokratiska partiet (LPS)",
+        "Bonde-, hantverkar- och borgarpartiet (BGB)"
+      ],
+      "opposition": [
+        "Schweiz socialdemokratiska parti (SP)"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "fdp",
+      "name": "Frisinnade demokratiska partiet (FDP)",
+      "shortName": "FDP",
+      "color": "#0E52A0",
+      "seats": 60,
+      "seatChange": -43,
+      "votePercentage": 28.85,
+      "description": "Det statsbärande liberala partiet som styrt Schweiz sedan 1848. Förespråkade en stark central förbundsstat, marknadsekonomi och exportorienterad handel, strikt ordning mot strejker, anslutning till Nationernas förbund med bibehållen neutralitet samt en stegvis socialreformism utan planekonomi.",
+      "answers": {
+        "Q1": 2,
+        "Q2": -1,
+        "Q3": -2,
+        "Q4": 1,
+        "Q5": -2,
+        "Q6": -2,
+        "Q7": 1,
+        "Q8": -2,
+        "Q9": -1,
+        "Q10": 1,
+        "Q11": -2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 1,
+        "Q16": 1
+      }
+    },
+    {
+      "id": "kvp",
+      "name": "Katolsk-konservativa folkpartiet (KVP)",
+      "shortName": "KVP",
+      "color": "#E87722",
+      "seats": 41,
+      "seatChange": -1,
+      "votePercentage": 20.97,
+      "description": "Det katolskt-konservativa och federalistiska partiet med starkt stöd i de katolska kantonerna. Värnade kantonernas självbestämmande gentemot Bern, kyrkliga institutioner och avskaffande av jesuitförbudet, familjejordbrukets skydd samt en kristet social linje mot både marxism och renodlad ekonomisk liberalism.",
+      "answers": {
+        "Q1": 1,
+        "Q2": 2,
+        "Q3": -2,
+        "Q4": -2,
+        "Q5": -2,
+        "Q6": 2,
+        "Q7": -1,
+        "Q8": 2,
+        "Q9": 1,
+        "Q10": 1,
+        "Q11": -2,
+        "Q12": -2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 1,
+        "Q16": -2
+      }
+    },
+    {
+      "id": "sp",
+      "name": "Schweiz socialdemokratiska parti (SP)",
+      "shortName": "SP",
+      "color": "#E4003B",
+      "seats": 41,
+      "seatChange": 21,
+      "votePercentage": 23.46,
+      "description": "Arbetarrörelsens parti som gick starkt framåt i det proportionella valet efter 1918 års storstrejk. Drev socialförsäkringar, lagstadgad förhandlingsrätt och kollektivavtal, direkta federala skatter på förmögenheter och höga inkomster, kvinnlig rösträtt, lägre militärutgifter samt skepsis mot Nationernas förbund.",
+      "answers": {
+        "Q1": -1,
+        "Q2": -2,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 2,
+        "Q6": 0,
+        "Q7": 2,
+        "Q8": -1,
+        "Q9": 2,
+        "Q10": -2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": -1,
+        "Q14": 2,
+        "Q15": 2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "bgb",
+      "name": "Bonde-, hantverkar- och borgarpartiet (BGB)",
+      "shortName": "BGB",
+      "color": "#2E7D32",
+      "seats": 30,
+      "seatChange": 26,
+      "votePercentage": 15.33,
+      "description": "Det nybildade agrar- och småföretagarpartiet som växte fram ur bonde- och medborgarrörelsen i protest mot pristrycket på jordbruket och strejkerna 1918. Krävde tullskydd och prisstöd till jordbruket, skattefri husbehovsbränning, kantonalt självstyre och strikt ordning, men motsatte sig federal förmögenhetsskatt och kvinnlig rösträtt.",
+      "answers": {
+        "Q1": -1,
+        "Q2": 2,
+        "Q3": -2,
+        "Q4": -2,
+        "Q5": -2,
+        "Q6": 2,
+        "Q7": -2,
+        "Q8": 0,
+        "Q9": -1,
+        "Q10": 1,
+        "Q11": -2,
+        "Q12": 0,
+        "Q13": 2,
+        "Q14": 1,
+        "Q15": -2,
+        "Q16": -1
+      }
+    },
+    {
+      "id": "lps",
+      "name": "Liberal-demokratiska partiet (LPS)",
+      "shortName": "LPS",
+      "color": "#5B2C6F",
+      "seats": 9,
+      "seatChange": -3,
+      "votePercentage": 3.81,
+      "description": "Det federalistiskt konservativ-liberala partiet med stark förankring i fransktalande Schweiz och Basel. Värnade kantonernas makt mot centralisering i Bern, privat äganderätt, friare handel och sparsamhet med federala skatter, samtidigt som partiet i flera frågor stod för religionsfrihet och neutralitet.",
+      "answers": {
+        "Q1": 1,
+        "Q2": -1,
+        "Q3": -2,
+        "Q4": 1,
+        "Q5": -2,
+        "Q6": -1,
+        "Q7": -2,
+        "Q8": 2,
+        "Q9": -1,
+        "Q10": 1,
+        "Q11": -2,
+        "Q12": -1,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": -1,
+        "Q16": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Utrikespolitik & Neutralitet",
+      "title": "Schweiz anslutning till Nationernas förbund",
+      "statement": "Schweiz bör gå med i det nybildade Nationernas förbund (NF) under förutsättning att landet behåller sin väpnade neutralitet.",
+      "context": "Efter första världskrigets slut erbjöds Schweiz att ansluta sig till Nationernas förbund med Genève som säte, vilket väckte en intensiv debatt om hur medlemskapet skulle påverka neutraliteten och sanktionsreglerna.",
+      "pro": "Genom att gå med i Nationernas förbund kan Schweiz värna sina internationella intressen och göra Genève till ett centrum för fred och diplomati.",
+      "con": "Medlemskap riskerar att dra in Schweiz i stormaktspolitik och ekonomiska eller militära sanktioner som strider mot den traditionella neutraliteten.",
+      "outcome": "I en folkomröstning i maj 1920 röstade en knapp majoritet av väljarna och en snäv majoritet av kantonerna ja till anslutning till Nationernas förbund."
+    },
+    {
+      "id": "Q2",
+      "quick": true,
+      "category": "Jordbruk & Tullar",
+      "title": "Skyddstullar och prisgarantier för jordbruket",
+      "statement": "Förbundsstaten bör införa högre skyddstullar på importerade livsmedel och statligt garanterade priser för att säkra lönsamheten i det schweiziska jordbruket.",
+      "context": "Under kriget hade livsmedelsproduktionen i Schweiz pressats hårt, och när världshandeln öppnade igen 1919 befarade bönderna att billig import skulle slå ut inhemsk mjölk-, spannmåls- och köttproduktion.",
+      "pro": "Ett livskraftigt jordbruk tryggar landets livsmedelsförsörjning i kristider och bevarar landsbygdens näringar och kulturlandskap.",
+      "con": "Höga jordbrukstullar driver upp matpriserna för arbetarfamiljer och stadsbor och motverkar en sund handelspolitik.",
+      "outcome": "Under 1920-talet stärktes jordbrukspolitiken med tullskydd och statliga prisstöd i samverkan mellan borgerliga partier och jordbruksintressen."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Skatter & Federalism",
+      "title": "Permanent direkt federal inkomst- och förmögenhetsskatt",
+      "statement": "Förbundsstaten i Bern bör få permanent rätt att ta ut direkta skatter på höga inkomster och stora förmögenheter i stället för att enbart förlita sig på tullar och indirekta skatter.",
+      "context": "Enligt den schweiziska förbundsstatens tradition hörde direkta skatter främst hemma i kantonerna, medan förbundet finansierades genom tullar och tillfälliga krigsskatter.",
+      "pro": "Direkta skatter på inkomst och förmögenhet är mer rättvisa än konsumtionsskatter och ger förbundet stabila intäkter för sociala uppgifter.",
+      "con": "En permanent direkt förbundsskatt urholkar kantonernas skattemakt och leder till ökad centralisering och skattebyråkrati i Bern.",
+      "outcome": "Förslaget om en permanent direkt förbundsskatt i den form socialdemokraterna krävde föll i folkomröstningar, även om tillfälliga federala skatter återkom i krislägen."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Demokrati & Rösträtt",
+      "title": "Införande av kvinnlig rösträtt på federal nivå",
+      "statement": "Schweiziska kvinnor bör få full rösträtt och valbarhet i federala val och folkomröstningar på samma villkor som män.",
+      "context": "Flera europeiska länder hade infört kvinnlig rösträtt efter första världskriget, och i Schweiz växte kraven på att även kvinnor skulle få delta i det direkta demokratiska beslutsfattandet.",
+      "pro": "Kvinnor betalar skatt och påverkas av lagarna i samhället och bör därför ha samma politiska medborgarrätt som män.",
+      "con": "Familjens roll och den traditionella arbetsfördelningen mellan män och kvinnor bör bevaras, och politiska beslut hör hemma hos männen.",
+      "outcome": "Kvinnlig rösträtt på federal nivå röstades ned i flera omgångar och infördes i Schweiz först 1971."
+    },
+    {
+      "id": "Q5",
+      "quick": false,
+      "category": "Rättsväsende & Arbetsmarknad",
+      "title": "Amnesti för ledarna i 1918 års storstrejk",
+      "statement": "De fackliga ledare, arbetare och järnvägsanställda som dömts av militärdomstolar efter storstrejken i november 1918 bör beviljas full amnesti.",
+      "context": "Storstrejken i november 1918 slogs ned med militär mobilisering och följdes av rättegångar och fängelsestraff mot strejkkommitténs medlemmar och fackliga aktivister.",
+      "pro": "Amnesti läker de djupa sociala såren efter strejken och visar att rättsväsendet inte används som politiskt vapen mot arbetarrörelsen.",
+      "con": "Den som brutit mot lagar och samhällsordning under en generalstrejk måste stå för sitt ansvar för att rättsstaten ska respekteras.",
+      "outcome": "Kravet på bred amnesti för storstrejkens ledare avvisades av den borgerliga majoriteten i parlamentet."
+    },
+    {
+      "id": "Q6",
+      "quick": true,
+      "category": "Trafik & Tradition",
+      "title": "Förbud mot biltrafik på söndagar och bergsvägar",
+      "statement": "Kantonernas rätt att behålla strikta förbud mot bilkörning på söndagar och på känsliga bergsvägar bör värnas mot krav på fri biltrafik i hela landet.",
+      "context": "Bilen var fortfarande en ny och bullrig syn på många schweiziska vägar 1919, och flera kantoner – däribland Graubünden – hade infört bilförbud på bergsvägar eller söndagsförbud för att skydda djur, vägar och söndagsfrid.",
+      "pro": "Bilförbud på söndagar och bergsvägar skyddar lugnet, vandrare, hästar och vägar från buller, damm och olyckor.",
+      "con": "Förbud mot bilar hämmar modern samfärdsel, turism och friheten att resa fritt mellan kantonerna.",
+      "outcome": "Kantonala bil- och bergsvägsförbud levde kvar under 1920-talet (Graubünden upphävde sitt totalförbud först 1925) innan biltrafiken gradvis normaliserades."
+    },
+    {
+      "id": "Q7",
+      "quick": true,
+      "category": "Energi & Ägande",
+      "title": "Förstatligande och federalisering av vattenkraften",
+      "statement": "Utbyggnaden av vattenkraften och stamnätet för el bör samlas under federal statlig kontroll i stället för att styras av privata kraftbolag och enskilda kantoner.",
+      "context": "Kolbristen under världskriget hade gjort elproduktion från alpernas vattenfall avgörande för Schweiz industri, järnvägar och hushåll, vilket väckte strid om ägande och tillsyn.",
+      "pro": "Vattenkraften är en livsviktig naturresurs för hela landet som bör utvecklas för allmänhetens bästa utan vinstintressen eller kantonala hinder.",
+      "con": "Kantonerna och privata aktörer har byggt upp verksamheten och bör behålla sitt inflytande utan en tung centralbyråkrati i Bern.",
+      "outcome": "Vattenkraften förblev i huvudsak en angelägenhet för kantoner, kommuner och blandade/privata bolag under federal lagstiftning."
+    },
+    {
+      "id": "Q8",
+      "quick": false,
+      "category": "Religion & Konstitution",
+      "title": "Upphävande av förbudet mot jesuitorden och kloster",
+      "statement": "De konfessionella undantagsartiklarna i 1874 års förbundsförfattning – som förbjuder jesuitorden och nya kloster i Schweiz – bör avskaffas.",
+      "context": "Sedan 1848 och 1874 års författningsrevidering innehöll den schweiziska grundlagen särskilda undantag mot jesuitorden och nyetablering av kloster som en följd av tidigare kultur- och inbördeskonflikter.",
+      "pro": "Full religions- och föreningsfrihet kräver att diskriminerande särlagar mot enskilda religiösa ordnar stryks ur grundlagen.",
+      "con": "Grundlagens bestämmelser är resultatet av en historisk uppgörelse som bevarat den konfessionella freden i förbundsstaten.",
+      "outcome": "Förbudet mot jesuitorden och nya kloster i grundlagen upphävdes först i en folkomröstning år 1973."
+    },
+    {
+      "id": "Q9",
+      "quick": true,
+      "category": "Arbetsmarknad & Avtal",
+      "title": "Allmängiltiga kollektivavtal och förhandlingsrätt",
+      "statement": "Kollektivavtal mellan fackföreningar och arbetsgivare bör kunna göras bindande för hela branscher och fackföreningarna ges lagstadgad förhandlingsrätt.",
+      "context": "Efter krigstidens reallönesänkningar och strejker krävde fackföreningsrörelsen starkare rättsligt skydd för kollektiva löne- och arbetsvillkor i hela branscher.",
+      "pro": "Bindande kollektivavtal skapar ordnade arbetsvillkor och hindrar oseriösa arbetsgivare från att pressa lönerna under avtalad nivå.",
+      "con": "Att tvinga in utomstående företag och arbetare i branschavtal begränsar avtalsfriheten och den enskildes frihet på arbetsmarknaden.",
+      "outcome": "Frågan om allmängiltiga kollektivavtal utvecklades gradvis under mellankrigstiden och fick en mer omfattande rättslig reglering först på 1940-talet."
+    },
+    {
+      "id": "Q10",
+      "quick": false,
+      "category": "Försvar & Ekonomi",
+      "title": "Kraftig nedskärning av militärutgifter och övningar",
+      "statement": "Förbundsstaten bör skära ned militärbudgeten och minska antalet militära repetitionskurser efter världskrigets slut för att frigöra medel till sociala behov.",
+      "context": "Under första världskriget hade upprepade gränsmobiliseringar kostat stora summor och slitit hårt på både statskassan och hushållens ekonomi.",
+      "pro": "Efter krigsslutet bör försvarskostnaderna minskas så att skattepengar kan gå till social trygghet, bostäder och lägre levnadskostnader.",
+      "con": "Ett trovärdigt militärt försvar är nödvändigt för att upprätthålla Schweiz väpnade neutralitet i ett oroligt Europa.",
+      "outcome": "Försvaret behöll sin grundstruktur som milisarmé, även om budgetar och övningsomfattning justerades under mellankrigstiden."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Förmögenhet & Krispolitik",
+      "title": "Engångsskatt på stora privata förmögenheter",
+      "statement": "Staten bör ta ut en kraftig engångsskatt på stora privata förmögenheter för att betala av krigstidens mobiliseringsskulder.",
+      "context": "Förbundets statsskuld hade vuxit kraftigt under mobiliseringen 1914–1918, och vänstern föreslog en särskild engångsskatt på större förmögenheter för att snabbt minska skuldbördan.",
+      "pro": "Det är rimligt att de största förmögenheterna bidrar extra för att sanera statsskulden efter krigsåren.",
+      "con": "En förmögenhetsengångsskatt skulle tvinga fram utförsäljningar av företag och jord, driva kapital ut ur landet och skada näringslivet.",
+      "outcome": "Förslaget om en federal förmögenhetsengångsskatt avvisades i en folkomröstning i december 1922 med stor majoritet."
+    },
+    {
+      "id": "Q12",
+      "quick": true,
+      "category": "Skola & Religion",
+      "title": "Förbud mot krucifix i offentliga skolsalar",
+      "statement": "Religiösa symboler som krucifix bör tas bort från klassrummen i de offentliga folkskolorna så att skolan blir helt konfessionsneutral.",
+      "context": "Frågan om religionens plats i den offentliga skolan väckte starka känslor mellan sekulära/antiklerikala strömningar och katolsk-konservativa grupper i Schweiz.",
+      "pro": "Offentliga skolor som finansieras av alla medborgare bör vara neutrala i trosfrågor så att alla elever känner sig välkomna.",
+      "con": "Korset är en självklar del av den kristna traditionen och kulturarvet i många kommuner och ska inte förbjudas ovanifrån.",
+      "outcome": "Skolfrågorna förblev i huvudsak kantonala, och religiösa symboler i klassrum har hanterats olika mellan kantoner och kommuner."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Migration & Gränser",
+      "title": "Permanent federal utlänningspolis och skärpt invandring",
+      "statement": "Schweiz bör införa en permanent federal utlänningskontroll och strängare regler för bosättning och medborgarskap för utländska medborgare.",
+      "context": "Under och efter världskriget hade många utlänningar vistats i Schweiz som flyktingar, arbetare eller besökare, vilket ledde till krav på stramare statlig kontroll av invandring och vistelsetillstånd.",
+      "pro": "En tydlig federal reglering stärker säkerheten, ordningen och kontrollen över vilka som bosätter sig i landet.",
+      "con": "Alltför stränga och byråkratiska regler mot utlänningar kan skada internationella kontakter och behandla människor som söker arbete eller trygghet hårt.",
+      "outcome": "Under mellankrigstiden etablerades en stramare federal utlänningspolitik och kontroll av uppehållstillstånd i Schweiz."
+    },
+    {
+      "id": "Q14",
+      "quick": false,
+      "category": "Naturvård & Turism",
+      "title": "Obligatoriskt skydd för sällsynta alpväxter",
+      "statement": "Ett nationellt förbud mot att plocka och sälja sällsynta alpväxter som edelweiss bör införas med böter i hela Schweiz.",
+      "context": "Vandring och bergsturism i Alperna hade ökat, och naturskyddsföreningar varnade för att populära bergsväxter riskerade att utrotas genom överplockning och souvenirhandel.",
+      "pro": "Sällsynta alpväxter tillhör naturarvet och måste skyddas från att plockas upp med rötterna för tillfälliga nöjen eller försäljning.",
+      "con": "Detaljregleringar i naturen kan bli svåra att övervaka och upplevas som onödiga förbud mot vanliga utflykter i bergen.",
+      "outcome": "Naturskydds- och fridlysningsregler för hotade växter utvecklades vidare genom kantonala och federala naturskyddsbestämmelser."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Alkoholpolitik & Jordbruk",
+      "title": "Avskaffande av bönders skattefria hembränning",
+      "statement": "Den traditionella rätten för jordbrukare att skattefritt bränna frukt- och potatisbrännvin för husbehov bör avskaffas och ställas under alkoholmonopolet.",
+      "context": "Schweiz hade ett statligt alkoholmonopol på bränd sprit, men undantag för småskalig destillation av frukt och potatis på gårdar var omstridda mellan nykterhetsvänner och bönder.",
+      "pro": "Att begränsa skattefri husbehovsbränning minskar tillgången på stark sprit, motverkar alkoholmissbruk och ger staten skatteintäkter.",
+      "con": "Husbehovsbränningen är en gammal rättighet som hjälper småbönder att ta tillvara överskottsfrukt utan onödigt svinn.",
+      "outcome": "Frågan om destillation och alkoholbeskattning fortsatte att vara en återkommande stridsfråga i schweizisk politik under 1920-talet."
+    },
+    {
+      "id": "Q16",
+      "quick": false,
+      "category": "Vardag & Sedlighet",
+      "title": "Avskaffande av förbud mot gemensamma bad",
+      "statement": "Äldre badhus- och ordningsregler som förbjuder gemensamma bad för män och kvinnor bör avskaffas till förmån för gemensamma familjebad.",
+      "context": "Vid sjöar, floder och badinrättningar förekom fortfarande regler med separata badtider eller avskilda avdelningar för män och kvinnor i en tid då badkulturen höll på att förändras.",
+      "pro": "Gemensamma bad gör det enklare och trevligare för familjer att bada tillsammans i en modernare och mer öppen vardag.",
+      "con": "Åtskilda badtider eller avskilda platser värnar blygsamhet, anständighet och traditionella sedlighetsnormer.",
+      "outcome": "Gemensamma familjebad och modernare badregler spreds gradvis under mellankrigstiden i takt med förändrade sociala normer."
+    }
+  ]
+}
