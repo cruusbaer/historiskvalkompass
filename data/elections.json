@@ -338,6 +338,16 @@
       "year": 1848,
       "lead": "Allmän manlig rösträtt och kampen om den nya franska republikens själ.",
       "description": "Efter februarirevolutionen 1848 skulle en folkvald nationalförsamling skriva Frankrikes nya grundlag. Striden stod mellan rätt till arbete, nationalverkstäder, kyrkans skolinflytande och presidentmaktens utformning."
+    },
+    {
+      "id": "ch-1919",
+      "category": "Europeiska val",
+      "active": true,
+      "file": "election-ch-1919-se.json",
+      "title": "Parlamentsvalet i Schweiz 1919",
+      "year": 1919,
+      "lead": "Första proportionella valet bryter frisinnades 71-åriga majoritet efter storstrejken.",
+      "description": "Efter 1918 års storstrejk och övergången till proportionellt valsystem ställdes neutralitetspolitik, jordbruksskydd, federala skatter och sociala reformer mot varandra i Nationalrådet. Valrörelsen rymde också heta debatter om kvinnlig rösträtt, religion i skolan och vardagens sederegler."
     }
   ]
 }
