@@ -4,32 +4,32 @@
   "era": "Krisår • Modern välfärdsstat",
   "startYear": 1994,
   "maxYears": 4,
-  "description": "Efter fastighetskraschen och kronförsvaret har Sverige ett stort budgetunderskott. Räntorna pressar finanserna, arbetslösheten biter sig fast och obligationsmarknaden följer varje steg.",
-  "context": "Du tillträder som finansminister efter valet 1994. Statsskulden ligger kring 83 % av ekonomins bas och ett tydligt underskott tynger statskassan redan vid start.",
+  "description": "Efter 90-talskrisens bankkrasch och kronfall har Sverige ett tydligt budgetunderskott och en hög statsskuld. Räntorna tynger finanserna medan väljarna väntar på både ordning i ekonomin och trygghet i vardagen.",
+  "context": "Du tillträder som finansminister efter valet 1994. Intäkterna räcker inte till utgifter och räntor (underskott kring -200 enheter), statsskulden ligger runt 76 % av ekonomins bas och marknaden följer utvecklingen noga.",
   "initialState": {
-    "economyBase": 2500,
-    "debt": 2080,
-    "baseGrowth": 0.012,
-    "baseInterestRate": 0.082,
-    "marketConfidence": 35,
+    "economyBase": 2800,
+    "debt": 2130,
+    "baseGrowth": 0.015,
+    "baseInterestRate": 0.068,
+    "marketConfidence": 42,
     "moods": {
-      "popular": 50,
-      "middle": 44,
-      "elite": 46
+      "popular": 46,
+      "middle": 42,
+      "elite": 44
     }
   },
   "classLabels": {
     "popular": {
-      "name": "Underifrån",
-      "desc": "Löntagare & hushåll – känsliga för moms, välfärd & jobb"
+      "name": "Arbetare",
+      "desc": "Löntagare & breda hushåll – känsliga för moms, välfärd & jobb"
     },
     "middle": {
-      "name": "Mitten",
-      "desc": "Tjänstemän & medelklass – känsliga för inkomstskatt & stabilitet"
+      "name": "Medelklass",
+      "desc": "Tjänstemän & medelklass – känsliga för inkomstskatt & service"
     },
     "elite": {
-      "name": "Uppifrån",
-      "desc": "Företag & kapital – känsliga för bolags-/förmögenhetsskatt & skuld"
+      "name": "Överklass",
+      "desc": "Kapitalägare & näringsliv – känsliga för bolags-/förmögenhetsskatt"
     }
   },
   "focusOptions": [
@@ -43,7 +43,7 @@
       "id": "protect_welfare",
       "metric": "popular",
       "title": "Värna välfärden & breda lager",
-      "description": "Håll missnöjet underifrån nere och undvik hårda slag mot hushållen."
+      "description": "Håll nere missnöjet bland arbetare och undvik hårda slag mot hushållen."
     },
     {
       "id": "boost_growth",
@@ -56,81 +56,96 @@
     {
       "id": "income_tax",
       "name": "Inkomstskatt",
-      "description": "Bred bas – drar in stora volymer men påverkar löntagare och tillväxt.",
+      "description": "Bred skattebas – ger stora volymer men påverkar löntagare och tillväxt.",
       "rate": 0.30,
       "defaultRate": 0.30,
-      "min": 0.18,
+      "min": 0.15,
       "max": 0.48,
       "step": 0.01,
-      "baseShare": 0.45,
-      "elasticity": 0.24,
-      "lafferThreshold": 0.36,
+      "baseShare": 0.48,
+      "elasticity": 0.22,
+      "highWarnThreshold": 0.36,
+      "lowWarnThreshold": 0.23,
       "lafferSlope": 1.6,
       "growthSensitivity": 0.08,
-      "moodImpact": { "popular": 0.25, "middle": 0.65, "elite": 0.15 }
+      "moodImpact": { "popular": 0.25, "middle": 0.70, "elite": 0.15 },
+      "highWarningText": "Hög inkomstskatt (över 36 %): risk för minskat arbetsutbud, skatteplanering och svagare skattebas nästa år.",
+      "lowWarningText": "Låg inkomstskatt (under 23 %): kraftigt intäktsbortfall som riskerar att öka statsskulden snabbt."
     },
     {
       "id": "consumption_tax",
       "name": "Moms & punktskatter",
-      "description": "Platt på konsumtion – ger tydliga intäkter men slår hårt underifrån.",
+      "description": "Platt på konsumtion – snabb kassaeffekt men märks tydligt i hushållens kassa.",
       "rate": 0.21,
       "defaultRate": 0.21,
-      "min": 0.12,
+      "min": 0.10,
       "max": 0.32,
       "step": 0.01,
-      "baseShare": 0.31,
+      "baseShare": 0.34,
       "elasticity": 0.16,
-      "lafferThreshold": 0.26,
+      "highWarnThreshold": 0.26,
+      "lowWarnThreshold": 0.15,
       "lafferSlope": 1.4,
       "growthSensitivity": 0.06,
-      "moodImpact": { "popular": 0.85, "middle": 0.35, "elite": 0.05 }
+      "moodImpact": { "popular": 0.90, "middle": 0.35, "elite": 0.05 },
+      "highWarningText": "Hög moms (över 26 %): slår hårt mot hushållens köpkraft och driver upp missnöjet bland arbetare.",
+      "lowWarningText": "Låg moms (under 15 %): urholkar en tung och stabil skattebas för staten."
     },
     {
       "id": "corporate_tax",
       "name": "Bolagsskatt",
-      "description": "Mindre skattebas – begränsad kassaeffekt men hög känslighet uppifrån.",
+      "description": "Snävare bas – måttlig kassaeffekt men tydlig reaktion i överklass och näringsliv.",
       "rate": 0.28,
       "defaultRate": 0.28,
-      "min": 0.15,
+      "min": 0.12,
       "max": 0.45,
       "step": 0.01,
-      "baseShare": 0.13,
+      "baseShare": 0.14,
       "elasticity": 0.32,
-      "lafferThreshold": 0.34,
+      "highWarnThreshold": 0.34,
+      "lowWarnThreshold": 0.20,
       "lafferSlope": 1.8,
       "growthSensitivity": 0.13,
-      "moodImpact": { "popular": -0.05, "middle": 0.10, "elite": 0.80 }
+      "moodImpact": { "popular": -0.05, "middle": 0.10, "elite": 0.85 },
+      "highWarningText": "Hög bolagsskatt (över 34 %): risk för investeringsbroms, vinstflytt och starkt motstånd i överklassen.",
+      "lowWarningText": "Låg bolagsskatt (under 20 %): minskar intäkterna från företagsvinster och kan ifrågasättas vid stort underskott."
     },
     {
       "id": "wealth_tax",
       "name": "Förmögenhets- & fastighetsskatt",
-      "description": "Snäv bas – ger måttliga intäkter men skapar stark friktion uppifrån.",
+      "description": "Liten skattebas – begränsade intäkter men hög friktion uppifrån.",
       "rate": 0.10,
       "defaultRate": 0.10,
       "min": 0.00,
       "max": 0.25,
       "step": 0.01,
-      "baseShare": 0.07,
+      "baseShare": 0.08,
       "elasticity": 0.38,
-      "lafferThreshold": 0.16,
+      "highWarnThreshold": 0.16,
+      "lowWarnThreshold": 0.03,
       "lafferSlope": 1.9,
       "growthSensitivity": 0.10,
-      "moodImpact": { "popular": -0.10, "middle": 0.30, "elite": 0.95 }
+      "moodImpact": { "popular": -0.10, "middle": 0.30, "elite": 1.00 },
+      "highWarningText": "Hög förmögenhets-/fastighetsskatt (över 16 %): risk för kapitalflykt och hård konflikt med överklassen.",
+      "lowWarningText": "Nästan avskaffad förmögenhets-/fastighetsskatt (under 3 %): skänker ett mindre skattebidrag i ett ansträngt budgetläge."
     }
   ],
   "expenditures": [
     {
       "id": "welfare",
       "name": "Välfärd, pensioner & a-kassa",
-      "description": "Stor utgiftspost – besparingar märks direkt i budget och missnöje underifrån.",
-      "amount": 440,
-      "baseline": 440,
+      "description": "Stor utgiftspost – sänkningar sparar pengar men höjer missnöjet bland arbetare.",
+      "amount": 430,
+      "baseline": 430,
       "min": 270,
       "max": 540,
       "step": 10,
-      "minRequired": 340,
+      "minRequired": 345,
+      "maxWarnThreshold": 495,
       "growthSensitivity": 0.002,
-      "moodImpact": { "popular": 1.2, "middle": 0.45, "elite": -0.1 }
+      "moodImpact": { "popular": 1.25, "middle": 0.45, "elite": -0.1 },
+      "lowWarningText": "Låga välfärdsanslag (under 345 enh.): risk för social oro och starkt missnöje bland arbetare.",
+      "highWarningText": "Mycket höga välfärdsanslag (över 495 enh.): driver upp underskottet kraftigt och oroar långivare."
     },
     {
       "id": "healthcare_school",
@@ -142,34 +157,43 @@
       "max": 340,
       "step": 10,
       "minRequired": 215,
+      "maxWarnThreshold": 310,
       "growthSensitivity": 0.006,
-      "moodImpact": { "popular": 0.55, "middle": 0.75, "elite": 0.1 }
+      "moodImpact": { "popular": 0.55, "middle": 0.75, "elite": 0.1 },
+      "lowWarningText": "Låga anslag till vård & skola (under 215 enh.): märkbar försämring av välfärdsservicen.",
+      "highWarningText": "Mycket höga anslag till vård & skola (över 310 enh.): kraftig utgiftsexpansion i ett pressat budgetläge."
     },
     {
       "id": "infrastructure",
       "name": "Infrastruktur & näringslivsstöd",
-      "description": "Mindre volym men påverkar tillväxt och investeringsklimat.",
+      "description": "Mindre volym men stöder tillväxt och investeringar.",
       "amount": 120,
       "baseline": 120,
       "min": 60,
       "max": 210,
       "step": 10,
       "minRequired": 80,
+      "maxWarnThreshold": 175,
       "growthSensitivity": 0.015,
-      "moodImpact": { "popular": 0.15, "middle": 0.2, "elite": 0.5 }
+      "moodImpact": { "popular": 0.15, "middle": 0.2, "elite": 0.5 },
+      "lowWarningText": "Låga investeringar i infrastruktur (under 80 enh.): bromsar långsiktig tillväxt och näringslivets villkor.",
+      "highWarningText": "Kraftigt uppdrivna infrastrukturanslag (över 175 enh.): stor utgiftsökning med osäker kortsiktig effekt på skulden."
     },
     {
       "id": "defense_admin",
       "name": "Försvar, rättsväsende & förvaltning",
-      "description": "Kärnverksamhet och statsförvaltning – för låg nivå försvagar kapaciteten.",
+      "description": "Statens kärnuppgifter och myndighetsutövning.",
       "amount": 150,
       "baseline": 150,
       "min": 90,
       "max": 220,
       "step": 10,
       "minRequired": 115,
+      "maxWarnThreshold": 195,
       "growthSensitivity": 0.001,
-      "moodImpact": { "popular": 0.1, "middle": 0.35, "elite": 0.35 }
+      "moodImpact": { "popular": 0.1, "middle": 0.35, "elite": 0.35 },
+      "lowWarningText": "Låga anslag till försvar & förvaltning (under 115 enh.): risk för försvagad statskapacitet och kontroll.",
+      "highWarningText": "Höga förvaltnings- och försvarsanslag (över 195 enh.): tynger statskassan utan att direkt lyfta tillväxten."
     }
   ],
   "yearlyEvents": [
@@ -177,7 +201,7 @@
       "year": 1995,
       "title": "1995: EU-inträdet och konvergenskraven",
       "description": "Sverige blir medlem i EU. Exportmöjligheter öppnas men budgetdisciplinen granskas hårt och EU-avgiften tynger statskassan.",
-      "effectSummary": "Förtroende -4 • Tillväxt +0,5 % • Mitten +2",
+      "effectSummary": "Förtroende -4 • Tillväxt +0,5 % • Medelklass +2",
       "effects": {
         "confidenceMod": -4,
         "growthMod": 0.005,
@@ -188,7 +212,7 @@
       "year": 1996,
       "title": "1996: Sparpaketen och ersättningsnivåerna",
       "description": "Sänkta ersättningar i trygghetssystemen utlöser protester, samtidigt som räntetrycket börjar lätta om underskottet hålls i schack.",
-      "effectSummary": "Underifrån +6 • Räntetryck -0,5 % • Förtroende +3",
+      "effectSummary": "Arbetare +6 • Räntetryck -0,5 % • Förtroende +3",
       "effects": {
         "popularMood": 6,
         "interestRateMod": -0.005,
@@ -199,7 +223,7 @@
       "year": 1997,
       "title": "1997: Asienkrisen och valåret närmar sig",
       "description": "Finansiell oro i Asien dämpar omvärldstillväxten medan kraven på vård, skola och välfärd ökar inför valet 1998.",
-      "effectSummary": "Tillväxt -0,6 % • Mitten +4 • Underifrån +3",
+      "effectSummary": "Tillväxt -0,6 % • Medelklass +4 • Arbetare +3",
       "effects": {
         "growthMod": -0.006,
         "middleMood": 4,
