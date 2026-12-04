@@ -98,10 +98,16 @@
     <!-- Klasshumör: Underifrån, Mitten, Uppifrån -->
     <div class="mood-panel">
       <div class="mood-panel-header">
-        <strong>Samhällsgruppernas missnöje &amp; tryck</strong>
+        <strong>Stämningen i samhällsklasserna (prognos)</strong>
         <span class="macro-sub">Vid 100 utlöses revolt / regeringskris</span>
       </div>
       <div id="mood-bars-container" class="mood-bars-container"></div>
+    </div>
+
+    <!-- Live-varningar vid risknivåer eller hårt tryck -->
+    <div id="live-warnings-panel" class="warnings-panel" style="display:none;">
+      <div class="warnings-header">Riskvarningar från nuvarande budgetläge</div>
+      <ul id="live-warnings-list" class="warnings-list"></ul>
     </div>
 
     <!-- Budgetstapel: Intäkter vs Utgifter -->
@@ -113,7 +119,7 @@
       <div class="budget-dual-bar">
         <div class="budget-bar-group">
           <div class="bar-track" style="margin:0;">
-            <div id="rev-bar-fill" class="bar-fill" style="background-color:#2e7d32; width:50%;"></div>
+            <div id="rev-bar-fill" class="bar-fill" style="background-color:#1b7a43; width:50%;"></div>
           </div>
         </div>
         <div class="budget-bar-group">
@@ -126,12 +132,12 @@
 
     <!-- Reglage: 4 Intäkter + 4 Utgifter -->
     <div class="sliders-columns">
-      <section class="slider-section">
+      <section class="slider-section slider-section--revenue">
         <h3>Intäkter (Skattesatser)</h3>
         <div id="revenues-sliders"></div>
       </section>
 
-      <section class="slider-section">
+      <section class="slider-section slider-section--expenditure">
         <h3>Utgifter (Enheter)</h3>
         <div id="expenditures-sliders"></div>
         <div class="locked-interest-row">
@@ -156,20 +162,15 @@
     <h2 id="summary-title" style="margin: 6px 0 8px 0;"></h2>
     <p id="summary-lead" class="election-lead"></p>
 
-    <!-- Fokusutvärdering -->
     <div id="summary-focus-box" class="result-item" style="margin-top: 16px;"></div>
 
-    <!-- Klassernas dom -->
     <h3 style="margin: 20px 0 8px 0; font-size: 1.08rem;">Samhällsgruppernas dom efter perioden</h3>
     <div id="summary-classes-list"></div>
 
-    <!-- Ideologisk profil -->
     <div id="summary-ideology-box" class="result-item" style="margin-top: 16px;"></div>
 
-    <!-- Historiskt facit -->
     <div id="summary-historical-box" class="context-box" style="border-left-color: var(--accent); margin-top: 16px;"></div>
 
-    <!-- Årslogg -->
     <div style="margin-top: 16px;">
       <button type="button" class="breakdown-toggle" onclick="toggleYearLog()">Visa årsöversikt (år för år) ▼</button>
       <div id="year-log-box" style="display:none; margin-top: 10px;"></div>
