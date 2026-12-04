@@ -4,32 +4,32 @@
   "era": "Krisår • Modern välfärdsstat",
   "startYear": 1994,
   "maxYears": 4,
-  "description": "Efter fastighetskraschen och kronförsvaret har Sverige ett av västvärldens största budgetunderskott. Räntorna är höga, arbetslösheten biter sig fast och obligationsmarknaden bevakar varje beslut.",
-  "context": "Du tillträder som finansminister efter valet 1994. Statsskulden närmar sig 80 % av ekonomins bas och räntekostnaderna äter upp en växande del av budgeten. Du har fyra år på dig fram till valet 1998.",
+  "description": "Efter fastighetskraschen och kronförsvaret har Sverige ett stort budgetunderskott. Räntorna pressar finanserna, arbetslösheten biter sig fast och obligationsmarknaden följer varje steg.",
+  "context": "Du tillträder som finansminister efter valet 1994. Statsskulden ligger kring 83 % av ekonomins bas och ett tydligt underskott tynger statskassan redan vid start.",
   "initialState": {
-    "economyBase": 2600,
-    "debt": 2050,
-    "baseGrowth": 0.015,
-    "baseInterestRate": 0.075,
-    "marketConfidence": 38,
+    "economyBase": 2500,
+    "debt": 2080,
+    "baseGrowth": 0.012,
+    "baseInterestRate": 0.082,
+    "marketConfidence": 35,
     "moods": {
-      "popular": 48,
-      "middle": 42,
-      "elite": 45
+      "popular": 50,
+      "middle": 44,
+      "elite": 46
     }
   },
   "classLabels": {
     "popular": {
-      "name": "Underifrån (Löntagare & bidragstagare)",
-      "desc": "Reagerar starkt på moms, välfärdsnivåer & arbetslöshet"
+      "name": "Underifrån",
+      "desc": "Löntagare & hushåll – känsliga för moms, välfärd & jobb"
     },
     "middle": {
-      "name": "Mitten (Tjänstemän & medelklass)",
-      "desc": "Reagerar på inkomstskatt, ränteläge & samhällsservice"
+      "name": "Mitten",
+      "desc": "Tjänstemän & medelklass – känsliga för inkomstskatt & stabilitet"
     },
     "elite": {
-      "name": "Uppifrån (Näringsliv & obligationsmarknad)",
-      "desc": "Reagerar på bolags-/förmögenhetsskatt & budgetdisciplin"
+      "name": "Uppifrån",
+      "desc": "Företag & kapital – känsliga för bolags-/förmögenhetsskatt & skuld"
     }
   },
   "focusOptions": [
@@ -37,123 +37,131 @@
       "id": "debt_cleanup",
       "metric": "debt",
       "title": "Sanera statsskulden & återvinn förtroendet",
-      "description": "Pressa ned skuldkvoten tydligt och få obligationsmarknaden att sänka räntorna."
+      "description": "Pressa ned skuldkvoten tydligt och få marknadsräntorna att lätta."
     },
     {
       "id": "protect_welfare",
       "metric": "popular",
       "title": "Värna välfärden & breda lager",
-      "description": "Undvik att vanligt folk bär hela bördan – håll missnöjet underifrån i schack."
+      "description": "Håll missnöjet underifrån nere och undvik hårda slag mot hushållen."
     },
     {
       "id": "boost_growth",
       "metric": "growth",
       "title": "Få fart på tillväxt & företagande",
-      "description": "Håll nere skatterna på företag och kapital för att lyfta tillväxten ur krisen."
+      "description": "Undvik att kväva investeringar och tillväxt med höga skatter på bolag och kapital."
     }
   ],
   "revenues": [
     {
       "id": "income_tax",
       "name": "Inkomstskatt",
-      "description": "Bred beskattning av löner och förvärvsinkomster.",
-      "rate": 0.31,
-      "defaultRate": 0.31,
-      "min": 0.20,
-      "max": 0.45,
+      "description": "Bred bas – drar in stora volymer men påverkar löntagare och tillväxt.",
+      "rate": 0.30,
+      "defaultRate": 0.30,
+      "min": 0.18,
+      "max": 0.48,
       "step": 0.01,
-      "baseShare": 0.46,
-      "elasticity": 0.28,
-      "growthSensitivity": 0.07,
-      "moodImpact": { "popular": 0.25, "middle": 0.55, "elite": 0.15 }
+      "baseShare": 0.45,
+      "elasticity": 0.24,
+      "lafferThreshold": 0.36,
+      "lafferSlope": 1.6,
+      "growthSensitivity": 0.08,
+      "moodImpact": { "popular": 0.25, "middle": 0.65, "elite": 0.15 }
     },
     {
       "id": "consumption_tax",
       "name": "Moms & punktskatter",
-      "description": "Platt konsumtionsskatt – ger snabba pengar men slår hårt underifrån.",
-      "rate": 0.22,
-      "defaultRate": 0.22,
+      "description": "Platt på konsumtion – ger tydliga intäkter men slår hårt underifrån.",
+      "rate": 0.21,
+      "defaultRate": 0.21,
       "min": 0.12,
       "max": 0.32,
       "step": 0.01,
-      "baseShare": 0.32,
-      "elasticity": 0.18,
-      "growthSensitivity": 0.05,
-      "moodImpact": { "popular": 0.75, "middle": 0.35, "elite": 0.05 }
+      "baseShare": 0.31,
+      "elasticity": 0.16,
+      "lafferThreshold": 0.26,
+      "lafferSlope": 1.4,
+      "growthSensitivity": 0.06,
+      "moodImpact": { "popular": 0.85, "middle": 0.35, "elite": 0.05 }
     },
     {
       "id": "corporate_tax",
       "name": "Bolagsskatt",
-      "description": "Skatt på företagens vinster – påverkar investeringsviljan.",
+      "description": "Mindre skattebas – begränsad kassaeffekt men hög känslighet uppifrån.",
       "rate": 0.28,
       "defaultRate": 0.28,
       "min": 0.15,
       "max": 0.45,
       "step": 0.01,
-      "baseShare": 0.14,
-      "elasticity": 0.35,
-      "growthSensitivity": 0.12,
-      "moodImpact": { "popular": -0.05, "middle": 0.10, "elite": 0.70 }
+      "baseShare": 0.13,
+      "elasticity": 0.32,
+      "lafferThreshold": 0.34,
+      "lafferSlope": 1.8,
+      "growthSensitivity": 0.13,
+      "moodImpact": { "popular": -0.05, "middle": 0.10, "elite": 0.80 }
     },
     {
       "id": "wealth_tax",
       "name": "Förmögenhets- & fastighetsskatt",
-      "description": "Symbolladdad skatt på kapital och boende med hög politisk friktion.",
-      "rate": 0.12,
-      "defaultRate": 0.12,
+      "description": "Snäv bas – ger måttliga intäkter men skapar stark friktion uppifrån.",
+      "rate": 0.10,
+      "defaultRate": 0.10,
       "min": 0.00,
       "max": 0.25,
       "step": 0.01,
-      "baseShare": 0.08,
-      "elasticity": 0.42,
-      "growthSensitivity": 0.09,
-      "moodImpact": { "popular": -0.10, "middle": 0.35, "elite": 0.85 }
+      "baseShare": 0.07,
+      "elasticity": 0.38,
+      "lafferThreshold": 0.16,
+      "lafferSlope": 1.9,
+      "growthSensitivity": 0.10,
+      "moodImpact": { "popular": -0.10, "middle": 0.30, "elite": 0.95 }
     }
   ],
   "expenditures": [
     {
       "id": "welfare",
       "name": "Välfärd, pensioner & a-kassa",
-      "description": "Ersättningsnivåer, barnbidrag och trygghetssystem.",
-      "amount": 430,
-      "baseline": 430,
-      "min": 280,
+      "description": "Stor utgiftspost – besparingar märks direkt i budget och missnöje underifrån.",
+      "amount": 440,
+      "baseline": 440,
+      "min": 270,
       "max": 540,
       "step": 10,
-      "minRequired": 330,
+      "minRequired": 340,
       "growthSensitivity": 0.002,
-      "moodImpact": { "popular": 1.1, "middle": 0.45, "elite": -0.1 }
+      "moodImpact": { "popular": 1.2, "middle": 0.45, "elite": -0.1 }
     },
     {
       "id": "healthcare_school",
       "name": "Sjukvård & skola",
-      "description": "Statsbidrag till kommuner och landsting för vård och utbildning.",
+      "description": "Statsbidrag till vård, skola och omsorg.",
       "amount": 260,
       "baseline": 260,
       "min": 180,
       "max": 340,
       "step": 10,
-      "minRequired": 210,
+      "minRequired": 215,
       "growthSensitivity": 0.006,
-      "moodImpact": { "popular": 0.5, "middle": 0.7, "elite": 0.1 }
+      "moodImpact": { "popular": 0.55, "middle": 0.75, "elite": 0.1 }
     },
     {
       "id": "infrastructure",
       "name": "Infrastruktur & näringslivsstöd",
-      "description": "Vägar, järnväg, forskning och omställningsstöd.",
-      "amount": 130,
-      "baseline": 130,
+      "description": "Mindre volym men påverkar tillväxt och investeringsklimat.",
+      "amount": 120,
+      "baseline": 120,
       "min": 60,
-      "max": 220,
+      "max": 210,
       "step": 10,
       "minRequired": 80,
-      "growthSensitivity": 0.014,
-      "moodImpact": { "popular": 0.15, "middle": 0.2, "elite": 0.45 }
+      "growthSensitivity": 0.015,
+      "moodImpact": { "popular": 0.15, "middle": 0.2, "elite": 0.5 }
     },
     {
       "id": "defense_admin",
       "name": "Försvar, rättsväsende & förvaltning",
-      "description": "Statens kärnuppgifter och myndighetsutövning.",
+      "description": "Kärnverksamhet och statsförvaltning – för låg nivå försvagar kapaciteten.",
       "amount": 150,
       "baseline": 150,
       "min": 90,
@@ -161,15 +169,15 @@
       "step": 10,
       "minRequired": 115,
       "growthSensitivity": 0.001,
-      "moodImpact": { "popular": 0.1, "middle": 0.35, "elite": 0.3 }
+      "moodImpact": { "popular": 0.1, "middle": 0.35, "elite": 0.35 }
     }
   ],
   "yearlyEvents": [
     {
       "year": 1995,
       "title": "1995: EU-inträdet och konvergenskraven",
-      "description": "Sverige blir medlem i EU. För att klara konvergenskraven och lugna valpsjukan på obligationsmarknaden krävs tydlig budgetdisciplin, samtidigt som EU-avgiften belastar finanserna.",
-      "effectSummary": "Förtroende -4 • Tillväxt +0,5 % (exportlyft)",
+      "description": "Sverige blir medlem i EU. Exportmöjligheter öppnas men budgetdisciplinen granskas hårt och EU-avgiften tynger statskassan.",
+      "effectSummary": "Förtroende -4 • Tillväxt +0,5 % • Mitten +2",
       "effects": {
         "confidenceMod": -4,
         "growthMod": 0.005,
@@ -179,8 +187,8 @@
     {
       "year": 1996,
       "title": "1996: Sparpaketen och ersättningsnivåerna",
-      "description": "Sänkta ersättningsnivåer i a-kassa och sjukförsäkring väcker kraftiga fackliga protester och demonstrationer runt om i landet, medan räntorna börjar röra sig nedåt.",
-      "effectSummary": "Missnöje underifrån +6 • Räntetryck -0,5 %",
+      "description": "Sänkta ersättningar i trygghetssystemen utlöser protester, samtidigt som räntetrycket börjar lätta om underskottet hålls i schack.",
+      "effectSummary": "Underifrån +6 • Räntetryck -0,5 % • Förtroende +3",
       "effects": {
         "popularMood": 6,
         "interestRateMod": -0.005,
@@ -190,8 +198,8 @@
     {
       "year": 1997,
       "title": "1997: Asienkrisen och valåret närmar sig",
-      "description": "Finansiell oro i Asien skapar nervositet på världens börser. Samtidigt växer trycket från väljarna inför riksdagsvalet 1998 att återställa satsningar i vård, skola och omsorg.",
-      "effectSummary": "Tillväxt -0,6 % • Missnöje mitten +4",
+      "description": "Finansiell oro i Asien dämpar omvärldstillväxten medan kraven på vård, skola och välfärd ökar inför valet 1998.",
+      "effectSummary": "Tillväxt -0,6 % • Mitten +4 • Underifrån +3",
       "effects": {
         "growthMod": -0.006,
         "middleMood": 4,
@@ -201,26 +209,26 @@
   ],
   "ideologyProfiles": [
     {
-      "name": "Stram saneringspolitik (Persson/Åsbrink-linjen)",
-      "description": "Breda skattehöjningar kombinerat med tydliga besparingar för att knäcka underskottet och vinna marknadens förtroende.",
-      "targetTaxSum": 0.98,
+      "name": "Stram saneringspolitik",
+      "description": "Kombination av skattehöjningar och utgiftsåtstramningar för att bryta skuld- och räntespiralen.",
+      "targetTaxSum": 0.96,
       "targetWelfareShare": 0.145,
       "targetDebtRatio": 0.72
     },
     {
       "name": "Marknadsliberal utbudspolitik",
-      "description": "Lägre skatter på företag och arbete finansierat med kraftigt minskade offentliga utgifter.",
-      "targetTaxSum": 0.76,
+      "description": "Lägre skatter på företag och arbete tillsammans med minskade offentliga utgifter.",
+      "targetTaxSum": 0.75,
       "targetWelfareShare": 0.115,
       "targetDebtRatio": 0.68
     },
     {
-      "name": "Traditionell välfärdsexpansion",
-      "description": "Hög skattenivå för att freda och bygga ut välfärdssystemen även i kärva tider.",
-      "targetTaxSum": 1.06,
+      "name": "Välfärdsbevarande linje",
+      "description": "Högre skattetryck för att hålla uppe välfärd och stöd även under svåra budgetår.",
+      "targetTaxSum": 1.05,
       "targetWelfareShare": 0.185,
       "targetDebtRatio": 0.85
     }
   ],
-  "historicalOutcome": "I verkligheten genomförde regeringen ett av efterkrigstidens hårdaste saneringsprogram med både skattehöjningar (bl.a. värnskatt och höjda egenavgifter) och besparingar i trygghetssystemen. Budgetunderskottet vändes till överskott 1998 och räntorna föll kraftigt – men priset var ett utbrett missnöje som bidrog till att Socialdemokraterna gjorde sitt sämsta val sedan 1921 (36,4 %) i riksdagsvalet 1998."
+  "historicalOutcome": "Under åren efter 1994 genomfördes omfattande budgetförstärkningar genom både skattehöjningar och besparingar i ersättningssystemen. Budgetunderskottet vändes till överskott 1998 och räntorna föll, samtidigt som missnöjet över åtstramningarna påverkade valresultatet 1998."
 }
