@@ -176,15 +176,32 @@ function renderFocusOptions() {
   list.innerHTML = "";
 
   (currentScenario.focusOptions || []).forEach(opt => {
+    const isSelected = opt.id === selectedFocusId;
     const div = document.createElement("div");
-    div.className = `focus-option-card ${opt.id === selectedFocusId ? "selected" : ""}`;
+    div.className = `focus-option-card ${isSelected ? "selected" : ""}`;
+    div.setAttribute("role", "radio");
+    div.setAttribute("aria-checked", isSelected ? "true" : "false");
+    div.setAttribute("tabindex", "0");
     div.innerHTML = `
-      <h4>${opt.title}</h4>
-      <p>${opt.description}</p>
+      <span class="focus-radio-circle" aria-hidden="true"></span>
+      <div class="focus-option-body">
+        <div class="focus-option-top">
+          <h4>${opt.title}</h4>
+          <span class="focus-option-state-pill">${isSelected ? "Vald inriktning" : "Välj"}</span>
+        </div>
+        <p>${opt.description}</p>
+      </div>
     `;
     div.onclick = () => {
       selectedFocusId = opt.id;
       renderFocusOptions();
+    };
+    div.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectedFocusId = opt.id;
+        renderFocusOptions();
+      }
     };
     list.appendChild(div);
   });
@@ -259,7 +276,7 @@ function resetAllSliders() {
   updateLivePreview();
 }
 
-// --- BERÄKNINGSMOTOR MED TVÅSIDIGA VARNINGAR, LAFFERKURVA & BALANSERAT HUMÖR ---
+// --- BERÄKNINGSMOTOR MED REALISTISKA SKATTEBASVIKTER, TVÅSIDIGA VARNINGAR & BALANSERAT HUMÖR ---
 function calculateYearProjection(state) {
   const ev = state.activeEvent?.effects || {};
   const effectiveEconomyBase = state.economyBase * (1 + (ev.economyBaseMod || 0));
@@ -267,7 +284,6 @@ function calculateYearProjection(state) {
   const sliderWarnings = {}; // id -> { type: "warn-high" | "warn-low", text: string }
 
   let totalRevenue = 0;
-  let totalTaxRateSum = 0;
   let growthEffectFromTaxes = 0;
   let taxBaseDragNextYear = 0;
   let worsenedSparks = 0;
@@ -279,7 +295,7 @@ function calculateYearProjection(state) {
   };
 
   const revenueDetails = state.revenues.map(rev => {
-    const highWarnThreshold = rev.highWarnThreshold ?? (rev.lafferThreshold ?? 0.36);
+    const highWarnThreshold = rev.highWarnThreshold ?? (rev.defaultRate + 0.06);
     const lowWarnThreshold = rev.lowWarnThreshold ?? Math.max(rev.min + 0.02, rev.defaultRate - 0.07);
     const slope = rev.lafferSlope ?? 1.5;
 
@@ -293,10 +309,10 @@ function calculateYearProjection(state) {
 
     const amount = Math.round(effectiveEconomyBase * rev.baseShare * rev.rate * efficiency);
     totalRevenue += amount;
-    totalTaxRateSum += rev.rate;
 
-    // Förändring jämfört med ingångsvärdet detta år
-    const deltaFromEntry = rev.rate - (rev.entryRate ?? rev.defaultRate);
+    // Förändring jämfört med årets ingångsvärde (som ärvt föregående års beslut)
+    const entryRate = rev.entryRate ?? rev.defaultRate;
+    const deltaFromEntry = rev.rate - entryRate;
     if (deltaFromEntry > 0.004) worsenedSparks += 1;
 
     // Tillväxt: sänkt skatt ger viss stimulans, höjd skatt dämpar
@@ -306,16 +322,16 @@ function calculateYearProjection(state) {
       taxBaseDragNextYear += excessHigh * 0.14;
       sliderWarnings[rev.id] = {
         type: "warn-high",
-        text: rev.highWarningText || `För hög nivå (${Math.round(rev.rate * 100)} %): risk för skatteflykt/minskat arbetsutbud och svagare skattebas framöver.`
+        text: rev.highWarningText || "Högt skattetryck här ökar risken för minskat arbetsutbud eller skatteplanering, vilket kan dämpa intäkterna framöver."
       };
     } else if (deficitLow > 0) {
       sliderWarnings[rev.id] = {
         type: "warn-low",
-        text: rev.lowWarningText || `Låg skattesats (${Math.round(rev.rate * 100)} %): minskar statsintäkterna och riskerar större underskott och ränteoro.`
+        text: rev.lowWarningText || "Låg skattesats här urholkar statens intäkter och riskerar större underskott samt oro på räntemarknaden."
       };
     }
 
-    // Humör: höjd skatt ökar missnöje, sänkt skatt sänker missnöje (gör gruppen gladare)
+    // Humör: höjd skatt ökar missnöje, sänkt skatt sänker missnöje (gör grupper gladare)
     if (rev.moodImpact) {
       moodDelta.popular += deltaFromEntry * 115 * (rev.moodImpact.popular || 0);
       moodDelta.middle += deltaFromEntry * 115 * (rev.moodImpact.middle || 0);
@@ -355,14 +371,14 @@ function calculateYearProjection(state) {
       moodDelta.popular += shortfall * 0.6;
       sliderWarnings[exp.id] = {
         type: "warn-low",
-        text: exp.lowWarningText || `För lågt anslag (${exp.amount} enh.): risk för nedskärningschock, sämre service och samhällsfriktion.`
+        text: exp.lowWarningText || "Låga anslag här ökar risken för kännbara nedskärningar, sämre samhällsservice och växande missnöje."
       };
     } else if (exp.amount > highThreshold) {
       const excess = (exp.amount - highThreshold) / 10;
       confidencePenaltyFromState += excess * 1.2;
       sliderWarnings[exp.id] = {
         type: "warn-high",
-        text: exp.highWarningText || `Mycket högt anslag (${exp.amount} enh.): tynger budgetsaldot kraftigt och kan väcka marknadens skepsis.`
+        text: exp.highWarningText || "Kraftigt uppdrivna anslag här tynger budgetsaldot och kan väcka långivarnas misstro."
       };
     }
   });
@@ -376,7 +392,7 @@ function calculateYearProjection(state) {
 
   // Ränta och räntekostnad
   const debtRatio = state.debt / effectiveEconomyBase;
-  const confidenceGap = Math.max(0, (60 - state.marketConfidence) / 100);
+  const confidenceGap = Math.max(0, (55 - state.marketConfidence) / 100);
   const survivalDrag = state.survivalMode ? (state.yearIndex - 4) * 0.005 : 0;
 
   const interestRate = Math.max(
@@ -384,7 +400,7 @@ function calculateYearProjection(state) {
     state.baseInterestRate +
       (ev.interestRateMod || 0) +
       Math.pow(Math.max(0, debtRatio - 0.50), 2) * 0.14 +
-      confidenceGap * 0.09 +
+      confidenceGap * 0.085 +
       survivalDrag
   );
 
@@ -402,7 +418,7 @@ function calculateYearProjection(state) {
     taxBaseDragNextYear -
     (state.survivalMode ? 0.004 : 0);
 
-  // Tillväxtens effekt på humöret: svag tillväxt skapar oro, stark tillväxt lättar trycket
+  // Tillväxtens effekt på humöret: svag tillväxt skapar oro, god tillväxt lättar trycket
   if (growth < 0.005) {
     const slumpFactor = (0.005 - growth) * 100;
     moodDelta.popular += slumpFactor * 1.8;
@@ -417,9 +433,8 @@ function calculateYearProjection(state) {
   // Marknadsförtroende: förbättras när underskottet minskar eller skulden amorteras
   const deficitToBase = balance / effectiveEconomyBase;
   let confidenceDelta = (ev.confidenceMod || 0) - confidencePenaltyFromState;
-  confidenceDelta += deficitToBase * 135;
+  confidenceDelta += deficitToBase * 145;
   if (debtRatio > 0.85) confidenceDelta -= (debtRatio - 0.85) * 16;
-  if (totalTaxRateSum > 0.92) confidenceDelta -= (totalTaxRateSum - 0.92) * 20;
 
   const nextConfidence = clamp(Math.round(state.marketConfidence + confidenceDelta), 0, 100);
 
@@ -517,7 +532,7 @@ function renderSliders() {
       </div>
       <div class="slider-meta-row">
         <span class="slider-desc">${rev.description || ""}</span>
-        <span class="slider-entry-hint">Ingång: ${entryPct} %</span>
+        <span class="slider-entry-hint">Ingång i år: ${entryPct} %</span>
       </div>
       <input type="range" min="${rev.min}" max="${rev.max}" step="${rev.step}" value="${rev.rate}" data-rev-idx="${idx}">
       <div class="slider-warning-rect" id="rev-warn-${rev.id}"></div>
@@ -544,7 +559,7 @@ function renderSliders() {
       </div>
       <div class="slider-meta-row">
         <span class="slider-desc">${exp.description || ""}</span>
-        <span class="slider-entry-hint">Ingång: ${entryAmt} enh.</span>
+        <span class="slider-entry-hint">Ingång i år: ${entryAmt} enh.</span>
       </div>
       <input type="range" min="${exp.min}" max="${exp.max}" step="${exp.step}" value="${exp.amount}" data-exp-idx="${idx}">
       <div class="slider-warning-rect" id="exp-warn-${exp.id}"></div>
@@ -610,7 +625,7 @@ function updateLivePreview() {
 
   document.getElementById("total-rev-text").textContent = `${proj.totalRevenue} enh.`;
   document.getElementById("total-exp-text").textContent = `${proj.totalExpenditure} enh.`;
-  const maxBar = Math.max(proj.totalRevenue, proj.totalExpenditure, 1100);
+  const maxBar = Math.max(proj.totalRevenue, proj.totalExpenditure, 1050);
   document.getElementById("rev-bar-fill").style.width = `${Math.min(100, (proj.totalRevenue / maxBar) * 100)}%`;
   document.getElementById("exp-bar-fill").style.width = `${Math.min(100, (proj.totalExpenditure / maxBar) * 100)}%`;
 
@@ -633,8 +648,8 @@ function renderMoodBars(currentMoods, projectedMoods) {
   const container = document.getElementById("mood-bars-container");
   const labels = currentScenario.classLabels || {
     popular: { name: "Arbetare", desc: "Löntagare & breda hushåll" },
-    middle: { name: "Medelklass", desc: "Tjänstemän & småföretagare" },
-    elite: { name: "Överklass", desc: "Kapital, bolag & högre inkomster" }
+    middle: { name: "Medelklass", desc: "Tjänstemän & medelklass" },
+    elite: { name: "Överklass", desc: "Kapitalägare & näringsliv" }
   };
 
   container.innerHTML = "";
@@ -726,7 +741,7 @@ function commitYear() {
     simState.activeEvent = null;
   }
 
-  // Uppdatera ingångsvärden inför det nya året
+  // Nuvarande fastställda värden blir ingångsvärden för det nya året
   captureEntryValues();
 
   renderSimulationView();
@@ -858,7 +873,7 @@ function renderIdeologyMatch() {
 
   const taxSum = simState.revenues.reduce((s, r) => s + r.rate, 0);
   const welfareItem = simState.expenditures.find(e => e.id === "welfare") || simState.expenditures[0];
-  const welfareShare = welfareItem ? welfareItem.amount / simState.economyBase : 0.1;
+  const welfareShare = welfareItem ? welfareItem.amount / simState.economyBase : 0.14;
   const debtRatio = simState.debt / simState.economyBase;
 
   let best = profiles[0];
