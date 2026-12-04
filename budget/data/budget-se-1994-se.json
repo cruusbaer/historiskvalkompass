@@ -1,0 +1,226 @@
+{
+  "id": "se-1994",
+  "title": "Sverige 1994: Saneringsprogrammet",
+  "era": "Krisår • Modern välfärdsstat",
+  "startYear": 1994,
+  "maxYears": 4,
+  "description": "Efter fastighetskraschen och kronförsvaret har Sverige ett av västvärldens största budgetunderskott. Räntorna är höga, arbetslösheten biter sig fast och obligationsmarknaden bevakar varje beslut.",
+  "context": "Du tillträder som finansminister efter valet 1994. Statsskulden närmar sig 80 % av ekonomins bas och räntekostnaderna äter upp en växande del av budgeten. Du har fyra år på dig fram till valet 1998.",
+  "initialState": {
+    "economyBase": 2600,
+    "debt": 2050,
+    "baseGrowth": 0.015,
+    "baseInterestRate": 0.075,
+    "marketConfidence": 38,
+    "moods": {
+      "popular": 48,
+      "middle": 42,
+      "elite": 45
+    }
+  },
+  "classLabels": {
+    "popular": {
+      "name": "Underifrån (Löntagare & bidragstagare)",
+      "desc": "Reagerar starkt på moms, välfärdsnivåer & arbetslöshet"
+    },
+    "middle": {
+      "name": "Mitten (Tjänstemän & medelklass)",
+      "desc": "Reagerar på inkomstskatt, ränteläge & samhällsservice"
+    },
+    "elite": {
+      "name": "Uppifrån (Näringsliv & obligationsmarknad)",
+      "desc": "Reagerar på bolags-/förmögenhetsskatt & budgetdisciplin"
+    }
+  },
+  "focusOptions": [
+    {
+      "id": "debt_cleanup",
+      "metric": "debt",
+      "title": "Sanera statsskulden & återvinn förtroendet",
+      "description": "Pressa ned skuldkvoten tydligt och få obligationsmarknaden att sänka räntorna."
+    },
+    {
+      "id": "protect_welfare",
+      "metric": "popular",
+      "title": "Värna välfärden & breda lager",
+      "description": "Undvik att vanligt folk bär hela bördan – håll missnöjet underifrån i schack."
+    },
+    {
+      "id": "boost_growth",
+      "metric": "growth",
+      "title": "Få fart på tillväxt & företagande",
+      "description": "Håll nere skatterna på företag och kapital för att lyfta tillväxten ur krisen."
+    }
+  ],
+  "revenues": [
+    {
+      "id": "income_tax",
+      "name": "Inkomstskatt",
+      "description": "Bred beskattning av löner och förvärvsinkomster.",
+      "rate": 0.31,
+      "defaultRate": 0.31,
+      "min": 0.20,
+      "max": 0.45,
+      "step": 0.01,
+      "baseShare": 0.46,
+      "elasticity": 0.28,
+      "growthSensitivity": 0.07,
+      "moodImpact": { "popular": 0.25, "middle": 0.55, "elite": 0.15 }
+    },
+    {
+      "id": "consumption_tax",
+      "name": "Moms & punktskatter",
+      "description": "Platt konsumtionsskatt – ger snabba pengar men slår hårt underifrån.",
+      "rate": 0.22,
+      "defaultRate": 0.22,
+      "min": 0.12,
+      "max": 0.32,
+      "step": 0.01,
+      "baseShare": 0.32,
+      "elasticity": 0.18,
+      "growthSensitivity": 0.05,
+      "moodImpact": { "popular": 0.75, "middle": 0.35, "elite": 0.05 }
+    },
+    {
+      "id": "corporate_tax",
+      "name": "Bolagsskatt",
+      "description": "Skatt på företagens vinster – påverkar investeringsviljan.",
+      "rate": 0.28,
+      "defaultRate": 0.28,
+      "min": 0.15,
+      "max": 0.45,
+      "step": 0.01,
+      "baseShare": 0.14,
+      "elasticity": 0.35,
+      "growthSensitivity": 0.12,
+      "moodImpact": { "popular": -0.05, "middle": 0.10, "elite": 0.70 }
+    },
+    {
+      "id": "wealth_tax",
+      "name": "Förmögenhets- & fastighetsskatt",
+      "description": "Symbolladdad skatt på kapital och boende med hög politisk friktion.",
+      "rate": 0.12,
+      "defaultRate": 0.12,
+      "min": 0.00,
+      "max": 0.25,
+      "step": 0.01,
+      "baseShare": 0.08,
+      "elasticity": 0.42,
+      "growthSensitivity": 0.09,
+      "moodImpact": { "popular": -0.10, "middle": 0.35, "elite": 0.85 }
+    }
+  ],
+  "expenditures": [
+    {
+      "id": "welfare",
+      "name": "Välfärd, pensioner & a-kassa",
+      "description": "Ersättningsnivåer, barnbidrag och trygghetssystem.",
+      "amount": 430,
+      "baseline": 430,
+      "min": 280,
+      "max": 540,
+      "step": 10,
+      "minRequired": 330,
+      "growthSensitivity": 0.002,
+      "moodImpact": { "popular": 1.1, "middle": 0.45, "elite": -0.1 }
+    },
+    {
+      "id": "healthcare_school",
+      "name": "Sjukvård & skola",
+      "description": "Statsbidrag till kommuner och landsting för vård och utbildning.",
+      "amount": 260,
+      "baseline": 260,
+      "min": 180,
+      "max": 340,
+      "step": 10,
+      "minRequired": 210,
+      "growthSensitivity": 0.006,
+      "moodImpact": { "popular": 0.5, "middle": 0.7, "elite": 0.1 }
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastruktur & näringslivsstöd",
+      "description": "Vägar, järnväg, forskning och omställningsstöd.",
+      "amount": 130,
+      "baseline": 130,
+      "min": 60,
+      "max": 220,
+      "step": 10,
+      "minRequired": 80,
+      "growthSensitivity": 0.014,
+      "moodImpact": { "popular": 0.15, "middle": 0.2, "elite": 0.45 }
+    },
+    {
+      "id": "defense_admin",
+      "name": "Försvar, rättsväsende & förvaltning",
+      "description": "Statens kärnuppgifter och myndighetsutövning.",
+      "amount": 150,
+      "baseline": 150,
+      "min": 90,
+      "max": 220,
+      "step": 10,
+      "minRequired": 115,
+      "growthSensitivity": 0.001,
+      "moodImpact": { "popular": 0.1, "middle": 0.35, "elite": 0.3 }
+    }
+  ],
+  "yearlyEvents": [
+    {
+      "year": 1995,
+      "title": "1995: EU-inträdet och konvergenskraven",
+      "description": "Sverige blir medlem i EU. För att klara konvergenskraven och lugna valpsjukan på obligationsmarknaden krävs tydlig budgetdisciplin, samtidigt som EU-avgiften belastar finanserna.",
+      "effectSummary": "Förtroende -4 • Tillväxt +0,5 % (exportlyft)",
+      "effects": {
+        "confidenceMod": -4,
+        "growthMod": 0.005,
+        "middleMood": 2
+      }
+    },
+    {
+      "year": 1996,
+      "title": "1996: Sparpaketen och ersättningsnivåerna",
+      "description": "Sänkta ersättningsnivåer i a-kassa och sjukförsäkring väcker kraftiga fackliga protester och demonstrationer runt om i landet, medan räntorna börjar röra sig nedåt.",
+      "effectSummary": "Missnöje underifrån +6 • Räntetryck -0,5 %",
+      "effects": {
+        "popularMood": 6,
+        "interestRateMod": -0.005,
+        "confidenceMod": 3
+      }
+    },
+    {
+      "year": 1997,
+      "title": "1997: Asienkrisen och valåret närmar sig",
+      "description": "Finansiell oro i Asien skapar nervositet på världens börser. Samtidigt växer trycket från väljarna inför riksdagsvalet 1998 att återställa satsningar i vård, skola och omsorg.",
+      "effectSummary": "Tillväxt -0,6 % • Missnöje mitten +4",
+      "effects": {
+        "growthMod": -0.006,
+        "middleMood": 4,
+        "popularMood": 3
+      }
+    }
+  ],
+  "ideologyProfiles": [
+    {
+      "name": "Stram saneringspolitik (Persson/Åsbrink-linjen)",
+      "description": "Breda skattehöjningar kombinerat med tydliga besparingar för att knäcka underskottet och vinna marknadens förtroende.",
+      "targetTaxSum": 0.98,
+      "targetWelfareShare": 0.145,
+      "targetDebtRatio": 0.72
+    },
+    {
+      "name": "Marknadsliberal utbudspolitik",
+      "description": "Lägre skatter på företag och arbete finansierat med kraftigt minskade offentliga utgifter.",
+      "targetTaxSum": 0.76,
+      "targetWelfareShare": 0.115,
+      "targetDebtRatio": 0.68
+    },
+    {
+      "name": "Traditionell välfärdsexpansion",
+      "description": "Hög skattenivå för att freda och bygga ut välfärdssystemen även i kärva tider.",
+      "targetTaxSum": 1.06,
+      "targetWelfareShare": 0.185,
+      "targetDebtRatio": 0.85
+    }
+  ],
+  "historicalOutcome": "I verkligheten genomförde regeringen ett av efterkrigstidens hårdaste saneringsprogram med både skattehöjningar (bl.a. värnskatt och höjda egenavgifter) och besparingar i trygghetssystemen. Budgetunderskottet vändes till överskott 1998 och räntorna föll kraftigt – men priset var ett utbrett missnöje som bidrog till att Socialdemokraterna gjorde sitt sämsta val sedan 1921 (36,4 %) i riksdagsvalet 1998."
+}
