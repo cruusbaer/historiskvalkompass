@@ -1,0 +1,29 @@
+{
+  "defaultCategory": "Krisår",
+  "categories": [
+    {
+      "id": "Krisår",
+      "label": "Krisår & stålbad",
+      "description": "Akuta skuldkriser, inflation och statsfinansiella nödlägen där varje reglage gör ont.",
+      "bgColor": "#f7ecee"
+    },
+    {
+      "id": "Goda tider",
+      "label": "Goda tider & reformutrymme",
+      "description": "Högkonjunktur och tillväxt – utmaningen är att fördela överskott utan att överhetta ekonomin.",
+      "bgColor": "#e6f0ea"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "se-1994",
+      "category": "Krisår",
+      "active": true,
+      "file": "budget-se-1994-se.json",
+      "title": "Sverige 1994: Saneringsprogrammet",
+      "year": 1994,
+      "lead": "Rekordunderskott, skenande statsskuld och marknadens dom.",
+      "description": "Efter 90-talskrisens bankkrasch och valutafall tillträder en ny regering mitt i ett statsfinansiellt stålbad. Hur får du ihop budgeten fram till valet 1998 utan att slita sönder samhället?"
+    }
+  ]
+}
