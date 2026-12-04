@@ -37,7 +37,21 @@
   font-size: 0.8rem;
 }
 
-/* Fokusval före start */
+/* Fokusval före start – tydligt interaktiva valkort */
+.focus-picker-section {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.focus-picker-heading {
+  margin: 0 0 4px 0;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
 .focus-options-list {
   display: flex;
   flex-direction: column;
@@ -45,35 +59,107 @@
 }
 
 .focus-option-card {
-  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   padding: 14px 16px;
-  background: #fff;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
 }
 
 .focus-option-card:hover {
   border-color: var(--accent);
   background: #f8fbff;
+  box-shadow: 0 3px 8px rgba(0, 86, 179, 0.10);
+  transform: translateY(-1px);
 }
 
 .focus-option-card.selected {
   border-color: var(--accent);
   border-width: 2px;
-  background: #f0f7ff;
+  background: #eaf3fd;
+  box-shadow: 0 2px 6px rgba(0, 86, 179, 0.14);
+}
+
+.focus-radio-circle {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.focus-option-card:hover .focus-radio-circle {
+  border-color: var(--accent);
+}
+
+.focus-option-card.selected .focus-radio-circle {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.focus-option-card.selected .focus-radio-circle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.focus-option-body {
+  flex: 1;
+}
+
+.focus-option-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
 }
 
 .focus-option-card h4 {
-  margin: 0 0 4px 0;
+  margin: 0;
   font-size: 1rem;
   color: #1a2530;
+}
+
+.focus-option-state-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+.focus-option-card:hover .focus-option-state-pill {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.focus-option-card.selected .focus-option-state-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .focus-option-card p {
   margin: 0;
   font-size: 0.88rem;
-  color: #495057;
+  color: #334155;
 }
 
 /* Statusrad & Händelsekort */
