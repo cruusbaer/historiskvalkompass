@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Historisk Finansminister</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="budget.css">
+</head>
+<body>
+
+<div class="container">
+  <header id="main-header">
+    <div class="header-top-row">
+      <h1 id="header-title" title="Tillbaka till startsidan för Historisk Finansminister">Historisk Finansminister</h1>
+      <a href="../index.html" class="back-to-compass-link">← Historisk Valkompass</a>
+    </div>
+    <p class="tagline" id="header-tagline">Hade du klarat att balansera rikets finanser i dåtidens kriser och högkonjunkturer?</p>
+  </header>
+
+  <!-- VY 1: STARTSIDA / SCENARIOVAL -->
+  <main id="view-home">
+    <div id="category-header" class="category-header">
+      <h2 id="active-category-title"></h2>
+      <p id="active-category-desc" class="category-description"></p>
+    </div>
+
+    <div id="scenarios-grid-container" class="elections-grid">
+      <!-- Laddas in via budgets.json -->
+    </div>
+
+    <section id="category-switcher-section" class="category-switcher" style="display:none;">
+      <h3 class="switcher-heading">Fler epoker &amp; lägen</h3>
+      <div id="category-buttons" class="category-buttons"></div>
+    </section>
+
+    <div class="gemini-footer">
+      Historisk Finansminister • En del av Historisk Valkompass
+    </div>
+  </main>
+
+  <!-- VY 2: FOKUSVAL FÖRE ÅR 1 -->
+  <main id="view-focus" style="display:none;">
+    <span id="focus-era-tag" class="tag"></span>
+    <h2 id="focus-title" style="margin: 4px 0 8px 0;"></h2>
+    <p id="focus-description" class="election-desc"></p>
+
+    <div id="focus-context" class="context-box" style="margin-top: 14px;"></div>
+
+    <h3 style="margin: 20px 0 6px 0; font-size: 1.08rem;">Välj ditt politiska huvudfokus inför mandatperioden</h3>
+    <p class="tagline" style="margin-bottom: 12px;">Ditt val avgör vad du främst utvärderas mot efter 4 år:</p>
+
+    <div id="focus-options-list" class="focus-options-list"></div>
+
+    <div class="nav-btns" style="margin-top: 22px;">
+      <button type="button" class="btn btn-outline" onclick="showHome()">← Byt scenario</button>
+      <button type="button" class="btn" id="start-mandate-btn" onclick="beginMandate()">Tillträda som finansminister (År 1) →</button>
+    </div>
+  </main>
+
+  <!-- VY 3: BUDGETSIMULATOR (ÅR 1–4 + ÖVERLEVNADSLÄGE) -->
+  <main id="view-sim" style="display:none;">
+    <div class="sim-status-bar">
+      <div>
+        <span id="sim-year-badge" class="tag"></span>
+        <span id="sim-mode-badge" class="tag tag-subtle" style="display:none;">Överlevnadsläge</span>
+      </div>
+      <span id="sim-focus-label" class="q-progress-text"></span>
+    </div>
+
+    <!-- Händelsekort / Inspel (visas År 2, 3, 4) -->
+    <div id="event-card" class="event-card" style="display:none;">
+      <div class="event-card-label">Omvärldsinspel</div>
+      <h3 id="event-title"></h3>
+      <p id="event-desc"></p>
+      <div id="event-effect-summary" class="event-effect-pill"></div>
+    </div>
+
+    <!-- Översikt: Budgetsaldo, Statsskuld, Tillväxt -->
+    <div class="macro-grid">
+      <div class="macro-card">
+        <span class="macro-label">Budgetsaldo (prognos)</span>
+        <strong id="macro-balance" class="macro-value">0</strong>
+        <span id="macro-balance-sub" class="macro-sub">Intäkter minus utgifter &amp; ränta</span>
+      </div>
+      <div class="macro-card">
+        <span class="macro-label">Statsskuld / Skuldkvot</span>
+        <strong id="macro-debt" class="macro-value">0</strong>
+        <span id="macro-debt-sub" class="macro-sub">Ränta: 0 %</span>
+      </div>
+      <div class="macro-card">
+        <span class="macro-label">Tillväxt &amp; Förtroende</span>
+        <strong id="macro-growth" class="macro-value">0,0 %</strong>
+        <span id="macro-confidence-sub" class="macro-sub">Marknadsförtroende: 50/100</span>
+      </div>
+    </div>
+
+    <!-- Klasshumör: Underifrån, Mitten, Uppifrån -->
+    <div class="mood-panel">
+      <div class="mood-panel-header">
+        <strong>Samhällsgruppernas missnöje &amp; tryck</strong>
+        <span class="macro-sub">Vid 100 utlöses revolt / regeringskris</span>
+      </div>
+      <div id="mood-bars-container" class="mood-bars-container"></div>
+    </div>
+
+    <!-- Budgetstapel: Intäkter vs Utgifter -->
+    <div class="budget-compare-box">
+      <div class="budget-compare-row">
+        <span>Totala intäkter: <strong id="total-rev-text">0</strong></span>
+        <span>Totala utgifter (inkl. ränta): <strong id="total-exp-text">0</strong></span>
+      </div>
+      <div class="budget-dual-bar">
+        <div class="budget-bar-group">
+          <div class="bar-track" style="margin:0;">
+            <div id="rev-bar-fill" class="bar-fill" style="background-color:#2e7d32; width:50%;"></div>
+          </div>
+        </div>
+        <div class="budget-bar-group">
+          <div class="bar-track" style="margin:0;">
+            <div id="exp-bar-fill" class="bar-fill" style="background-color:#0056b3; width:50%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reglage: 4 Intäkter + 4 Utgifter -->
+    <div class="sliders-columns">
+      <section class="slider-section">
+        <h3>Intäkter (Skattesatser)</h3>
+        <div id="revenues-sliders"></div>
+      </section>
+
+      <section class="slider-section">
+        <h3>Utgifter (Enheter)</h3>
+        <div id="expenditures-sliders"></div>
+        <div class="locked-interest-row">
+          <div>
+            <strong>Räntebetalningar på statsskulden</strong>
+            <div class="macro-sub" id="interest-rate-detail">Låst utgift baserad på skuld &amp; förtroende</div>
+          </div>
+          <span id="locked-interest-value" class="slider-unit-badge">0</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="nav-btns" style="margin-top: 20px;">
+      <button type="button" class="btn btn-outline" onclick="showHome()">Avbryt</button>
+      <button type="button" class="btn" id="commit-year-btn" onclick="commitYear()">Fastställ budget för År 1 →</button>
+    </div>
+  </main>
+
+  <!-- VY 4: UTVÄRDERING / SLUTRESULTAT -->
+  <main id="view-summary" style="display:none;">
+    <span id="summary-badge" class="tag"></span>
+    <h2 id="summary-title" style="margin: 6px 0 8px 0;"></h2>
+    <p id="summary-lead" class="election-lead"></p>
+
+    <!-- Fokusutvärdering -->
+    <div id="summary-focus-box" class="result-item" style="margin-top: 16px;"></div>
+
+    <!-- Klassernas dom -->
+    <h3 style="margin: 20px 0 8px 0; font-size: 1.08rem;">Samhällsgruppernas dom efter perioden</h3>
+    <div id="summary-classes-list"></div>
+
+    <!-- Ideologisk profil -->
+    <div id="summary-ideology-box" class="result-item" style="margin-top: 16px;"></div>
+
+    <!-- Historiskt facit -->
+    <div id="summary-historical-box" class="context-box" style="border-left-color: var(--accent); margin-top: 16px;"></div>
+
+    <!-- Årslogg -->
+    <div style="margin-top: 16px;">
+      <button type="button" class="breakdown-toggle" onclick="toggleYearLog()">Visa årsöversikt (år för år) ▼</button>
+      <div id="year-log-box" style="display:none; margin-top: 10px;"></div>
+    </div>
+
+    <div class="nav-btns" style="margin-top: 24px; flex-wrap: wrap;">
+      <button type="button" class="btn btn-secondary" onclick="showHome()">Välj annat scenario</button>
+      <button type="button" class="btn btn-outline" id="retry-checkpoint-btn" onclick="restoreCheckpoint()" style="display:none;">↺ Försök igen från År 4</button>
+      <button type="button" class="btn" id="survival-btn" onclick="startSurvivalMode()" style="display:none;">Fortsätt i överlevnadsläge →</button>
+    </div>
+  </main>
+</div>
+
+<script src="budget.js"></script>
+</body>
+</html>
