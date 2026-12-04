@@ -47,10 +47,11 @@
 
     <div id="focus-context" class="context-box" style="margin-top: 14px;"></div>
 
-    <h3 style="margin: 20px 0 6px 0; font-size: 1.08rem;">Välj ditt politiska huvudfokus inför mandatperioden</h3>
-    <p class="tagline" style="margin-bottom: 12px;">Ditt val avgör vad du främst utvärderas mot efter 4 år:</p>
-
-    <div id="focus-options-list" class="focus-options-list"></div>
+    <div class="focus-picker-section">
+      <h3 class="focus-picker-heading">Välj ditt politiska huvudfokus inför mandatperioden</h3>
+      <p class="tagline" style="margin-bottom: 12px;">Klicka på den inriktning du vill utvärderas mot efter 4 år:</p>
+      <div id="focus-options-list" class="focus-options-list" role="radiogroup" aria-label="Politiskt huvudfokus"></div>
+    </div>
 
     <div class="nav-btns" style="margin-top: 22px;">
       <button type="button" class="btn btn-outline" onclick="showHome()">← Byt scenario</button>
@@ -126,19 +127,19 @@
 
     <!-- Verktygsrad för reglagen -->
     <div class="sliders-toolbar">
-      <span class="macro-sub">Varje reglage visar ingångsvärdet vid årets början.</span>
-      <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSliders()">↺ Återställ alla reglage</button>
+      <span class="macro-sub">Dina fastställda nivåer följer med till nästa år. ↺ återställer till årets ingångsvärde.</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSliders()">↺ Återställ årets ändringar</button>
     </div>
 
     <!-- Reglage: 4 Intäkter + 4 Utgifter -->
     <div class="sliders-columns">
       <section class="slider-section slider-section--revenue">
-        <h3>Intäkter (Skattesatser)</h3>
+        <h3>Intäkter (Samlade skattesatser)</h3>
         <div id="revenues-sliders"></div>
       </section>
 
       <section class="slider-section slider-section--expenditure">
-        <h3>Utgifter (Enheter)</h3>
+        <h3>Utgifter (Offentlig sektor)</h3>
         <div id="expenditures-sliders"></div>
         <div class="locked-interest-row">
           <div>
