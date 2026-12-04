@@ -1,5 +1,12 @@
 /* Kompletterande stil för Historisk Finansminister (ärver variabler & grundstil från ../style.css) */
 
+:root {
+  --revenue-color: #1b7a43;
+  --revenue-soft: #eef8f2;
+  --expenditure-color: #0056b3;
+  --expenditure-soft: #eff5fc;
+}
+
 .header-top-row {
   display: flex;
   justify-content: space-between;
@@ -144,7 +151,7 @@
 }
 
 .macro-value.positive {
-  color: #2e7d32;
+  color: #1b7a43;
 }
 
 .macro-value.negative {
@@ -156,7 +163,7 @@
   color: #6c757d;
 }
 
-/* Klasshumör-panel */
+/* Klasshumör-panel med gubbar */
 .mood-panel {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -183,7 +190,7 @@
 
 .mood-item {
   background: #f8f9fa;
-  padding: 8px 10px;
+  padding: 10px;
   border-radius: 6px;
   border: 1px solid #e9ecef;
 }
@@ -191,15 +198,67 @@
 .mood-item-top {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 6px;
   font-size: 0.82rem;
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.mood-face-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+}
+
+.mood-face {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.mood-status-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e9ecef;
+  color: #334155;
 }
 
 .mood-item-desc {
   font-size: 0.74rem;
   color: #6c757d;
-  margin-top: 4px;
+  margin-top: 5px;
+}
+
+/* Live-varningar */
+.warnings-panel {
+  background: #fff5f5;
+  border: 1px solid #f5c2c7;
+  border-left: 4px solid #c62828;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.warnings-header {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9b1c1c;
+  margin-bottom: 6px;
+}
+
+.warnings-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: #7f1d1d;
+}
+
+.warnings-list li {
+  margin-bottom: 3px;
 }
 
 /* Budgetjämförelse */
@@ -226,7 +285,7 @@
   gap: 10px;
 }
 
-/* Reglage */
+/* Reglage med skilda färger för intäkter och utgifter */
 .sliders-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -240,12 +299,46 @@
   background: #fff;
 }
 
-.slider-section h3 {
+.slider-section--revenue {
+  border-top: 4px solid var(--revenue-color);
+}
+
+.slider-section--revenue h3 {
   margin: 0 0 12px 0;
   font-size: 1rem;
-  color: var(--accent);
+  color: var(--revenue-color);
   border-bottom: 1px solid #f1f3f5;
   padding-bottom: 6px;
+}
+
+.slider-section--revenue input[type="range"] {
+  accent-color: var(--revenue-color);
+}
+
+.slider-section--revenue .slider-unit-badge {
+  background: var(--revenue-soft);
+  color: var(--revenue-color);
+}
+
+.slider-section--expenditure {
+  border-top: 4px solid var(--expenditure-color);
+}
+
+.slider-section--expenditure h3 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  color: var(--expenditure-color);
+  border-bottom: 1px solid #f1f3f5;
+  padding-bottom: 6px;
+}
+
+.slider-section--expenditure input[type="range"] {
+  accent-color: var(--expenditure-color);
+}
+
+.slider-section--expenditure .slider-unit-badge {
+  background: var(--expenditure-soft);
+  color: var(--expenditure-color);
 }
 
 .slider-control {
@@ -277,8 +370,6 @@
 .slider-unit-badge {
   font-size: 0.82rem;
   font-weight: 700;
-  background: #eef2f6;
-  color: #1a2530;
   padding: 2px 7px;
   border-radius: 4px;
   white-space: nowrap;
@@ -292,7 +383,6 @@
 
 .slider-control input[type="range"] {
   width: 100%;
-  accent-color: var(--accent);
   cursor: pointer;
 }
 
