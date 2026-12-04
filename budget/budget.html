@@ -95,19 +95,13 @@
       </div>
     </div>
 
-    <!-- Klasshumör: Underifrån, Mitten, Uppifrån -->
+    <!-- Klasshumör: Arbetare, Medelklass, Överklass -->
     <div class="mood-panel">
       <div class="mood-panel-header">
-        <strong>Stämningen i samhällsklasserna (prognos)</strong>
-        <span class="macro-sub">Vid 100 utlöses revolt / regeringskris</span>
+        <strong>Stämningen bland grupperna (prognos)</strong>
+        <span class="macro-sub">Vid 100 i missnöje utlöses revolt / regeringskris</span>
       </div>
       <div id="mood-bars-container" class="mood-bars-container"></div>
-    </div>
-
-    <!-- Live-varningar vid risknivåer eller hårt tryck -->
-    <div id="live-warnings-panel" class="warnings-panel" style="display:none;">
-      <div class="warnings-header">Riskvarningar från nuvarande budgetläge</div>
-      <ul id="live-warnings-list" class="warnings-list"></ul>
     </div>
 
     <!-- Budgetstapel: Intäkter vs Utgifter -->
@@ -128,6 +122,12 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Verktygsrad för reglagen -->
+    <div class="sliders-toolbar">
+      <span class="macro-sub">Varje reglage visar ingångsvärdet vid årets början.</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSliders()">↺ Återställ alla reglage</button>
     </div>
 
     <!-- Reglage: 4 Intäkter + 4 Utgifter -->
@@ -164,7 +164,7 @@
 
     <div id="summary-focus-box" class="result-item" style="margin-top: 16px;"></div>
 
-    <h3 style="margin: 20px 0 8px 0; font-size: 1.08rem;">Samhällsgruppernas dom efter perioden</h3>
+    <h3 style="margin: 20px 0 8px 0; font-size: 1.08rem;">Gruppernas dom efter perioden</h3>
     <div id="summary-classes-list"></div>
 
     <div id="summary-ideology-box" class="result-item" style="margin-top: 16px;"></div>
