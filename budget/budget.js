@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function loadBudgetsManifest() {
   try {
-    const response = await fetch("data/budgets.json");
+    const response = await fetch(`data/budgets.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error("Kunde inte ladda data/budgets.json");
     budgetsManifest = await response.json();
   } catch (error) {
@@ -146,7 +146,7 @@ async function openScenarioSetup(scenarioId) {
       applyCategoryTheme(currentCategory);
     }
 
-    const res = await fetch(`data/${meta.file}`);
+    const res = await fetch(`data/${meta.file}?v=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`Kunde inte ladda data/${meta.file}`);
     currentScenario = await res.json();
 
@@ -207,13 +207,89 @@ function renderFocusOptions() {
   });
 }
 
+function getActionsForCurrentYear() {
+  if (!simState.survivalMode) {
+    const yearlyList = currentScenario.yearlyActions || [];
+    return yearlyList[simState.yearIndex - 1] || [];
+  }
+  const proj = calculateYearProjection(simState);
+  const survivalPools = currentScenario.survivalActions || {
+    deficit: [
+      {
+        id: "surv_tariff",
+        title: "Höj tullar och handelsavgifter",
+        tag: "Inkomster",
+        description: "Tillfällig förstärkning via gräns- och konsumtionsavgifter.",
+        revenueDeltas: { consumption_tax: 0.01 },
+        moodEffects: { popular: 2, elite: 3 }
+      },
+      {
+        id: "surv_temp_tax",
+        title: "Tillfälligt krispåslag på inkomster",
+        tag: "Inkomster",
+        description: "Extra uttag på förvärvsinkomster för att täppa till underskott.",
+        revenueDeltas: { income_tax: 0.02 }
+      },
+      {
+        id: "surv_freeze_welfare",
+        title: "Frys uppräkningar i bidragssystemen",
+        tag: "Utgifter",
+        description: "Håller tillbaka utbetalningarna i transfereringarna under året.",
+        expenditureDeltas: { welfare: -20 }
+      },
+      {
+        id: "surv_admin_cut",
+        title: "Generellt sparbeting i förvaltningen",
+        tag: "Utgifter",
+        description: "Osthuvelsneddragning i myndigheter och statsförvaltning.",
+        expenditureDeltas: { defense_admin: -10 }
+      }
+    ],
+    surplus: [
+      {
+        id: "surv_cut_income",
+        title: "Sänk inkomstskatten för löntagare",
+        tag: "Inkomster",
+        description: "Återför budgetutrymme till breda löntagargrupper.",
+        revenueDeltas: { income_tax: -0.02 }
+      },
+      {
+        id: "surv_cut_vat",
+        title: "Sänk punktskatter och momsuttag",
+        tag: "Inkomster",
+        description: "Lättar trycket på hushållens vardagskonsumtion.",
+        revenueDeltas: { consumption_tax: -0.01 }
+      },
+      {
+        id: "surv_boost_health",
+        title: "Förstärk statsbidragen till vård och skola",
+        tag: "Utgifter",
+        description: "Riktar överskottsmedel till kommunal kärnverksamhet.",
+        expenditureDeltas: { healthcare_school: 20 }
+      },
+      {
+        id: "surv_boost_infra",
+        title: "Investeringspaket i infrastruktur",
+        tag: "Utgifter",
+        description: "Långsiktiga satsningar på vägar, järnvägar och näringsliv.",
+        expenditureDeltas: { infrastructure: 20 }
+      }
+    ]
+  };
+  return proj.balance < 0 ? survivalPools.deficit : survivalPools.surplus;
+}
+
 function captureEntryValues() {
   simState.revenues.forEach(r => {
     r.entryRate = r.rate;
+    r.manualDelta = 0;
   });
   simState.expenditures.forEach(e => {
     e.entryAmount = e.amount;
+    e.manualDelta = 0;
   });
+  simState.selectedActionIds = [];
+  simState.currentActions = getActionsForCurrentYear();
 }
 
 function beginMandate() {
@@ -235,53 +311,125 @@ function beginMandate() {
       middle: init.moods.middle,
       elite: init.moods.elite
     },
-    revenues: currentScenario.revenues.map(r => ({ ...r, entryRate: r.rate })),
-    expenditures: currentScenario.expenditures.map(e => ({ ...e, entryAmount: e.amount })),
+    revenues: currentScenario.revenues.map(r => ({
+      ...r,
+      entryRate: r.rate,
+      manualDelta: 0
+    })),
+    expenditures: currentScenario.expenditures.map(e => ({
+      ...e,
+      entryAmount: e.amount,
+      manualDelta: 0
+    })),
+    selectedActionIds: [],
+    currentActions: [],
     activeEvent: null
   };
+
+  simState.currentActions = getActionsForCurrentYear();
 
   renderSimulationView();
   switchView("view-sim");
 }
 
+// Beräknar och synkar reglagevärden utifrån ingångsvärde + valda åtgärder + manuell justering
+function syncSlidersFromState(updateInputs = true) {
+  const activeActions = (simState.currentActions || []).filter(a =>
+    simState.selectedActionIds.includes(a.id)
+  );
+
+  simState.revenues.forEach((rev, idx) => {
+    let actionDelta = 0;
+    activeActions.forEach(act => {
+      if (act.revenueDeltas && typeof act.revenueDeltas[rev.id] === "number") {
+        actionDelta += act.revenueDeltas[rev.id];
+      }
+    });
+    const raw = rev.entryRate + actionDelta + (rev.manualDelta || 0);
+    const clamped = clamp(Math.round(raw * 100) / 100, rev.min, rev.max);
+    rev.rate = clamped;
+    if (updateInputs) {
+      const slider = document.querySelector(`input[data-rev-idx="${idx}"]`);
+      if (slider) slider.value = rev.rate;
+    }
+  });
+
+  simState.expenditures.forEach((exp, idx) => {
+    let actionDelta = 0;
+    activeActions.forEach(act => {
+      if (act.expenditureDeltas && typeof act.expenditureDeltas[exp.id] === "number") {
+        actionDelta += act.expenditureDeltas[exp.id];
+      }
+    });
+    const raw = exp.entryAmount + actionDelta + (exp.manualDelta || 0);
+    const stepped = Math.round(raw / exp.step) * exp.step;
+    const clamped = clamp(stepped, exp.min, exp.max);
+    exp.amount = clamped;
+    if (updateInputs) {
+      const slider = document.querySelector(`input[data-exp-idx="${idx}"]`);
+      if (slider) slider.value = exp.amount;
+    }
+  });
+}
+
+function toggleActionSelection(actionId) {
+  const idx = simState.selectedActionIds.indexOf(actionId);
+  if (idx >= 0) {
+    simState.selectedActionIds.splice(idx, 1);
+  } else {
+    simState.selectedActionIds.push(actionId);
+  }
+  syncSlidersFromState(true);
+  renderActionsChecklist();
+  updateLivePreview();
+}
+
 function resetSingleRevenue(idx) {
   const rev = simState.revenues[idx];
   if (!rev) return;
-  rev.rate = rev.entryRate;
-  const slider = document.querySelector(`input[data-rev-idx="${idx}"]`);
-  if (slider) slider.value = rev.rate;
+  // Nollställer manuell justering och kopplar ur åtgärder som flyttat just detta reglage
+  rev.manualDelta = 0;
+  simState.selectedActionIds = simState.selectedActionIds.filter(aid => {
+    const act = (simState.currentActions || []).find(a => a.id === aid);
+    return !(act && act.revenueDeltas && act.revenueDeltas[rev.id]);
+  });
+  syncSlidersFromState(true);
+  renderActionsChecklist();
   updateLivePreview();
 }
 
 function resetSingleExpenditure(idx) {
   const exp = simState.expenditures[idx];
   if (!exp) return;
-  exp.amount = exp.entryAmount;
-  const slider = document.querySelector(`input[data-exp-idx="${idx}"]`);
-  if (slider) slider.value = exp.amount;
+  exp.manualDelta = 0;
+  simState.selectedActionIds = simState.selectedActionIds.filter(aid => {
+    const act = (simState.currentActions || []).find(a => a.id === aid);
+    return !(act && act.expenditureDeltas && act.expenditureDeltas[exp.id]);
+  });
+  syncSlidersFromState(true);
+  renderActionsChecklist();
   updateLivePreview();
 }
 
 function resetAllSliders() {
-  simState.revenues.forEach((rev, idx) => {
-    rev.rate = rev.entryRate;
-    const slider = document.querySelector(`input[data-rev-idx="${idx}"]`);
-    if (slider) slider.value = rev.rate;
+  simState.selectedActionIds = [];
+  simState.revenues.forEach(rev => {
+    rev.manualDelta = 0;
   });
-  simState.expenditures.forEach((exp, idx) => {
-    exp.amount = exp.entryAmount;
-    const slider = document.querySelector(`input[data-exp-idx="${idx}"]`);
-    if (slider) slider.value = exp.amount;
+  simState.expenditures.forEach(exp => {
+    exp.manualDelta = 0;
   });
+  syncSlidersFromState(true);
+  renderActionsChecklist();
   updateLivePreview();
 }
 
-// --- BERÄKNINGSMOTOR MED REALISTISKA SKATTEBASVIKTER, TVÅSIDIGA VARNINGAR & BALANSERAT HUMÖR ---
+// --- BERÄKNINGSMOTOR MED TVÅSTEGADE VARNINGAR (⚠ & 🛑), ÅTGÄRDER & BALANSERAT HUMÖR ---
 function calculateYearProjection(state) {
   const ev = state.activeEvent?.effects || {};
   const effectiveEconomyBase = state.economyBase * (1 + (ev.economyBaseMod || 0));
 
-  const sliderWarnings = {}; // id -> { type: "warn-high" | "warn-low", text: string }
+  const sliderWarnings = {}; // id -> { level: "warn-caution" | "warn-stop", text: string }
 
   let totalRevenue = 0;
   let growthEffectFromTaxes = 0;
@@ -294,15 +442,39 @@ function calculateYearProjection(state) {
     elite: ev.eliteMood || 0
   };
 
+  let directBudgetDelta = 0;
+  let directConfidenceDelta = 0;
+  let directGrowthDelta = 0;
+
+  // Direktpåverkan från valda åtgärder (utöver reglageförändringar)
+  const activeActions = (state.currentActions || []).filter(a =>
+    (state.selectedActionIds || []).includes(a.id)
+  );
+  activeActions.forEach(act => {
+    if (act.moodEffects) {
+      moodDelta.popular += act.moodEffects.popular || 0;
+      moodDelta.middle += act.moodEffects.middle || 0;
+      moodDelta.elite += act.moodEffects.elite || 0;
+    }
+    if (typeof act.directBudgetDelta === "number") {
+      directBudgetDelta += act.directBudgetDelta;
+    }
+    if (typeof act.confidenceDelta === "number") {
+      directConfidenceDelta += act.confidenceDelta;
+    }
+    if (typeof act.growthDelta === "number") {
+      directGrowthDelta += act.growthDelta;
+    }
+  });
+
   const revenueDetails = state.revenues.map(rev => {
-    const highWarnThreshold = rev.highWarnThreshold ?? (rev.defaultRate + 0.06);
-    const lowWarnThreshold = rev.lowWarnThreshold ?? Math.max(rev.min + 0.02, rev.defaultRate - 0.07);
+    const highWarn = rev.highWarnThreshold ?? (rev.defaultRate + 0.05);
+    const highStop = rev.highStopThreshold ?? (rev.defaultRate + 0.09);
+    const lowWarn = rev.lowWarnThreshold ?? Math.max(rev.min + 0.02, rev.defaultRate - 0.06);
+    const lowStop = rev.lowStopThreshold ?? Math.max(rev.min + 0.01, rev.defaultRate - 0.10);
     const slope = rev.lafferSlope ?? 1.5;
 
-    const excessHigh = Math.max(0, rev.rate - highWarnThreshold);
-    const deficitLow = Math.max(0, lowWarnThreshold - rev.rate);
-
-    // Laffereffekt: över hög tröskel bromsar beteendeförändringar intäkterna
+    const excessHigh = Math.max(0, rev.rate - highWarn);
     const lafferPenalty = Math.pow(excessHigh, 1.3) * slope;
     const baseEfficiency = 1 - (rev.elasticity || 0.22) * rev.rate;
     const efficiency = Math.max(0.20, baseEfficiency - lafferPenalty);
@@ -310,32 +482,42 @@ function calculateYearProjection(state) {
     const amount = Math.round(effectiveEconomyBase * rev.baseShare * rev.rate * efficiency);
     totalRevenue += amount;
 
-    // Förändring jämfört med årets ingångsvärde (som ärvt föregående års beslut)
     const entryRate = rev.entryRate ?? rev.defaultRate;
     const deltaFromEntry = rev.rate - entryRate;
     if (deltaFromEntry > 0.004) worsenedSparks += 1;
 
-    // Tillväxt: sänkt skatt ger viss stimulans, höjd skatt dämpar
     growthEffectFromTaxes -= deltaFromEntry * (rev.growthSensitivity || 0.08);
 
-    if (excessHigh > 0) {
-      taxBaseDragNextYear += excessHigh * 0.14;
+    // Tvåstegade varningar utan utskrivna tröskeltal
+    if (rev.rate >= highStop) {
+      taxBaseDragNextYear += excessHigh * 0.16;
       sliderWarnings[rev.id] = {
-        type: "warn-high",
-        text: rev.highWarningText || "Högt skattetryck här ökar risken för minskat arbetsutbud eller skatteplanering, vilket kan dämpa intäkterna framöver."
+        level: "warn-stop",
+        text: rev.highStopText || "🛑 Rekommenderat stopp: extremt skattetryck driver fram skatteflykt, minskat arbetsutbud och kraftig urholkning av skattebasen."
       };
-    } else if (deficitLow > 0) {
+    } else if (rev.rate >= highWarn) {
+      taxBaseDragNextYear += excessHigh * 0.11;
       sliderWarnings[rev.id] = {
-        type: "warn-low",
-        text: rev.lowWarningText || "Låg skattesats här urholkar statens intäkter och riskerar större underskott samt oro på räntemarknaden."
+        level: "warn-caution",
+        text: rev.highWarningText || "⚠ Varning: högt skattetryck ökar risken för beteendeförändringar och bromsar skattebasen nästa år."
+      };
+    } else if (rev.rate <= lowStop) {
+      sliderWarnings[rev.id] = {
+        level: "warn-stop",
+        text: rev.lowStopText || "🛑 Rekommenderat stopp: kraftigt urholkad skattebas skapar ett djupt intäktsbortfall och oro på kreditmarknaden."
+      };
+    } else if (rev.rate <= lowWarn) {
+      sliderWarnings[rev.id] = {
+        level: "warn-caution",
+        text: rev.lowWarningText || "⚠ Varning: låg skattesats minskar statens intäkter och riskerar större underskott."
       };
     }
 
-    // Humör: höjd skatt ökar missnöje, sänkt skatt sänker missnöje (gör grupper gladare)
+    // Humör: starkare genomslag på skattesänkningar och höjningar
     if (rev.moodImpact) {
-      moodDelta.popular += deltaFromEntry * 115 * (rev.moodImpact.popular || 0);
-      moodDelta.middle += deltaFromEntry * 115 * (rev.moodImpact.middle || 0);
-      moodDelta.elite += deltaFromEntry * 115 * (rev.moodImpact.elite || 0);
+      moodDelta.popular += deltaFromEntry * 220 * (rev.moodImpact.popular || 0);
+      moodDelta.middle += deltaFromEntry * 220 * (rev.moodImpact.middle || 0);
+      moodDelta.elite += deltaFromEntry * 220 * (rev.moodImpact.elite || 0);
     }
 
     return { id: rev.id, name: rev.name, rate: rev.rate, amount };
@@ -352,47 +534,63 @@ function calculateYearProjection(state) {
     const deltaFromEntry = exp.amount - entryVal;
     if (deltaFromEntry < -5) worsenedSparks += 1;
 
-    growthBoostFromSpending += (deltaFromEntry / 100) * (exp.growthSensitivity || 0);
+    growthBoostFromSpending += (diffScale(deltaFromEntry)) * (exp.growthSensitivity || 0);
 
-    // Humör: ökad utgift sänker missnöjet (gör grupperna gladare), sänkt utgift ökar missnöjet
     if (exp.moodImpact) {
-      moodDelta.popular -= (deltaFromEntry / 10) * (exp.moodImpact.popular || 0);
-      moodDelta.middle -= (deltaFromEntry / 10) * (exp.moodImpact.middle || 0);
-      moodDelta.elite -= (deltaFromEntry / 10) * (exp.moodImpact.elite || 0);
+      moodDelta.popular -= (deltaFromEntry / 10) * 1.45 * (exp.moodImpact.popular || 0);
+      moodDelta.middle -= (deltaFromEntry / 10) * 1.45 * (exp.moodImpact.middle || 0);
+      moodDelta.elite -= (deltaFromEntry / 10) * 1.45 * (exp.moodImpact.elite || 0);
     }
 
-    const lowThreshold = exp.minRequired ?? (exp.min + 30);
-    const highThreshold = exp.maxWarnThreshold ?? (exp.max - 25);
+    const lowWarn = exp.minRequired ?? (exp.min + 40);
+    const lowStop = exp.minStopThreshold ?? (exp.min + 15);
+    const highWarn = exp.maxWarnThreshold ?? (exp.max - 45);
+    const highStop = exp.maxStopThreshold ?? (exp.max - 15);
 
-    if (exp.amount < lowThreshold) {
-      const shortfall = (lowThreshold - exp.amount) / 10;
-      confidencePenaltyFromState += shortfall * 1.4;
-      moodDelta.middle += shortfall * 0.7;
-      moodDelta.popular += shortfall * 0.6;
+    if (exp.amount <= lowStop) {
+      const shortfall = (lowWarn - exp.amount) / 10;
+      confidencePenaltyFromState += shortfall * 1.5;
+      moodDelta.middle += shortfall * 0.9;
+      moodDelta.popular += shortfall * 0.8;
       sliderWarnings[exp.id] = {
-        type: "warn-low",
-        text: exp.lowWarningText || "Låga anslag här ökar risken för kännbara nedskärningar, sämre samhällsservice och växande missnöje."
+        level: "warn-stop",
+        text: exp.lowStopText || "🛑 Rekommenderat stopp: djupa nedskärningar hotar kärnverksamheten och utlöser starka protester."
       };
-    } else if (exp.amount > highThreshold) {
-      const excess = (exp.amount - highThreshold) / 10;
-      confidencePenaltyFromState += excess * 1.2;
+    } else if (exp.amount <= lowWarn) {
+      const shortfall = (lowWarn - exp.amount) / 10;
+      confidencePenaltyFromState += shortfall * 0.9;
+      moodDelta.middle += shortfall * 0.5;
+      moodDelta.popular += shortfall * 0.4;
       sliderWarnings[exp.id] = {
-        type: "warn-high",
-        text: exp.highWarningText || "Kraftigt uppdrivna anslag här tynger budgetsaldot och kan väcka långivarnas misstro."
+        level: "warn-caution",
+        text: exp.lowWarningText || "⚠ Varning: låga anslag här ökar risken för kännbara nedskärningar och sämre samhällsservice."
+      };
+    } else if (exp.amount >= highStop) {
+      const excess = (exp.amount - highWarn) / 10;
+      confidencePenaltyFromState += excess * 1.4;
+      sliderWarnings[exp.id] = {
+        level: "warn-stop",
+        text: exp.highStopText || "🛑 Rekommenderat stopp: extrem utgiftsexpansion spränger budgetramarna och undergräver förtroendet."
+      };
+    } else if (exp.amount >= highWarn) {
+      const excess = (exp.amount - highWarn) / 10;
+      confidencePenaltyFromState += excess * 0.8;
+      sliderWarnings[exp.id] = {
+        level: "warn-caution",
+        text: exp.highWarningText || "⚠ Varning: kraftigt uppdrivna anslag tynger budgetsaldot och kan väcka långivarnas oro."
       };
     }
   });
 
-  // Samslagseffekt när många spakar dras åt ogynnsamt håll samtidigt
   if (worsenedSparks >= 5) {
-    const comboExtra = (worsenedSparks - 4) * 2.2;
+    const comboExtra = (worsenedSparks - 4) * 2.0;
     moodDelta.popular += comboExtra;
     moodDelta.middle += comboExtra * 0.8;
   }
 
   // Ränta och räntekostnad
   const debtRatio = state.debt / effectiveEconomyBase;
-  const confidenceGap = Math.max(0, (55 - state.marketConfidence) / 100);
+  const confidenceGap = Math.max(0, (52 - state.marketConfidence) / 100);
   const survivalDrag = state.survivalMode ? (state.yearIndex - 4) * 0.005 : 0;
 
   const interestRate = Math.max(
@@ -400,29 +598,30 @@ function calculateYearProjection(state) {
     state.baseInterestRate +
       (ev.interestRateMod || 0) +
       Math.pow(Math.max(0, debtRatio - 0.50), 2) * 0.14 +
-      confidenceGap * 0.085 +
+      confidenceGap * 0.08 +
       survivalDrag
   );
 
   const interestCost = Math.round(state.debt * interestRate);
-  const totalExpenditure = chosenExpenditure + interestCost;
+  const totalExpenditure = chosenExpenditure + interestCost - Math.min(0, directBudgetDelta);
+  const adjustedTotalRevenue = totalRevenue + Math.max(0, directBudgetDelta);
 
-  const balance = totalRevenue - totalExpenditure;
+  const balance = adjustedTotalRevenue - totalExpenditure;
   const nextDebt = Math.max(0, state.debt - balance);
 
   const growth =
     state.baseGrowth +
     (ev.growthMod || 0) +
     growthEffectFromTaxes +
-    growthBoostFromSpending -
+    growthBoostFromSpending +
+    directGrowthDelta -
     taxBaseDragNextYear -
     (state.survivalMode ? 0.004 : 0);
 
-  // Tillväxtens effekt på humöret: svag tillväxt skapar oro, god tillväxt lättar trycket
   if (growth < 0.005) {
     const slumpFactor = (0.005 - growth) * 100;
-    moodDelta.popular += slumpFactor * 1.8;
-    moodDelta.middle += slumpFactor * 1.2;
+    moodDelta.popular += slumpFactor * 1.6;
+    moodDelta.middle += slumpFactor * 1.1;
   } else if (growth > 0.025) {
     const boomFactor = (growth - 0.025) * 100;
     moodDelta.popular -= boomFactor * 1.6;
@@ -430,11 +629,12 @@ function calculateYearProjection(state) {
     moodDelta.elite -= boomFactor * 1.5;
   }
 
-  // Marknadsförtroende: förbättras när underskottet minskar eller skulden amorteras
-  const deficitToBase = balance / effectiveEconomyBase;
-  let confidenceDelta = (ev.confidenceMod || 0) - confidencePenaltyFromState;
-  confidenceDelta += deficitToBase * 145;
-  if (debtRatio > 0.85) confidenceDelta -= (debtRatio - 0.85) * 16;
+  // Rimligare marknadsförtroende: utgår från förändring mot utgångsunderskottet så passivitet inte ger omedelbar kollaps
+  const baselineDeficit = currentScenario?.initialState?.referenceDeficit ?? -165;
+  const balanceImprovement = (balance - baselineDeficit) / effectiveEconomyBase;
+  let confidenceDelta = (ev.confidenceMod || 0) + directConfidenceDelta - confidencePenaltyFromState;
+  confidenceDelta += balanceImprovement * 125 - 1.8;
+  if (debtRatio > 0.90) confidenceDelta -= (debtRatio - 0.90) * 18;
 
   const nextConfidence = clamp(Math.round(state.marketConfidence + confidenceDelta), 0, 100);
 
@@ -449,7 +649,7 @@ function calculateYearProjection(state) {
   return {
     effectiveEconomyBase,
     revenueDetails,
-    totalRevenue,
+    totalRevenue: adjustedTotalRevenue,
     chosenExpenditure,
     interestRate,
     interestCost,
@@ -466,11 +666,15 @@ function calculateYearProjection(state) {
   };
 }
 
+function diffScale(val) {
+  return val / 100;
+}
+
 function getMoodFaceAndStatus(val) {
   if (val <= 30) return { face: "😄", status: "Nöjda", color: "#1b7a43" };
   if (val <= 55) return { face: "😐", status: "Avvaktande", color: "#495057" };
   if (val <= 79) return { face: "😠", status: "Missnöjda", color: "#c2410c" };
-  return { face: "😡", status: "Upprorsläge", color: "#c62828" };
+  return { face: "😡", status: "Krisläge", color: "#c62828" };
 }
 
 function clamp(val, min, max) {
@@ -508,8 +712,62 @@ function renderSimulationView() {
     eventCard.style.display = "none";
   }
 
+  renderActionsChecklist();
   renderSliders();
   updateLivePreview();
+}
+
+function renderActionsChecklist() {
+  const panel = document.getElementById("actions-panel");
+  const titleEl = document.getElementById("actions-panel-title");
+  const subtitleEl = document.getElementById("actions-panel-subtitle");
+  const countEl = document.getElementById("actions-selected-count");
+  const grid = document.getElementById("actions-checklist-grid");
+
+  const actions = simState.currentActions || [];
+  if (actions.length === 0) {
+    panel.style.display = "none";
+    return;
+  }
+  panel.style.display = "block";
+
+  if (!simState.survivalMode) {
+    const isBoom = currentScenario.scenarioType === "boom";
+    titleEl.textContent = isBoom
+      ? `Reformer & satsningar (${simState.calendarYear})`
+      : `Åtgärdsplan (${simState.calendarYear})`;
+    subtitleEl.textContent = "Kryssa i de politiska grepp du vill genomföra i år – reglagen nedan justeras automatiskt och kan finslipas efteråt.";
+  } else {
+    const proj = calculateYearProjection(simState);
+    titleEl.textContent = proj.balance < 0
+      ? `Kris- & saneringsval (${simState.calendarYear})`
+      : `Överskottsval (${simState.calendarYear})`;
+    subtitleEl.textContent = proj.balance < 0
+      ? "Statsfinanserna visar underskott. Välj generella åtgärder för att stärka saldot eller justera reglagen manuellt."
+      : "Budgeten visar överskott. Välj hur utrymmet ska användas eller justera reglagen manuellt.";
+  }
+
+  countEl.textContent = `${simState.selectedActionIds.length} valda`;
+  grid.innerHTML = "";
+
+  actions.forEach(act => {
+    const isChecked = simState.selectedActionIds.includes(act.id);
+    const label = document.createElement("label");
+    label.className = `action-check-card ${isChecked ? "checked" : ""}`;
+    label.innerHTML = `
+      <input type="checkbox" ${isChecked ? "checked" : ""}>
+      <div class="action-check-body">
+        <div class="action-check-title-row">
+          <span class="action-check-title">${act.title}</span>
+          ${act.tag ? `<span class="action-check-tag">${act.tag}</span>` : ""}
+        </div>
+        <div class="action-check-desc">${act.description || ""}</div>
+      </div>
+    `;
+    const checkbox = label.querySelector("input");
+    checkbox.onchange = () => toggleActionSelection(act.id);
+    grid.appendChild(label);
+  });
 }
 
 function renderSliders() {
@@ -539,7 +797,13 @@ function renderSliders() {
     `;
     const input = div.querySelector("input");
     input.oninput = (e) => {
-      simState.revenues[idx].rate = parseFloat(e.target.value);
+      const targetVal = parseFloat(e.target.value);
+      // Beräkna hur mycket valda åtgärder flyttat reglaget och spara resten som manualDelta
+      const actionDelta = (simState.currentActions || [])
+        .filter(a => simState.selectedActionIds.includes(a.id))
+        .reduce((sum, a) => sum + ((a.revenueDeltas && a.revenueDeltas[rev.id]) || 0), 0);
+      rev.manualDelta = Math.round((targetVal - rev.entryRate - actionDelta) * 100) / 100;
+      rev.rate = targetVal;
       updateLivePreview();
     };
     revContainer.appendChild(div);
@@ -566,7 +830,12 @@ function renderSliders() {
     `;
     const input = div.querySelector("input");
     input.oninput = (e) => {
-      simState.expenditures[idx].amount = parseInt(e.target.value, 10);
+      const targetVal = parseInt(e.target.value, 10);
+      const actionDelta = (simState.currentActions || [])
+        .filter(a => simState.selectedActionIds.includes(a.id))
+        .reduce((sum, a) => sum + ((a.expenditureDeltas && a.expenditureDeltas[exp.id]) || 0), 0);
+      exp.manualDelta = targetVal - exp.entryAmount - actionDelta;
+      exp.amount = targetVal;
       updateLivePreview();
     };
     expContainer.appendChild(div);
@@ -640,7 +909,7 @@ function updateSliderWarningBox(elementId, warningObj) {
     el.textContent = "";
     return;
   }
-  el.className = `slider-warning-rect ${warningObj.type}`;
+  el.className = `slider-warning-rect ${warningObj.level}`;
   el.textContent = warningObj.text;
 }
 
@@ -649,7 +918,7 @@ function renderMoodBars(currentMoods, projectedMoods) {
   const labels = currentScenario.classLabels || {
     popular: { name: "Arbetare", desc: "Löntagare & breda hushåll" },
     middle: { name: "Medelklass", desc: "Tjänstemän & medelklass" },
-    elite: { name: "Överklass", desc: "Kapitalägare & näringsliv" }
+    elite: { name: "Näringsliv & kapital", desc: "Företagare & kapitalägare" }
   };
 
   container.innerHTML = "";
@@ -682,11 +951,15 @@ function renderMoodBars(currentMoods, projectedMoods) {
 
 function commitYear() {
   const proj = calculateYearProjection(simState);
+  const chosenActionTitles = (simState.currentActions || [])
+    .filter(a => simState.selectedActionIds.includes(a.id))
+    .map(a => a.title);
 
   yearLog.push({
     yearIndex: simState.yearIndex,
     calendarYear: simState.calendarYear,
     eventTitle: simState.activeEvent ? simState.activeEvent.title : "Startår (inget inspel)",
+    chosenActions: chosenActionTitles,
     revenue: proj.totalRevenue,
     expenditure: proj.totalExpenditure,
     interestCost: proj.interestCost,
@@ -708,15 +981,15 @@ function commitYear() {
     return;
   }
   if (simState.moods.popular >= 100) {
-    showEndSummary("revolution_popular");
+    showEndSummary("popular");
     return;
   }
   if (simState.moods.elite >= 100) {
-    showEndSummary("revolution_elite");
+    showEndSummary("elite");
     return;
   }
   if (simState.moods.middle >= 100) {
-    showEndSummary("crisis_middle");
+    showEndSummary("middle");
     return;
   }
 
@@ -741,7 +1014,6 @@ function commitYear() {
     simState.activeEvent = null;
   }
 
-  // Nuvarande fastställda värden blir ingångsvärden för det nya året
   captureEntryValues();
 
   renderSimulationView();
@@ -758,26 +1030,37 @@ function showEndSummary(reason) {
   survivalBtn.style.display = "none";
   retryBtn.style.display = year4Checkpoint ? "inline-block" : "none";
 
-  if (reason === "bankruptcy") {
-    badgeEl.textContent = `Avbrutet år ${simState.calendarYear} • Statsbankrutt`;
-    titleEl.textContent = "Statsfinanserna kollapsade";
-    leadEl.textContent = "Marknadens förtroende föll till botten och staten kunde inte längre finansiera sina åtaganden.";
-  } else if (reason === "revolution_popular") {
-    badgeEl.textContent = `Avbrutet år ${simState.calendarYear} • Uppror bland arbetare`;
-    titleEl.textContent = "Omfattande uppror tvingade bort regeringen";
-    leadEl.textContent = "Missnöjet bland breda löntagar- och hushållsgrupper kokade över.";
-  } else if (reason === "revolution_elite") {
-    badgeEl.textContent = `Avbrutet år ${simState.calendarYear} • Revolt i överklassen`;
-    titleEl.textContent = "Kapitalflykt och motstånd uppifrån lamslog styret";
-    leadEl.textContent = "Kapitalägare och näringsliv vände regeringen ryggen.";
-  } else if (reason === "crisis_middle") {
-    badgeEl.textContent = `Avbrutet år ${simState.calendarYear} • Regeringskris`;
-    titleEl.textContent = "Medelklassen tappade förtroendet";
-    leadEl.textContent = "Utan stöd i samhällsmitten föll regeringen mitt under mandatperioden.";
+  const outcomes = currentScenario.crisisOutcomes || {
+    bankruptcy: {
+      badge: "Akut skuldkris",
+      title: "Statsfinanserna tappade marknadens förtroende",
+      lead: "Upplåningskostnaderna skenade och regeringen tvingades lämna över ansvaret."
+    },
+    popular: {
+      badge: "Krav på avgång • Missnöje bland arbetare",
+      title: "Partiet och fackföreningsrörelsen tvingade dig att avgå",
+      lead: "Missnöjet bland löntagare och hushåll blev politiskt ohållbart och regeringen krävde en ny finansminister."
+    },
+    elite: {
+      badge: "Finansiell förtroendekris • Näringsliv & kapital",
+      title: "Kapitalflykt och motstånd från näringslivet fällde din linje",
+      lead: "Investeringarna tvärstannade och statsministern tvingades byta ut finansministern."
+    },
+    middle: {
+      badge: "Regeringskris • Medelklassens misstro",
+      title: "Väljarflykt i samhällsmitten utlöste regeringskris",
+      lead: "Utan stöd i medelklassen föll regeringens budgetunderlag i parlamentet."
+    }
+  };
+
+  if (reason !== "mandate_complete" && outcomes[reason]) {
+    badgeEl.textContent = `Avbrutet år ${simState.calendarYear} • ${outcomes[reason].badge}`;
+    titleEl.textContent = outcomes[reason].title;
+    leadEl.textContent = outcomes[reason].lead;
   } else {
     badgeEl.textContent = `Mandatperioden avslutad (${currentScenario.startYear}–${simState.calendarYear})`;
     titleEl.textContent = "Utvärdering efter fyra år vid rodret";
-    leadEl.textContent = "Du tog dig igenom mandatperioden utan statskollaps – här är utfallet för ditt fokus och de olika grupperna.";
+    leadEl.textContent = "Du tog dig igenom mandatperioden utan regerings- eller förtroendekris – här är utfallet för ditt fokus och de olika grupperna.";
     survivalBtn.style.display = "inline-block";
   }
 
@@ -810,14 +1093,14 @@ function renderFocusEvaluation() {
   let achieved = false;
 
   if (focusObj.metric === "debt") {
-    achieved = endDebtRatio <= startDebtRatio - 4 && simState.marketConfidence >= 55;
+    achieved = endDebtRatio <= startDebtRatio - 4 && simState.marketConfidence >= 52;
     verdictText = `Skuldkvoten gick från <strong>${startDebtRatio} %</strong> till <strong>${endDebtRatio} %</strong> och marknadsförtroendet landade på <strong>${simState.marketConfidence}/100</strong>.`;
   } else if (focusObj.metric === "popular") {
     achieved = simState.moods.popular <= init.moods.popular && simState.moods.popular <= 55;
     verdictText = `Missnöjet bland arbetare gick från <strong>${init.moods.popular}</strong> till <strong>${simState.moods.popular}/100</strong>.`;
   } else if (focusObj.metric === "growth") {
     achieved = avgGrowth >= 1.8 && simState.moods.elite <= 60;
-    verdictText = `Genomsnittlig årlig tillväxt blev <strong>${avgGrowth.toFixed(1)} %</strong> och missnöjet i överklassen landade på <strong>${simState.moods.elite}/100</strong>.`;
+    verdictText = `Genomsnittlig årlig tillväxt blev <strong>${avgGrowth.toFixed(1)} %</strong> och missnöjet hos näringsliv & kapital landade på <strong>${simState.moods.elite}/100</strong>.`;
   }
 
   box.innerHTML = `
@@ -835,7 +1118,7 @@ function renderClassesVerdict() {
   const labels = currentScenario.classLabels || {
     popular: { name: "Arbetare" },
     middle: { name: "Medelklass" },
-    elite: { name: "Överklass" }
+    elite: { name: "Näringsliv & kapital" }
   };
 
   list.innerHTML = "";
@@ -913,16 +1196,23 @@ function renderHistoricalFacit() {
 
 function renderYearLog() {
   const box = document.getElementById("year-log-box");
-  box.innerHTML = yearLog.map(entry => `
-    <div class="history-card" style="padding:12px; margin-bottom:8px;">
-      <strong>År ${entry.yearIndex} (${entry.calendarYear})</strong> – <em>${entry.eventTitle}</em><br>
-      <span style="font-size:0.86rem;">
-        Intäkter: ${entry.revenue} | Utgifter: ${entry.expenditure} (varav ränta ${entry.interestCost}) |
-        Saldo: <strong>${entry.balance >= 0 ? "+" + entry.balance : entry.balance}</strong> |
-        Skuldkvot: ${Math.round(entry.debtRatio * 100)} % | Tillväxt: ${(entry.growth * 100).toFixed(1)} %
-      </span>
-    </div>
-  `).join("");
+  box.innerHTML = yearLog.map(entry => {
+    const actionsLine = entry.chosenActions && entry.chosenActions.length > 0
+      ? `<div style="font-size:0.8rem; color:#475569; margin-top:4px;">Valda grepp: ${entry.chosenActions.join(", ")}</div>`
+      : `<div style="font-size:0.8rem; color:#6c757d; margin-top:4px;">Valda grepp: Inga ikryssade åtgärder (endast reglage)</div>`;
+
+    return `
+      <div class="history-card" style="padding:12px; margin-bottom:8px;">
+        <strong>År ${entry.yearIndex} (${entry.calendarYear})</strong> – <em>${entry.eventTitle}</em><br>
+        <span style="font-size:0.86rem;">
+          Intäkter: ${entry.revenue} | Utgifter: ${entry.expenditure} (varav ränta ${entry.interestCost}) |
+          Saldo: <strong>${entry.balance >= 0 ? "+" + entry.balance : entry.balance}</strong> |
+          Skuldkvot: ${Math.round(entry.debtRatio * 100)} % | Tillväxt: ${(entry.growth * 100).toFixed(1)} %
+        </span>
+        ${actionsLine}
+      </div>
+    `;
+  }).join("");
 }
 
 function toggleYearLog() {
