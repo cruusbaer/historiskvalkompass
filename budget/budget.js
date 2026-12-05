@@ -160,7 +160,15 @@ async function openScenarioSetup(scenarioId) {
 
     renderFocusOptions();
 
+    const bannerLink = document.getElementById("brand-banner-link");
+    const headerTitle = document.getElementById("header-title");
+    if (bannerLink) bannerLink.style.display = "none";
+    if (headerTitle) {
+      headerTitle.textContent = currentScenario.title;
+      headerTitle.style.display = "block";
+    }
     document.title = `${currentScenario.title} – Historisk Finansminister`;
+
     const taglineEl = document.getElementById("header-tagline");
     if (taglineEl) {
       taglineEl.textContent = `Mandatperiod ${currentScenario.startYear}–${currentScenario.startYear + (currentScenario.maxYears || 4)}`;
@@ -558,7 +566,6 @@ function calculateYearProjection(state) {
     const deltaFromEntry = rev.rate - entryRate;
     if (deltaFromEntry > 0.004) worsenedSparks += 1;
 
-    // Skattesänkningar stimulerar tillväxt märkbart; skattehöjningar bromsar
     growthEffectFromTaxes -= deltaFromEntry * (rev.growthSensitivity || 0.16);
 
     if (rev.rate >= highStop) {
@@ -605,7 +612,6 @@ function calculateYearProjection(state) {
     const deltaFromEntry = exp.amount - entryVal;
     if (deltaFromEntry < -5) worsenedSparks += 1;
 
-    // Utgiftsförändringar påverkar tillväxten tydligt (särskilt infrastruktur, utbildning/vård)
     growthBoostFromSpending += (deltaFromEntry / 100) * (exp.growthSensitivity || 0);
 
     if (exp.moodImpact) {
@@ -681,7 +687,6 @@ function calculateYearProjection(state) {
   const balance = adjustedTotalRevenue - totalExpenditure;
   const nextDebt = Math.max(0, state.debt - balance);
 
-  // Tillväxt inkl. momentum från tidigare års strukturval
   const impulse =
     growthEffectFromTaxes +
     growthBoostFromSpending +
@@ -695,10 +700,8 @@ function calculateYearProjection(state) {
     impulse -
     (state.survivalMode ? 0.004 : 0);
 
-  // Del av årets strukturella tillväxtimpuls bärs vidare som momentum nästa år
   const nextGrowthMomentum = clamp(((state.growthMomentum || 0) * 0.55) + (impulse * 0.45), -0.025, 0.030);
 
-  // Marknadsförtroende
   const baselineDeficit = currentScenario?.initialState?.referenceDeficit ?? -165;
   const balanceImprovement = (balance - baselineDeficit) / effectiveEconomyBase;
   let confidenceDelta = (ev.confidenceMod || 0) + directConfidenceDelta - confidencePenaltyFromState;
@@ -707,8 +710,7 @@ function calculateYearProjection(state) {
 
   const nextConfidence = clamp(Math.round(state.marketConfidence + confidenceDelta), 0, 100);
 
-  // INDIREKTA EFFEKTER PÅ GRUPPSTÄMNINGEN:
-  // 1) Konjunktur & tillväxt (svag tillväxt skapar arbetslöshetsoro, stark tillväxt lättar stämningen)
+  // Indirekta effekter på gruppstämningen
   if (growth < 0.012) {
     const slumpFactor = (0.012 - growth) * 100;
     moodDelta.popular += slumpFactor * 2.1;
@@ -721,7 +723,6 @@ function calculateYearProjection(state) {
     moodDelta.elite -= boomFactor * 2.0;
   }
 
-  // 2) Statsfinansiell oro / räntetryck (om man köper glädje med djupa underskott och förtroendet faller slår det tillbaka)
   if (nextConfidence < 38) {
     const marketStress = (38 - nextConfidence) * 0.35;
     moodDelta.elite += marketStress * 1.2;
@@ -1142,7 +1143,7 @@ function showEndSummary(reason) {
     middle: {
       badge: "Regeringskris • Medelklassens misstro",
       title: "Väljarflykt i samhällsmitten utlöste regeringskris",
-      lead: "Utan stöd i medelklassen föll regeringens budgetunderlag i parlamentet."
+      lead: "Utan stöd i medelklassen föll regeringens budgetunderlag i riksdagen."
     }
   };
 
@@ -1340,6 +1341,13 @@ function switchView(viewId) {
 }
 
 function showHome() {
+  const bannerLink = document.getElementById("brand-banner-link");
+  const headerTitle = document.getElementById("header-title");
+  if (bannerLink) bannerLink.style.display = "block";
+  if (headerTitle) {
+    headerTitle.style.display = "none";
+    headerTitle.textContent = "Historisk Finansminister";
+  }
   document.title = "Historisk Finansminister";
   const taglineEl = document.getElementById("header-tagline");
   if (taglineEl) {
