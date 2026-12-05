@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Historisk Finansminister">
+  <defs>
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5efe3" />
+      <stop offset="55%" stop-color="#f1eadc" />
+      <stop offset="100%" stop-color="#ece2d0" />
+    </linearGradient>
+
+    
+    <linearGradient id="goldSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9a7b38" />
+      <stop offset="50%" stop-color="#c8a95e" />
+      <stop offset="100%" stop-color="#8f7130" />
+    </linearGradient>
+    <linearGradient id="goldTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3ca87" />
+      <stop offset="100%" stop-color="#c3a256" />
+    </linearGradient>
+
+    
+    <linearGradient id="copperSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b4726" />
+      <stop offset="50%" stop-color="#be6b41" />
+      <stop offset="100%" stop-color="#7c3d1e" />
+    </linearGradient>
+    <linearGradient id="copperTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8865a" />
+      <stop offset="100%" stop-color="#b46138" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1200" height="280" fill="url(#paperGrad)" />
+
+  
+  <g transform="translate(225, 145)">
+    
+    <g>
+      <ellipse cx="-52" cy="54" rx="28" ry="8" fill="#6b3318" />
+      <path d="M-80,43 v11 a28,8 0 0,0 56,0 v-11 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="-52" cy="43" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M-80,31 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="-52" cy="31" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M-80,19 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="-52" cy="19" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M-80,7 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="-52" cy="7" rx="28" ry="8" fill="#e09266" stroke="#7c3d1e" stroke-width="1.2" />
+      <ellipse cx="-52" cy="7" rx="19" ry="5.2" fill="none" stroke="#8b4726" stroke-width="1" />
+    </g>
+
+    
+    <g>
+      <ellipse cx="52" cy="54" rx="28" ry="8" fill="#6b3318" />
+      <path d="M24,43 v11 a28,8 0 0,0 56,0 v-11 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="52" cy="43" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M24,31 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="52" cy="31" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M24,19 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="52" cy="19" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M24,7 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="52" cy="7" rx="28" ry="8" fill="url(#copperTop)" stroke="#7c3d1e" stroke-width="1.1" />
+
+      <path d="M24,-5 v12 a28,8 0 0,0 56,0 v-12 a28,8 0 0,1 -56,0 Z" fill="url(#copperSide)" />
+      <ellipse cx="52" cy="-5" rx="28" ry="8" fill="#e09266" stroke="#7c3d1e" stroke-width="1.2" />
+      <ellipse cx="52" cy="-5" rx="19" ry="5.2" fill="none" stroke="#8b4726" stroke-width="1" />
+    </g>
+
+    
+    <g>
+      <ellipse cx="0" cy="60" rx="32" ry="9" fill="#785e24" />
+      <path d="M-32,48 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="48" rx="32" ry="9" fill="url(#goldTop)" stroke="#8f7130" stroke-width="1.1" />
+
+      <path d="M-32,36 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="36" rx="32" ry="9" fill="url(#goldTop)" stroke="#8f7130" stroke-width="1.1" />
+
+      <path d="M-32,24 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="24" rx="32" ry="9" fill="url(#goldTop)" stroke="#8f7130" stroke-width="1.1" />
+
+      <path d="M-32,12 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="12" rx="32" ry="9" fill="url(#goldTop)" stroke="#8f7130" stroke-width="1.1" />
+
+      <path d="M-32,0 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="0" rx="32" ry="9" fill="url(#goldTop)" stroke="#8f7130" stroke-width="1.1" />
+
+      <path d="M-32,-12 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="-12" rx="32" ry="9" fill="url(#goldTop)" stroke="#8f7130" stroke-width="1.1" />
+
+      <path d="M-32,-24 v12 a32,9 0 0,0 64,0 v-12 a32,9 0 0,1 -64,0 Z" fill="url(#goldSide)" />
+      <ellipse cx="0" cy="-24" rx="32" ry="9" fill="#ebd494" stroke="#8f7130" stroke-width="1.2" />
+      <ellipse cx="0" cy="-24" rx="22" ry="6" fill="none" stroke="#9a7b38" stroke-width="1.1" />
+    </g>
+  </g>
+
+  
+  <text x="355" y="156" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="400" letter-spacing="-0.5" fill="#22262b">Historisk Finansminister</text>
+</svg>
