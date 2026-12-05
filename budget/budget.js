@@ -160,8 +160,11 @@ async function openScenarioSetup(scenarioId) {
 
     renderFocusOptions();
 
-    document.getElementById("header-title").textContent = currentScenario.title;
-    document.getElementById("header-tagline").textContent = `Mandatperiod ${currentScenario.startYear}–${currentScenario.startYear + (currentScenario.maxYears || 4)}`;
+    document.title = `${currentScenario.title} – Historisk Finansminister`;
+    const taglineEl = document.getElementById("header-tagline");
+    if (taglineEl) {
+      taglineEl.textContent = `Mandatperiod ${currentScenario.startYear}–${currentScenario.startYear + (currentScenario.maxYears || 4)}`;
+    }
     history.pushState({ budgetId: meta.id }, "", `?budget=${meta.id}`);
 
     switchView("view-focus");
@@ -1337,8 +1340,11 @@ function switchView(viewId) {
 }
 
 function showHome() {
-  document.getElementById("header-title").textContent = "Historisk Finansminister";
-  document.getElementById("header-tagline").textContent = "Hade du klarat att balansera rikets finanser i dåtidens kriser och högkonjunkturer?";
+  document.title = "Historisk Finansminister";
+  const taglineEl = document.getElementById("header-tagline");
+  if (taglineEl) {
+    taglineEl.textContent = "Hade du klarat att balansera rikets finanser i dåtidens kriser och högkonjunkturer?";
+  }
   history.pushState({}, "", window.location.pathname);
   switchView("view-home");
   renderHome();
