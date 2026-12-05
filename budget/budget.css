@@ -348,6 +348,101 @@
   gap: 10px;
 }
 
+/* Årlig checklista med åtgärder / reformer */
+.actions-panel {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  background: #f8fafc;
+  margin-bottom: 14px;
+}
+
+.actions-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.actions-panel-header h3 {
+  margin: 0 0 3px 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.actions-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.action-check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.action-check-card:hover {
+  border-color: var(--accent);
+  background: #f8fbff;
+}
+
+.action-check-card.checked {
+  border-color: var(--accent);
+  background: #eaf3fd;
+}
+
+.action-check-card input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.action-check-body {
+  flex: 1;
+}
+
+.action-check-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+}
+
+.action-check-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1a2530;
+}
+
+.action-check-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.action-check-desc {
+  font-size: 0.78rem;
+  color: #495057;
+  line-height: 1.35;
+}
+
 /* Verktygsrad ovanför spakarna */
 .sliders-toolbar {
   display: flex;
@@ -505,10 +600,10 @@
   cursor: pointer;
 }
 
-/* Varningsrektangel direkt vid reglaget */
+/* Tvåstegad varningsrektangel direkt vid reglaget (⚠ och 🛑) */
 .slider-warning-rect {
   margin-top: 7px;
-  padding: 6px 9px;
+  padding: 7px 10px;
   border-radius: 5px;
   font-size: 0.76rem;
   line-height: 1.35;
@@ -517,18 +612,20 @@
   border: 1px solid transparent;
 }
 
-.slider-warning-rect.warn-high {
-  display: block;
-  background: #fff5f5;
-  border-color: #ef9a9a;
-  color: #9b1c1c;
-}
-
-.slider-warning-rect.warn-low {
+.slider-warning-rect.warn-caution {
   display: block;
   background: #fffbeb;
-  border-color: #fcd34d;
+  border-color: #f59e0b;
   color: #92400e;
+}
+
+.slider-warning-rect.warn-stop {
+  display: block;
+  background: #fff5f5;
+  border-color: #dc2626;
+  border-left-width: 4px;
+  color: #991b1b;
+  font-weight: 600;
 }
 
 .locked-interest-row {
@@ -547,6 +644,7 @@
 @media (max-width: 640px) {
   .macro-grid,
   .mood-bars-container,
+  .actions-checklist-grid,
   .sliders-columns,
   .budget-dual-bar {
     grid-template-columns: 1fr;
