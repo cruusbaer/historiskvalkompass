@@ -7,6 +7,14 @@
   --expenditure-soft: #eff5fc;
 }
 
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .brand-banner-link {
   display: block;
   flex: 1 1 520px;
@@ -22,14 +30,6 @@
   object-fit: cover;
   object-position: left center;
   display: block;
-}
-
-.header-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 
 .back-to-compass-link {
