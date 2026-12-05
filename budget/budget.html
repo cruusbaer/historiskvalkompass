@@ -96,11 +96,11 @@
       </div>
     </div>
 
-    <!-- Klasshumör: Arbetare, Medelklass, Överklass -->
+    <!-- Klasshumör: Arbetare, Medelklass, Näringsliv & kapital -->
     <div class="mood-panel">
       <div class="mood-panel-header">
         <strong>Stämningen bland grupperna (prognos)</strong>
-        <span class="macro-sub">Vid 100 i missnöje utlöses revolt / regeringskris</span>
+        <span class="macro-sub">Vid 100 i missnöje utlöses kris / krav på avgång</span>
       </div>
       <div id="mood-bars-container" class="mood-bars-container"></div>
     </div>
@@ -125,10 +125,22 @@
       </div>
     </div>
 
+    <!-- Årlig checklista: Åtgärdsplan / Reformer & satsningar -->
+    <section id="actions-panel" class="actions-panel">
+      <div class="actions-panel-header">
+        <div>
+          <h3 id="actions-panel-title">Årets åtgärdsplan</h3>
+          <p id="actions-panel-subtitle" class="macro-sub">Kryssa i de grepp du vill driva igenom i år – reglagen nedan flyttas automatiskt och kan finjusteras efteråt.</p>
+        </div>
+        <span id="actions-selected-count" class="tag tag-subtle">0 valda</span>
+      </div>
+      <div id="actions-checklist-grid" class="actions-checklist-grid"></div>
+    </section>
+
     <!-- Verktygsrad för reglagen -->
     <div class="sliders-toolbar">
-      <span class="macro-sub">Dina fastställda nivåer följer med till nästa år. ↺ återställer till årets ingångsvärde.</span>
-      <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSliders()">↺ Återställ årets ändringar</button>
+      <span class="macro-sub">Dina fastställda nivåer följer med till nästa år. ↺ återställer årets ändringar.</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSliders()">↺ Återställ årets val &amp; ändringar</button>
     </div>
 
     <!-- Reglage: 4 Intäkter + 4 Utgifter -->
