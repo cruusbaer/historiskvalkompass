@@ -212,71 +212,141 @@ function getActionsForCurrentYear() {
     const yearlyList = currentScenario.yearlyActions || [];
     return yearlyList[simState.yearIndex - 1] || [];
   }
+
+  // Överlevnadsläge (år 5+): varierat urval om 6 åtgärder beroende på om budgeten visar över- eller underskott
   const proj = calculateYearProjection(simState);
   const survivalPools = currentScenario.survivalActions || {
     deficit: [
       {
-        id: "surv_tariff",
-        title: "Höj tullar och handelsavgifter",
+        id: "surv_def_tariff",
+        title: "Höj tullar och gränsavgifter",
         tag: "Inkomster",
-        description: "Tillfällig förstärkning via gräns- och konsumtionsavgifter.",
-        revenueDeltas: { consumption_tax: 0.01 },
-        moodEffects: { popular: 2, elite: 3 }
+        description: "Tillfällig förstärkning via import- och konsumtionsavgifter.",
+        revenueDeltas: { consumption_tax: 0.02 },
+        moodEffects: { popular: 2, elite: 4 }
       },
       {
-        id: "surv_temp_tax",
-        title: "Tillfälligt krispåslag på inkomster",
+        id: "surv_def_temp_tax",
+        title: "Tillfällig krisskatt på högre inkomster",
         tag: "Inkomster",
         description: "Extra uttag på förvärvsinkomster för att täppa till underskott.",
         revenueDeltas: { income_tax: 0.02 }
       },
       {
-        id: "surv_freeze_welfare",
+        id: "surv_def_freeze_welfare",
         title: "Frys uppräkningar i bidragssystemen",
         tag: "Utgifter",
         description: "Håller tillbaka utbetalningarna i transfereringarna under året.",
-        expenditureDeltas: { welfare: -20 }
+        expenditureDeltas: { welfare: -30 }
       },
       {
-        id: "surv_admin_cut",
+        id: "surv_def_admin_cut",
         title: "Generellt sparbeting i förvaltningen",
         tag: "Utgifter",
-        description: "Osthuvelsneddragning i myndigheter och statsförvaltning.",
-        expenditureDeltas: { defense_admin: -10 }
+        description: "Neddragning i myndighetsadministration och statlig drift.",
+        expenditureDeltas: { defense_admin: -20 }
+      },
+      {
+        id: "surv_def_asset_sale",
+        title: "Engångsförsäljning av statliga andelar",
+        tag: "Finansiering",
+        description: "Ger tillfälligt kassatillskott utan skattehöjning men minskar framtida avkastning.",
+        directBudgetDelta: 35,
+        confidenceDelta: 2,
+        growthDelta: -0.002
+      },
+      {
+        id: "surv_def_infra_delay",
+        title: "Skjut upp större väg- och baninvesteringar",
+        tag: "Utgifter",
+        description: "Sparar pengar i närtid men dämpar ekonomins långsiktiga kapacitet.",
+        expenditureDeltas: { infrastructure: -20 }
+      },
+      {
+        id: "surv_def_wealth_surcharge",
+        title: "Extra förmögenhets- och fastighetsuttag",
+        tag: "Inkomster",
+        description: "Riktad skatteförstärkning på egendom och kapital.",
+        revenueDeltas: { wealth_tax: 0.03 }
+      },
+      {
+        id: "surv_def_municipal_cap",
+        title: "Strama åt statsbidragen till kommunerna",
+        tag: "Utgifter",
+        description: "Krav på effektivisering inom kommunal vård och skola.",
+        expenditureDeltas: { healthcare_school: -20 }
       }
     ],
     surplus: [
       {
-        id: "surv_cut_income",
+        id: "surv_sur_cut_income",
         title: "Sänk inkomstskatten för löntagare",
         tag: "Inkomster",
         description: "Återför budgetutrymme till breda löntagargrupper.",
         revenueDeltas: { income_tax: -0.02 }
       },
       {
-        id: "surv_cut_vat",
-        title: "Sänk punktskatter och momsuttag",
+        id: "surv_sur_cut_vat",
+        title: "Sänk moms och punktskatter",
         tag: "Inkomster",
         description: "Lättar trycket på hushållens vardagskonsumtion.",
-        revenueDeltas: { consumption_tax: -0.01 }
+        revenueDeltas: { consumption_tax: -0.02 }
       },
       {
-        id: "surv_boost_health",
+        id: "surv_sur_boost_health",
         title: "Förstärk statsbidragen till vård och skola",
         tag: "Utgifter",
         description: "Riktar överskottsmedel till kommunal kärnverksamhet.",
         expenditureDeltas: { healthcare_school: 20 }
       },
       {
-        id: "surv_boost_infra",
-        title: "Investeringspaket i infrastruktur",
+        id: "surv_sur_boost_infra",
+        title: "Framtidspaket i infrastruktur och forskning",
         tag: "Utgifter",
-        description: "Långsiktiga satsningar på vägar, järnvägar och näringsliv.",
-        expenditureDeltas: { infrastructure: 20 }
+        description: "Långsiktiga satsningar på vägar, järnvägar och teknisk utveckling.",
+        expenditureDeltas: { infrastructure: 20 },
+        growthDelta: 0.004
+      },
+      {
+        id: "surv_sur_corp_cut",
+        title: "Sänk bolagsskatten för nyinvesteringar",
+        tag: "Näringsliv",
+        description: "Stärker konkurrenskraften och investeringsviljan i näringslivet.",
+        revenueDeltas: { corporate_tax: -0.02 }
+      },
+      {
+        id: "surv_sur_debt_signal",
+        title: "Fastställ extra amorteringsmål på statsskulden",
+        tag: "Finanspolitik",
+        description: "Tydlig signal till obligationsmarknaden som pressar räntan.",
+        confidenceDelta: 5,
+        moodEffects: { elite: -3 }
+      },
+      {
+        id: "surv_sur_welfare_lift",
+        title: "Höj garantinivåer i pensioner och trygghet",
+        tag: "Utgifter",
+        description: "Förstärker skyddsnäten för hushåll med små marginaler.",
+        expenditureDeltas: { welfare: 20 }
+      },
+      {
+        id: "surv_sur_culture_pass",
+        title: "Kultur- och fritidssatsning i hela landet",
+        tag: "Kultur & samhälle",
+        description: "Bred satsning på bibliotek, museer och lokalt föreningsliv.",
+        directBudgetDelta: -8,
+        moodEffects: { popular: -4, middle: -4 }
       }
     ]
   };
-  return proj.balance < 0 ? survivalPools.deficit : survivalPools.surplus;
+
+  const pool = proj.balance < 0 ? (survivalPools.deficit || []) : (survivalPools.surplus || []);
+  if (pool.length <= 6) return pool;
+
+  // Rotera urvalet 6 åt gången så att år 5, 6, 7 bjuder på variation
+  const offset = ((simState.yearIndex - 5) * 3) % pool.length;
+  const rotated = [...pool.slice(offset), ...pool.slice(0, offset)];
+  return rotated.slice(0, 6);
 }
 
 function captureEntryValues() {
@@ -304,6 +374,7 @@ function beginMandate() {
     economyBase: init.economyBase,
     debt: init.debt,
     baseGrowth: init.baseGrowth,
+    growthMomentum: 0,
     baseInterestRate: init.baseInterestRate,
     marketConfidence: init.marketConfidence,
     moods: {
@@ -387,7 +458,6 @@ function toggleActionSelection(actionId) {
 function resetSingleRevenue(idx) {
   const rev = simState.revenues[idx];
   if (!rev) return;
-  // Nollställer manuell justering och kopplar ur åtgärder som flyttat just detta reglage
   rev.manualDelta = 0;
   simState.selectedActionIds = simState.selectedActionIds.filter(aid => {
     const act = (simState.currentActions || []).find(a => a.id === aid);
@@ -424,7 +494,7 @@ function resetAllSliders() {
   updateLivePreview();
 }
 
-// --- BERÄKNINGSMOTOR MED TVÅSTEGADE VARNINGAR (⚠ & 🛑), ÅTGÄRDER & BALANSERAT HUMÖR ---
+// --- BERÄKNINGSMOTOR MED TYDLIG TILLVÄXTDYNAMIK, INDIREKTA EFFEKTER & TVÅSTEGADE VARNINGAR ---
 function calculateYearProjection(state) {
   const ev = state.activeEvent?.effects || {};
   const effectiveEconomyBase = state.economyBase * (1 + (ev.economyBaseMod || 0));
@@ -446,7 +516,6 @@ function calculateYearProjection(state) {
   let directConfidenceDelta = 0;
   let directGrowthDelta = 0;
 
-  // Direktpåverkan från valda åtgärder (utöver reglageförändringar)
   const activeActions = (state.currentActions || []).filter(a =>
     (state.selectedActionIds || []).includes(a.id)
   );
@@ -486,17 +555,17 @@ function calculateYearProjection(state) {
     const deltaFromEntry = rev.rate - entryRate;
     if (deltaFromEntry > 0.004) worsenedSparks += 1;
 
-    growthEffectFromTaxes -= deltaFromEntry * (rev.growthSensitivity || 0.08);
+    // Skattesänkningar stimulerar tillväxt märkbart; skattehöjningar bromsar
+    growthEffectFromTaxes -= deltaFromEntry * (rev.growthSensitivity || 0.16);
 
-    // Tvåstegade varningar utan utskrivna tröskeltal
     if (rev.rate >= highStop) {
-      taxBaseDragNextYear += excessHigh * 0.16;
+      taxBaseDragNextYear += excessHigh * 0.18;
       sliderWarnings[rev.id] = {
         level: "warn-stop",
         text: rev.highStopText || "🛑 Rekommenderat stopp: extremt skattetryck driver fram skatteflykt, minskat arbetsutbud och kraftig urholkning av skattebasen."
       };
     } else if (rev.rate >= highWarn) {
-      taxBaseDragNextYear += excessHigh * 0.11;
+      taxBaseDragNextYear += excessHigh * 0.12;
       sliderWarnings[rev.id] = {
         level: "warn-caution",
         text: rev.highWarningText || "⚠ Varning: högt skattetryck ökar risken för beteendeförändringar och bromsar skattebasen nästa år."
@@ -513,7 +582,6 @@ function calculateYearProjection(state) {
       };
     }
 
-    // Humör: starkare genomslag på skattesänkningar och höjningar
     if (rev.moodImpact) {
       moodDelta.popular += deltaFromEntry * 220 * (rev.moodImpact.popular || 0);
       moodDelta.middle += deltaFromEntry * 220 * (rev.moodImpact.middle || 0);
@@ -534,7 +602,8 @@ function calculateYearProjection(state) {
     const deltaFromEntry = exp.amount - entryVal;
     if (deltaFromEntry < -5) worsenedSparks += 1;
 
-    growthBoostFromSpending += (diffScale(deltaFromEntry)) * (exp.growthSensitivity || 0);
+    // Utgiftsförändringar påverkar tillväxten tydligt (särskilt infrastruktur, utbildning/vård)
+    growthBoostFromSpending += (deltaFromEntry / 100) * (exp.growthSensitivity || 0);
 
     if (exp.moodImpact) {
       moodDelta.popular -= (deltaFromEntry / 10) * 1.45 * (exp.moodImpact.popular || 0);
@@ -609,27 +678,24 @@ function calculateYearProjection(state) {
   const balance = adjustedTotalRevenue - totalExpenditure;
   const nextDebt = Math.max(0, state.debt - balance);
 
-  const growth =
-    state.baseGrowth +
-    (ev.growthMod || 0) +
+  // Tillväxt inkl. momentum från tidigare års strukturval
+  const impulse =
     growthEffectFromTaxes +
     growthBoostFromSpending +
     directGrowthDelta -
-    taxBaseDragNextYear -
+    taxBaseDragNextYear;
+
+  const growth =
+    state.baseGrowth +
+    (state.growthMomentum || 0) +
+    (ev.growthMod || 0) +
+    impulse -
     (state.survivalMode ? 0.004 : 0);
 
-  if (growth < 0.005) {
-    const slumpFactor = (0.005 - growth) * 100;
-    moodDelta.popular += slumpFactor * 1.6;
-    moodDelta.middle += slumpFactor * 1.1;
-  } else if (growth > 0.025) {
-    const boomFactor = (growth - 0.025) * 100;
-    moodDelta.popular -= boomFactor * 1.6;
-    moodDelta.middle -= boomFactor * 1.4;
-    moodDelta.elite -= boomFactor * 1.5;
-  }
+  // Del av årets strukturella tillväxtimpuls bärs vidare som momentum nästa år
+  const nextGrowthMomentum = clamp(((state.growthMomentum || 0) * 0.55) + (impulse * 0.45), -0.025, 0.030);
 
-  // Rimligare marknadsförtroende: utgår från förändring mot utgångsunderskottet så passivitet inte ger omedelbar kollaps
+  // Marknadsförtroende
   const baselineDeficit = currentScenario?.initialState?.referenceDeficit ?? -165;
   const balanceImprovement = (balance - baselineDeficit) / effectiveEconomyBase;
   let confidenceDelta = (ev.confidenceMod || 0) + directConfidenceDelta - confidencePenaltyFromState;
@@ -637,6 +703,32 @@ function calculateYearProjection(state) {
   if (debtRatio > 0.90) confidenceDelta -= (debtRatio - 0.90) * 18;
 
   const nextConfidence = clamp(Math.round(state.marketConfidence + confidenceDelta), 0, 100);
+
+  // INDIREKTA EFFEKTER PÅ GRUPPSTÄMNINGEN:
+  // 1) Konjunktur & tillväxt (svag tillväxt skapar arbetslöshetsoro, stark tillväxt lättar stämningen)
+  if (growth < 0.012) {
+    const slumpFactor = (0.012 - growth) * 100;
+    moodDelta.popular += slumpFactor * 2.1;
+    moodDelta.middle += slumpFactor * 1.4;
+    moodDelta.elite += slumpFactor * 0.9;
+  } else if (growth > 0.022) {
+    const boomFactor = (growth - 0.022) * 100;
+    moodDelta.popular -= boomFactor * 2.0;
+    moodDelta.middle -= boomFactor * 1.8;
+    moodDelta.elite -= boomFactor * 2.0;
+  }
+
+  // 2) Statsfinansiell oro / räntetryck (om man köper glädje med djupa underskott och förtroendet faller slår det tillbaka)
+  if (nextConfidence < 38) {
+    const marketStress = (38 - nextConfidence) * 0.35;
+    moodDelta.elite += marketStress * 1.2;
+    moodDelta.middle += marketStress * 0.8;
+    moodDelta.popular += marketStress * 0.4;
+  } else if (nextConfidence > 62) {
+    const stabilityBonus = (nextConfidence - 62) * 0.18;
+    moodDelta.elite -= stabilityBonus;
+    moodDelta.middle -= stabilityBonus * 0.7;
+  }
 
   const nextMoods = {
     popular: clamp(Math.round(state.moods.popular + moodDelta.popular), 0, 100),
@@ -659,15 +751,12 @@ function calculateYearProjection(state) {
     debtRatio,
     nextDebtRatio: nextDebt / Math.max(1, nextEconomyBase),
     growth,
+    nextGrowthMomentum,
     nextConfidence,
     nextMoods,
     nextEconomyBase,
     sliderWarnings
   };
-}
-
-function diffScale(val) {
-  return val / 100;
 }
 
 function getMoodFaceAndStatus(val) {
@@ -736,14 +825,14 @@ function renderActionsChecklist() {
     titleEl.textContent = isBoom
       ? `Reformer & satsningar (${simState.calendarYear})`
       : `Åtgärdsplan (${simState.calendarYear})`;
-    subtitleEl.textContent = "Kryssa i de politiska grepp du vill genomföra i år – reglagen nedan justeras automatiskt och kan finslipas efteråt.";
+    subtitleEl.textContent = "Välj politiska grepp i listan – reglagen under flyttas automatiskt och kan finjusteras efteråt.";
   } else {
     const proj = calculateYearProjection(simState);
     titleEl.textContent = proj.balance < 0
       ? `Kris- & saneringsval (${simState.calendarYear})`
       : `Överskottsval (${simState.calendarYear})`;
     subtitleEl.textContent = proj.balance < 0
-      ? "Statsfinanserna visar underskott. Välj generella åtgärder för att stärka saldot eller justera reglagen manuellt."
+      ? "Statsfinanserna visar underskott. Välj åtgärder för att stärka saldot eller justera reglagen manuellt."
       : "Budgeten visar överskott. Välj hur utrymmet ska användas eller justera reglagen manuellt.";
   }
 
@@ -798,7 +887,6 @@ function renderSliders() {
     const input = div.querySelector("input");
     input.oninput = (e) => {
       const targetVal = parseFloat(e.target.value);
-      // Beräkna hur mycket valda åtgärder flyttat reglaget och spara resten som manualDelta
       const actionDelta = (simState.currentActions || [])
         .filter(a => simState.selectedActionIds.includes(a.id))
         .reduce((sum, a) => sum + ((a.revenueDeltas && a.revenueDeltas[rev.id]) || 0), 0);
@@ -888,9 +976,9 @@ function updateLivePreview() {
   const growthPct = (proj.growth * 100).toFixed(1);
   const growthEl = document.getElementById("macro-growth");
   growthEl.textContent = `${proj.growth >= 0 ? "+" : ""}${growthPct} %`;
-  growthEl.className = `macro-value ${proj.growth >= 0.01 ? "positive" : proj.growth < 0 ? "negative" : ""}`;
+  growthEl.className = `macro-value ${proj.growth >= 0.015 ? "positive" : proj.growth < 0 ? "negative" : ""}`;
   document.getElementById("macro-confidence-sub").textContent =
-    `Förtroende: ${simState.marketConfidence} → ${proj.nextConfidence}/100`;
+    `Bas: ${simState.economyBase} → ${proj.nextEconomyBase} • Förtroende: ${proj.nextConfidence}/100`;
 
   document.getElementById("total-rev-text").textContent = `${proj.totalRevenue} enh.`;
   document.getElementById("total-exp-text").textContent = `${proj.totalExpenditure} enh.`;
@@ -940,7 +1028,7 @@ function renderMoodBars(currentMoods, projectedMoods) {
         <span class="mood-face" aria-hidden="true">${info.face}</span>
         <span class="mood-status-pill" style="color:${info.color};">${info.status}</span>
       </div>
-      <div class="bar-track" style="height:9px; margin:0;">
+      <div class="bar-track" style="height:8px; margin:0;">
         <div class="bar-fill" style="width:${val}%; background-color:${info.color};"></div>
       </div>
       <div class="mood-item-desc">${labels[k].desc}</div>
@@ -958,7 +1046,7 @@ function commitYear() {
   yearLog.push({
     yearIndex: simState.yearIndex,
     calendarYear: simState.calendarYear,
-    eventTitle: simState.activeEvent ? simState.activeEvent.title : "Startår (inget inspel)",
+    eventTitle: simState.activeEvent ? simState.activeEvent.title : "Startår",
     chosenActions: chosenActionTitles,
     revenue: proj.totalRevenue,
     expenditure: proj.totalExpenditure,
@@ -966,12 +1054,14 @@ function commitYear() {
     balance: proj.balance,
     debt: proj.nextDebt,
     debtRatio: proj.nextDebtRatio,
+    economyBase: proj.nextEconomyBase,
     growth: proj.growth,
     confidence: proj.nextConfidence,
     moods: { ...proj.nextMoods }
   });
 
   simState.economyBase = proj.nextEconomyBase;
+  simState.growthMomentum = proj.nextGrowthMomentum;
   simState.debt = proj.nextDebt;
   simState.marketConfidence = proj.nextConfidence;
   simState.moods = { ...proj.nextMoods };
@@ -1099,8 +1189,8 @@ function renderFocusEvaluation() {
     achieved = simState.moods.popular <= init.moods.popular && simState.moods.popular <= 55;
     verdictText = `Missnöjet bland arbetare gick från <strong>${init.moods.popular}</strong> till <strong>${simState.moods.popular}/100</strong>.`;
   } else if (focusObj.metric === "growth") {
-    achieved = avgGrowth >= 1.8 && simState.moods.elite <= 60;
-    verdictText = `Genomsnittlig årlig tillväxt blev <strong>${avgGrowth.toFixed(1)} %</strong> och missnöjet hos näringsliv & kapital landade på <strong>${simState.moods.elite}/100</strong>.`;
+    achieved = avgGrowth >= 2.2 && simState.moods.elite <= 60;
+    verdictText = `Genomsnittlig årlig tillväxt blev <strong>${avgGrowth.toFixed(1)} %</strong> (ekonomisk bas ${init.economyBase} → ${simState.economyBase}) och missnöjet hos näringsliv & kapital landade på <strong>${simState.moods.elite}/100</strong>.`;
   }
 
   box.innerHTML = `
@@ -1199,7 +1289,7 @@ function renderYearLog() {
   box.innerHTML = yearLog.map(entry => {
     const actionsLine = entry.chosenActions && entry.chosenActions.length > 0
       ? `<div style="font-size:0.8rem; color:#475569; margin-top:4px;">Valda grepp: ${entry.chosenActions.join(", ")}</div>`
-      : `<div style="font-size:0.8rem; color:#6c757d; margin-top:4px;">Valda grepp: Inga ikryssade åtgärder (endast reglage)</div>`;
+      : `<div style="font-size:0.8rem; color:#6c757d; margin-top:4px;">Valda grepp: Endast reglagejusteringar</div>`;
 
     return `
       <div class="history-card" style="padding:12px; margin-bottom:8px;">
@@ -1207,7 +1297,7 @@ function renderYearLog() {
         <span style="font-size:0.86rem;">
           Intäkter: ${entry.revenue} | Utgifter: ${entry.expenditure} (varav ränta ${entry.interestCost}) |
           Saldo: <strong>${entry.balance >= 0 ? "+" + entry.balance : entry.balance}</strong> |
-          Skuldkvot: ${Math.round(entry.debtRatio * 100)} % | Tillväxt: ${(entry.growth * 100).toFixed(1)} %
+          Skuldkvot: ${Math.round(entry.debtRatio * 100)} % | Tillväxt: ${(entry.growth * 100).toFixed(1)} % (bas ${entry.economyBase})
         </span>
         ${actionsLine}
       </div>
