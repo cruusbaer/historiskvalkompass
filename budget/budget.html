@@ -69,77 +69,80 @@
       <span id="sim-focus-label" class="q-progress-text"></span>
     </div>
 
-    <!-- Händelsekort / Inspel (visas År 2, 3, 4) -->
+    <!-- Händelsekort / Aktuellt omvärldsläge (visas År 2, 3, 4) -->
     <div id="event-card" class="event-card" style="display:none;">
-      <div class="event-card-label">Omvärldsinspel</div>
+      <div class="event-card-label">Omvärldsläget</div>
       <h3 id="event-title"></h3>
       <p id="event-desc"></p>
       <div id="event-effect-summary" class="event-effect-pill"></div>
     </div>
 
-    <!-- Översikt: Budgetsaldo, Statsskuld, Tillväxt -->
-    <div class="macro-grid">
-      <div class="macro-card">
-        <span class="macro-label">Budgetsaldo (prognos)</span>
-        <strong id="macro-balance" class="macro-value">0</strong>
-        <span id="macro-balance-sub" class="macro-sub">Intäkter minus utgifter &amp; ränta</span>
-      </div>
-      <div class="macro-card">
-        <span class="macro-label">Statsskuld / Skuldkvot</span>
-        <strong id="macro-debt" class="macro-value">0</strong>
-        <span id="macro-debt-sub" class="macro-sub">Ränta: 0 %</span>
-      </div>
-      <div class="macro-card">
-        <span class="macro-label">Tillväxt &amp; Förtroende</span>
-        <strong id="macro-growth" class="macro-value">0,0 %</strong>
-        <span id="macro-confidence-sub" class="macro-sub">Marknadsförtroende: 50/100</span>
-      </div>
-    </div>
-
-    <!-- Klasshumör: Arbetare, Medelklass, Näringsliv & kapital -->
-    <div class="mood-panel">
-      <div class="mood-panel-header">
-        <strong>Stämningen bland grupperna (prognos)</strong>
-        <span class="macro-sub">Vid 100 i missnöje utlöses kris / krav på avgång</span>
-      </div>
-      <div id="mood-bars-container" class="mood-bars-container"></div>
-    </div>
-
-    <!-- Budgetstapel: Intäkter vs Utgifter -->
-    <div class="budget-compare-box">
-      <div class="budget-compare-row">
-        <span>Totala intäkter: <strong id="total-rev-text">0</strong></span>
-        <span>Totala utgifter (inkl. ränta): <strong id="total-exp-text">0</strong></span>
-      </div>
-      <div class="budget-dual-bar">
-        <div class="budget-bar-group">
-          <div class="bar-track" style="margin:0;">
-            <div id="rev-bar-fill" class="bar-fill" style="background-color:#1b7a43; width:50%;"></div>
-          </div>
-        </div>
-        <div class="budget-bar-group">
-          <div class="bar-track" style="margin:0;">
-            <div id="exp-bar-fill" class="bar-fill" style="background-color:#0056b3; width:50%;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Årlig checklista: Åtgärdsplan / Reformer & satsningar -->
+    <!-- Årlig checklista (6 val) – placerad ovanför instrumentbrädan för minimal scroll -->
     <section id="actions-panel" class="actions-panel">
       <div class="actions-panel-header">
         <div>
           <h3 id="actions-panel-title">Årets åtgärdsplan</h3>
-          <p id="actions-panel-subtitle" class="macro-sub">Kryssa i de grepp du vill driva igenom i år – reglagen nedan flyttas automatiskt och kan finjusteras efteråt.</p>
+          <p id="actions-panel-subtitle" class="macro-sub">Välj politiska grepp i listan – reglagen under flyttas automatiskt och kan finjusteras efteråt.</p>
         </div>
         <span id="actions-selected-count" class="tag tag-subtle">0 valda</span>
       </div>
       <div id="actions-checklist-grid" class="actions-checklist-grid"></div>
     </section>
 
+    <!-- INSTRUMENTBRÄDA: Sitter mitt emellan åtgärderna och reglagen -->
+    <div class="dashboard-block">
+      <!-- Översikt: Budgetsaldo, Statsskuld, Tillväxt & Ekonomisk bas -->
+      <div class="macro-grid">
+        <div class="macro-card">
+          <span class="macro-label">Budgetsaldo (prognos)</span>
+          <strong id="macro-balance" class="macro-value">0</strong>
+          <span id="macro-balance-sub" class="macro-sub">Intäkter minus utgifter &amp; ränta</span>
+        </div>
+        <div class="macro-card">
+          <span class="macro-label">Statsskuld / Skuldkvot</span>
+          <strong id="macro-debt" class="macro-value">0</strong>
+          <span id="macro-debt-sub" class="macro-sub">Ränta: 0 %</span>
+        </div>
+        <div class="macro-card">
+          <span class="macro-label">Tillväxt &amp; Ekonomisk bas</span>
+          <strong id="macro-growth" class="macro-value">0,0 %</strong>
+          <span id="macro-confidence-sub" class="macro-sub">Bas: 2500 • Förtroende: 44/100</span>
+        </div>
+      </div>
+
+      <!-- Klasshumör: Arbetare, Medelklass, Näringsliv & kapital -->
+      <div class="mood-panel">
+        <div class="mood-panel-header">
+          <strong>Stämningen bland grupperna (prognos)</strong>
+          <span class="macro-sub">Påverkas både av dina beslut och av tillväxt, ränta och förtroende (kris vid 100)</span>
+        </div>
+        <div id="mood-bars-container" class="mood-bars-container"></div>
+      </div>
+
+      <!-- Budgetstapel: Intäkter vs Utgifter -->
+      <div class="budget-compare-box">
+        <div class="budget-compare-row">
+          <span>Totala intäkter: <strong id="total-rev-text">0</strong></span>
+          <span>Totala utgifter (inkl. ränta): <strong id="total-exp-text">0</strong></span>
+        </div>
+        <div class="budget-dual-bar">
+          <div class="budget-bar-group">
+            <div class="bar-track" style="margin:0;">
+              <div id="rev-bar-fill" class="bar-fill" style="background-color:#1b7a43; width:50%;"></div>
+            </div>
+          </div>
+          <div class="budget-bar-group">
+            <div class="bar-track" style="margin:0;">
+              <div id="exp-bar-fill" class="bar-fill" style="background-color:#0056b3; width:50%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Verktygsrad för reglagen -->
     <div class="sliders-toolbar">
-      <span class="macro-sub">Dina fastställda nivåer följer med till nästa år. ↺ återställer årets ändringar.</span>
+      <span class="macro-sub">Fastställda nivåer följer med till nästa år. ↺ återställer årets ändringar.</span>
       <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSliders()">↺ Återställ årets val &amp; ändringar</button>
     </div>
 
@@ -163,7 +166,7 @@
       </section>
     </div>
 
-    <div class="nav-btns" style="margin-top: 20px;">
+    <div class="nav-btns" style="margin-top: 18px;">
       <button type="button" class="btn btn-outline" onclick="showHome()">Avbryt</button>
       <button type="button" class="btn" id="commit-year-btn" onclick="commitYear()">Fastställ budget för År 1 →</button>
     </div>
