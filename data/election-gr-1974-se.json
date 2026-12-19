@@ -1,0 +1,315 @@
+{
+  "id": "gr-1974",
+  "title": "Parlamentsvalet i Grekland 1974",
+  "year": 1974,
+  "country": "Grekland",
+  "electionResults": {
+    "seatsTotal": 300,
+    "summary": "Valet den 17 november 1974 var det första fria parlamentsvalet i Grekland efter sju års militärjunta (1967–1974) och sommarens kris kring Cypern. Konstantinos Karamanlis nybildade parti Ny demokrati vann en stor majoritet med 220 av 300 mandat (54,37 %), följt av socialliberala Centerunionen – Nya krafter med 60 mandat (20,42 %), det nystartade PASOK under Andreas Papandreou med 12 mandat (13,58 %) och valalliansen Förenade vänstern med 8 mandat (9,47 %). Karamanlis bildade en enpartiregering som ledde övergången till en parlamentarisk republik och inledde ansökan om medlemskap i EG.",
+    "government": {
+      "type": "Majoritetsregering (Ny demokrati)",
+      "primeMinister": "Konstantinos Karamanlis",
+      "rulingParties": [
+        "Ny demokrati (ND)"
+      ],
+      "supportParties": [],
+      "opposition": [
+        "Centerunionen – Nya krafter (EK–ND)",
+        "Panhellenska socialistiska rörelsen (PASOK)",
+        "Förenade vänstern (EA)"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "nd",
+      "name": "Ny demokrati (ND)",
+      "shortName": "Ny demokrati",
+      "color": "#0057B7",
+      "seats": 220,
+      "seatChange": 0,
+      "votePercentage": 54.37,
+      "description": "Liberalkonservativt parti bildat av Konstantinos Karamanlis hösten 1974 för att säkra en lugn och stabil övergång till demokrati. Förespråkade medlemskap i EG, marknadsekonomi med socialt ansvar, starkt försvar i Egeiska havet, stärkt presidentmakt samt avgränsade, rättssäkra åtal mot juntans huvudmän.",
+      "answers": {
+        "Q1": 0,
+        "Q2": -2,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": -1,
+        "Q6": 2,
+        "Q7": -2,
+        "Q8": 1,
+        "Q9": -2,
+        "Q10": 2,
+        "Q11": 0,
+        "Q12": 2,
+        "Q13": -1,
+        "Q14": 2,
+        "Q15": -1,
+        "Q16": -2
+      }
+    },
+    {
+      "id": "ek-nd",
+      "name": "Centerunionen – Nya krafter (EK–ND)",
+      "shortName": "Centerunionen",
+      "color": "#F39C12",
+      "seats": 60,
+      "seatChange": 0,
+      "votePercentage": 20.42,
+      "description": "Socialliberalt mittenförbund lett av Georgios Mavros tillsammans med anti-juntaintellektuella i Nya krafter. Stödde republik, EG-medlemskap och försvar mot turkiska anspråk, men krävde en parlamentarisk författning, grundlig utredning av Cypernfrågan, allmän sjukvård och större facklig frihet.",
+      "answers": {
+        "Q1": 2,
+        "Q2": -1,
+        "Q3": 1,
+        "Q4": 2,
+        "Q5": 2,
+        "Q6": -2,
+        "Q7": -1,
+        "Q8": -1,
+        "Q9": 1,
+        "Q10": 0,
+        "Q11": 2,
+        "Q12": 0,
+        "Q13": 1,
+        "Q14": 0,
+        "Q15": 2,
+        "Q16": 0
+      }
+    },
+    {
+      "id": "pasok",
+      "name": "Panhellenska socialistiska rörelsen (PASOK)",
+      "shortName": "PASOK",
+      "color": "#008000",
+      "seats": 12,
+      "seatChange": 0,
+      "votePercentage": 13.58,
+      "description": "Radikalt demokratiskt socialistiskt och vänsternationalistiskt parti grundat av Andreas Papandreou i september 1974. Krävde fullt utträde ur Nato, nej till EG-medlemskap, förstatligande av storbanker och nyckelindustrier, hårdare beskattning av rederier, republik och en långtgående uppgörelse med diktaturens arv.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 1,
+        "Q4": -2,
+        "Q5": 2,
+        "Q6": -2,
+        "Q7": 2,
+        "Q8": -2,
+        "Q9": 2,
+        "Q10": -2,
+        "Q11": 2,
+        "Q12": -2,
+        "Q13": 2,
+        "Q14": -2,
+        "Q15": 2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "ea",
+      "name": "Förenade vänstern (EA)",
+      "shortName": "Förenade vänstern",
+      "color": "#D32F2F",
+      "seats": 8,
+      "seatChange": 0,
+      "votePercentage": 9.47,
+      "description": "Valallians mellan det nyss legaliserade kommunistpartiet KKE, reformkommunistiska KKE Inre och demokratiska vänstern EDA. Drev krav på republik, fullt utträde ur Nato, nej till EG, förstatligande av nyckelindustrier, fri sjukvård, facklig frihet och omfattande utrensningar efter militärjuntan.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": -1,
+        "Q4": -2,
+        "Q5": 2,
+        "Q6": -2,
+        "Q7": 2,
+        "Q8": -2,
+        "Q9": 2,
+        "Q10": -2,
+        "Q11": 2,
+        "Q12": -2,
+        "Q13": 2,
+        "Q14": -2,
+        "Q15": 2,
+        "Q16": 2
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Statsskick & Monarki",
+      "title": "Avskaffande av monarkin och införande av republik",
+      "statement": "Grekland bör avskaffa kungadömet och införa republik i den kommande folkomröstningen.",
+      "context": "Under militärjuntan hade kung Konstantin II gått i exil efter ett misslyckat motförsök 1967, och frågan om monarkins framtid skulle avgöras genom en folkomröstning kort efter parlamentsvalet.",
+      "pro": "En demokratisk republik passar bäst för ett fritt Grekland där all makt utgår från folket utan ärftliga privilegier.",
+      "con": "Kungadömet har varit en historisk samlande symbol i Grekland och bör inte avskaffas i ett upphettat efterkrisläge.",
+      "outcome": "I folkomröstningen den 8 december 1974 röstade 69,2 procent för republik och monarkin avskaffades permanent."
+    },
+    {
+      "id": "Q2",
+      "quick": true,
+      "category": "Allianspolitik & Nato",
+      "title": "Fullt grekiskt utträde ur Nato-alliansen",
+      "statement": "Grekland bör lämna Nato helt, även politiskt, i stället för att enbart stå utanför alliansens militära gren.",
+      "context": "Efter Turkiets invasion av Cypern sommaren 1974 drog Grekland tillbaka sina styrkor ur Natos militära struktur i protest mot att alliansen inte förhindrat krisen, vilket väckte krav på ett totalt utträde.",
+      "pro": "Ett fullt utträde ur Nato stärker Greklands nationella oberoende och befriar landet från beroendet av en allians som svikit Grekland i Cypernfrågan.",
+      "con": "Ett helt utträde ur Nato isolerar Grekland säkerhetspolitiskt och försvårar samarbetet med västliga partnerländer.",
+      "outcome": "Grekland stannade kvar i Nato som politisk medlem och återvände till alliansens militära struktur år 1980."
+    },
+    {
+      "id": "Q3",
+      "quick": false,
+      "category": "Försvar & Egeiska havet",
+      "title": "Förstärkt försvar och breddad territorialgräns i Egeiska havet",
+      "statement": "Grekland bör förstärka sitt militära försvar och hävda ett territorialvatten på tolv sjömil i Egeiska havet gentemot turkiska anspråk.",
+      "context": "Spänningarna mellan Grekland och Turkiet i Egeiska havet skärptes kraftigt under 1974 kring oljeletning, luftrum och rätten till kontinentalsockeln kring de grekiska öarna.",
+      "pro": "Ett starkt försvar och ett territorialvatten på tolv sjömil skyddar grekiska öar, suveränitet och naturresurser i Egeiska havet.",
+      "con": "En hård upprustning och utvidgade anspråk riskerar att driva fram en dyr kapprustning och nya militära incidenter i närområdet.",
+      "outcome": "Grekland satsade på försvarsupprustning och höll fast vid sin rättsliga linje i Egeiska havet, samtidigt som diplomatiska kontakter med Turkiet inleddes."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Europa & Handel",
+      "title": "Ansökan om fullt medlemskap i EG",
+      "statement": "Grekland bör snarast ansöka om att bli fullvärdig medlem i Europeiska gemenskaperna (EG).",
+      "context": "Greklands associeringsavtal med EG hade legat på sparlåga under militärjuntan, och efter demokratins återkomst ville regeringen snabbt knyta landet närmare det västeuropeiska samarbetet.",
+      "pro": "Ett medlemskap i EG förankrar den grekiska demokratin i Europa, öppnar marknader och ger stöd till ekonomisk modernisering.",
+      "con": "Ett EG-medlemskap binder Grekland till kapitalistiska marknadsregler och begränsar landets frihet att föra en egen ekonomisk och oberoende politik.",
+      "outcome": "Grekland lämnade in sin medlemskapsansökan i juni 1975 och blev fullvärdig medlem i EG den 1 januari 1981."
+    },
+    {
+      "id": "Q5",
+      "quick": false,
+      "category": "Cypern & Ansvar",
+      "title": "Parlamentarisk utredning av Cypernkatastrofen",
+      "statement": "Parlamentet bör omedelbart tillsätta en offentlig utredning för att ställa de ansvariga bakom kuppen på Cypern 1974 inför rätta.",
+      "context": "Den juntastödda statskuppen på Cypern i juli 1974 ledde till den turkiska invasionen och delningen av ön, vilket skapade starka krav på fullt ansvarsutkrävande.",
+      "pro": "Endast en öppen och grundlig granskning kan klarlägga hur Cypernkatastrofen kunde ske och ställa de skyldiga till svars.",
+      "con": "En utdragen politisk räfst mitt under spänningarna med Turkiet riskerar att försvaga försvarsmakten och splittra landet.",
+      "outcome": "Parlamentet inledde utredningar och rättsprocesser kring kuppen 1967 och händelserna på Cypern under 1975."
+    },
+    {
+      "id": "Q6",
+      "quick": true,
+      "category": "Konstitution & Maktfördelning",
+      "title": "Stärkt presidentmakt i den nya konstitutionen",
+      "statement": "Den nya republikanska författningen bör ge presidenten starka egna befogenheter att upplösa parlamentet och agera i krislägen.",
+      "context": "Efter åratal av politisk instabilitet och diktatur ville Konstantinos Karamanlis skapa en statsledning med tydlig auktoritet, medan oppositionen varnade för en alltför stark presidentroll.",
+      "pro": "En president med tydliga konstitutionella befogenheter skapar stabilitet och handlingskraft om parlamentet hamnar i kris.",
+      "con": "En alltför stark presidentmakt riskerar att försvaga parlamentets roll och likna ett personligt styre.",
+      "outcome": "1975 års författning gav presidenten betydande formella befogenheter, vilka senare minskades vid grundlagsändringen 1986."
+    },
+    {
+      "id": "Q7",
+      "quick": true,
+      "category": "Ekonomi & Ägande",
+      "title": "Förstatligande av storbanker och nyckelindustrier",
+      "statement": "Staten bör ta över ägandet av Greklands största banker, gruvor och tunga industrier för att styra utvecklingen i allmänhetens tjänst.",
+      "context": "Företagskoncentrationen och bankernas inflytande över näringslivet var centrala teman i debatten efter diktaturens fall, där vänstern krävde omfattande förstatliganden.",
+      "pro": "Offentligt ägande av banker och basindustrier ger staten verktyg att styra investeringar, jobb och ekonomisk rättvisa.",
+      "con": "Omfattande förstatliganden skrämmer bort investeringar, skapar tung statsbyråkrati och minskar företagens effektivitet.",
+      "outcome": "Regeringen Karamanlis valde marknadsekonomi och begränsade ingripanden (bland annat övertagande av det krisdrabbade flygbolaget Olympic Airways), medan bredare förstatliganden avvisades."
+    },
+    {
+      "id": "Q8",
+      "quick": true,
+      "category": "Kultur & Etermedier",
+      "title": "Statlig granskningsnämnd för musik och underhållning i radio och TV",
+      "statement": "Statlig radio och TV bör behålla en redaktionell granskningsnämnd för musik och underhållning för att motverka hets och politiska stridsrop i etern.",
+      "context": "När censuren avskaffades efter diktaturen uppstod diskussioner om var gränsen skulle gå mellan fri kultur och offentlig redaktionell tillsyn i statsägda radio- och TV-kanaler.",
+      "pro": "En tydlig redaktionell tillsyn i offentliga medier värnar saklighet, god ton och samhällslugn i en ny demokrati.",
+      "con": "Statliga granskningsnämnder över musik och kultur påminner om censur och begränsar konstnärlig och politisk frihet.",
+      "outcome": "Censuren avskaffades i lag och tidigare förbjuden musik spreds fritt, samtidigt som statliga medier förblev under stark politisk tillsyn."
+    },
+    {
+      "id": "Q9",
+      "quick": false,
+      "category": "Skatter & Sjöfart",
+      "title": "Skärpt beskattning av stora rederier och skeppsredare",
+      "statement": "De särskilda skattelättnaderna för stora grekiska rederier och skeppsredare bör avskaffas så att rederinäringen beskattas lika hårt som andra branscher.",
+      "context": "Den grekiska handelsflottan var en av världens största, men rederiernas förmånliga skatteregler väckte kritik från vänsterpartier som krävde större bidrag till statskassan.",
+      "pro": "Stora rederier med höga inkomster bör betala skatt på lika villkor som vanliga medborgare och andra företag i landet.",
+      "con": "Hårdare skatter på rederierna kan få fartygsägare att registrera fartygen utomlands och minska intäkterna i valuta och sjömansjobb.",
+      "outcome": "Särskilda skatteregler och förmånliga villkor för sjöfarten behölls i stort sett som en del av strategin för att behålla handelsflottan i Grekland."
+    },
+    {
+      "id": "Q10",
+      "quick": true,
+      "category": "Rättsväsende & Övergång",
+      "title": "Avgränsade åtal mot juntaledare utan massutrensningar",
+      "statement": "Rättsliga åtal efter diktaturen bör begränsas till kuppens huvudmän och ansvariga för övergrepp i stället för att genomföra massutrensningar i hela statsapparaten.",
+      "context": "Efter sju år av militärstyre stod landet inför valet mellan en bred utrensning av tjänstemän och en snabb, rättsligt avgränsad process mot diktaturens ledare och torterare.",
+      "pro": "Att rikta rättvisan mot huvudmän och skyldiga till övergrepp ger upprättelse utan att lamslå förvaltningen eller driva fram nya splittringar.",
+      "con": "Utan bredare utrensningar riskerar personer som samarbetat med diktaturen att sitta kvar på inflytelserika poster i stat, rättsväsen och polis.",
+      "outcome": "Juntans huvudmän ställdes inför rätta och dömdes till fängelse eller dödsstraff (omvandlat till livstid), medan omfattningen av övriga utrensningar länge var omstridd."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Medborgarskap & Upprättelse",
+      "title": "Återställande av medborgarskap och egendom för exilgreker",
+      "statement": "Grekiska medborgare som fråntogs sitt medborgarskap eller sin egendom av politiska skäl under diktaturen bör omedelbart få tillbaka sitt medborgarskap och full upprättelse.",
+      "context": "Under militärjuntan hade många regimkritiker, studenter och exilgreker fråntagits sitt medborgarskap, pass eller egendom och levt i utlandet.",
+      "pro": "Alla som drabbades av politiska straff under diktaturen har rätt att återfå sitt medborgarskap och få sin orätt behandlad som ogjord.",
+      "con": "Full ekonomisk ersättning och automatisk återgång i alla fall måste prövas noggrant så att statens ekonomi inte belastas orimligt.",
+      "outcome": "Medborgarskap återställdes för exilgreker efter diktaturens fall, medan frågor om ekonomisk ersättning och full upprättelse fortsatte att hanteras i etapper."
+    },
+    {
+      "id": "Q12",
+      "quick": false,
+      "category": "Skola & Klädkod",
+      "title": "Stränga klädregler i skolor och universitet inklusive förbud mot minikjol",
+      "statement": "Statliga skolor och universitet bör behålla stränga kläd- och ordningsregler, inklusive förbud mot minikjol och utmanande klädsel.",
+      "context": "Under militärjuntan hade skolor och universitet präglats av stränga ordnings- och klädföreskrifter, och efter maktskiftet debatterades hur mycket frihet som skulle gälla i elevers och studenters vardag.",
+      "pro": "Tydliga kläd- och ordningsregler i skolor och lärosäten främjar disciplin, anständighet och fokus på studierna.",
+      "con": "Detaljregler om klädsel och minikjol är gammalmodiga förmyndarregler som hör hemma i en svunnen tid och inte i ett fritt samhälle.",
+      "outcome": "De stränga kläd- och ordningsreglerna luckrades upp gradvis i takt med demokratiseringen och reformerna inom skola och universitet."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Sjukvård & Välfärd",
+      "title": "Allmän och kostnadsfri sjukvård i offentlig regi",
+      "statement": "Staten bör bygga ut ett sammanhållet offentligt sjukvårdssystem som ger alla medborgare kostnadsfri vård oavsett försäkringskassa.",
+      "context": "Sjukvården i Grekland var 1974 splittrad mellan olika yrkes- och försäkringskassor med ojämn täckning, särskilt på landsbygden och öarna.",
+      "pro": "Ett sammanhållet och kostnadsfritt offentligt sjukvårdssystem ger alla medborgare likvärdig vård oavsett inkomst eller bostadsort.",
+      "con": "Ett stort statligt sjukvårdsmonopol blir dyrt för statsbudgeten och riskerar att tränga undan privata läkare och befintliga försäkringslösningar.",
+      "outcome": "Ett nationellt offentligt hälsovårdssystem (ESY) infördes först på 1980-talet under PASOK-regeringen."
+    },
+    {
+      "id": "Q14",
+      "quick": false,
+      "category": "Nöjesliv & Ordningsregler",
+      "title": "Behållande av förbudet mot att krossa tallrikar på tavernor",
+      "statement": "Staten bör behålla ordningsregeln som förbjuder gäster att krossa porslinstallrikar på tavernor och nöjesställen.",
+      "context": "Det traditionella grekiska nöjesbruket att krossa tallrikar under fest och musik hade förbjudits genom en ordningsförordning under militärjuntan med hänvisning till säkerhet och ordning.",
+      "pro": "Att krossa tallrikar medför risk för skärskador och slöseri; en ordningsregel mot det skyddar både gäster och personal.",
+      "con": "Förbudet mot tallrikskrossning är ett onödigt ordningspåbud som begränsar glädjen och traditionerna i nöjeslivet.",
+      "outcome": "Förbudet mot att krossa tallrikar på tavernor blev kvar i grekisk ordningslagstiftning."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Arbetsmarknad & Fack",
+      "title": "Avskaffande av statlig styrning av fackföreningar",
+      "statement": "Staten bör upphöra med statlig kontroll och styrning av fackföreningar så att fackföreningsrörelsen blir helt självständig.",
+      "context": "Under både äldre regimer och militärjuntan hade staten utövat starkt inflytande och kontroll över fackliga organisationer och ledningar.",
+      "pro": "Fackföreningar måste vara fria och oberoende av staten för att kunna företräda löntagarnas intressen i förhandlingar och arbetsliv.",
+      "con": "En helt oreglerad facklig aktivism riskerar att leda till hårda politiska konflikter och strejker som skadar ekonomin.",
+      "outcome": "Fackföreningsrörelsens frihet och arbetsmarknadslagstiftningen reformerades stegvis under slutet av 1970-talet och 1980-talet."
+    },
+    {
+      "id": "Q16",
+      "quick": true,
+      "category": "Turism & Infrastruktur",
+      "title": "Särskild statlig turistskatt på lyxhotell och charterturism",
+      "statement": "Staten bör införa en särskild turistskatt på hotell och charterturism för att finansiera vatten, avlopp och infrastruktur på turistöarna.",
+      "context": "Den växande utländska turismen gav viktiga intäkter men belastade samtidigt vattenförsörjning, avlopp och vägar på många grekiska öar.",
+      "pro": "En turistskatt låter besökarna bidra till att täcka kostnaderna för den infrastruktur och miljöpåverkan som turismen medför på öarna.",
+      "con": "En särskild turistskatt riskerar att göra Grekland dyrare för resenärer och hämma en av landets viktigaste tillväxtnäringar.",
+      "outcome": "Turismen uppmuntrades som tillväxtmotor under 1970-talet, medan särskilda hotell- och turistskatter infördes först i betydligt senare skeden."
+    }
+  ]
+}
