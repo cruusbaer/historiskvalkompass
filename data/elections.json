@@ -370,6 +370,16 @@
       "description": "Två och ett halvt år efter Sammetsrevolutionen stod slaget mellan snabb marknadsreform i en stark federation och slovakiska krav på konfederation och skydd för tunga industrier. Valresultatet banade väg för landets fredliga delning den 1 januari 1993."
     },
     {
+      "id": "es-1933",
+      "category": "Europeiska val",
+      "active": true,
+      "file": "election-es-1933-se.json",
+      "title": "Parlamentsvalet i Spanien 1933",
+      "year": 1933,
+      "lead": "Första valet med kvinnlig rösträtt – kraftig högersväng under Andra republiken.",
+      "description": "Efter två år av radikala reformer kring kyrka, jord och militär enades högern i CEDA medan vänstern gick till val splittrad. Valet utlöste en skarp kursändring och lade grunden för djupa konflikter om republikens framtid."
+    },
+    {
       "id": "gr-1974",
       "category": "Europeiska val",
       "active": true,
