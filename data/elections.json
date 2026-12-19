@@ -360,6 +360,16 @@
       "description": "Efter regeringskrisen hösten 1966 utmanades de traditionella religiösa och socialdemokratiska partierna av nya protest- och reformrörelser som D'66 och Boerenpartij. Valrörelsen kretsade kring statsskick, skatter, kommersiell TV och ett samhälle i snabb kulturell förändring."
     },
     {
+      "id": "cs-1992",
+      "category": "Europeiska val",
+      "active": true,
+      "file": "election-cs-1992-se.json",
+      "title": "Parlamentsvalet i Tjeckoslovakien 1992",
+      "year": 1992,
+      "lead": "Sista valet i Tjeckoslovakien – chockterapi mot suveränitet och Sammetsupplösningen.",
+      "description": "Två och ett halvt år efter Sammetsrevolutionen stod slaget mellan snabb marknadsreform i en stark federation och slovakiska krav på konfederation och skydd för tunga industrier. Valresultatet banade väg för landets fredliga delning den 1 januari 1993."
+    },
+    {
       "id": "gr-1974",
       "category": "Europeiska val",
       "active": true,
