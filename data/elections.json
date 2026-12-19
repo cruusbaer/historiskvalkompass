@@ -350,6 +350,16 @@
       "description": "Efter 1918 års storstrejk och övergången till proportionellt valsystem ställdes neutralitetspolitik, jordbruksskydd, federala skatter och sociala reformer mot varandra i Nationalrådet. Valrörelsen rymde också heta debatter om kvinnlig rösträtt, religion i skolan och vardagens sederegler."
     },
     {
+      "id": "nl-1967",
+      "category": "Europeiska val",
+      "active": true,
+      "file": "election-nl-1967-se.json",
+      "title": "Parlamentsvalet i Nederländerna 1967",
+      "year": 1967,
+      "lead": "Uppbrottet från det gamla pelarsamhället och kraven på ny demokrati.",
+      "description": "Efter regeringskrisen hösten 1966 utmanades de traditionella religiösa och socialdemokratiska partierna av nya protest- och reformrörelser som D'66 och Boerenpartij. Valrörelsen kretsade kring statsskick, skatter, kommersiell TV och ett samhälle i snabb kulturell förändring."
+    },
+    {
       "id": "gr-1974",
       "category": "Europeiska val",
       "active": true,
