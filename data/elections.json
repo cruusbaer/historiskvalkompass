@@ -348,6 +348,16 @@
       "year": 1919,
       "lead": "Första proportionella valet bryter frisinnades 71-åriga majoritet efter storstrejken.",
       "description": "Efter 1918 års storstrejk och övergången till proportionellt valsystem ställdes neutralitetspolitik, jordbruksskydd, federala skatter och sociala reformer mot varandra i Nationalrådet. Valrörelsen rymde också heta debatter om kvinnlig rösträtt, religion i skolan och vardagens sederegler."
+    },
+    {
+      "id": "gr-1974",
+      "category": "Europeiska val",
+      "active": true,
+      "file": "election-gr-1974-se.json",
+      "title": "Parlamentsvalet i Grekland 1974",
+      "year": 1974,
+      "lead": "Första fria valet efter sju års militärdiktatur och Cypernkrisen.",
+      "description": "Efter militärjuntans fall sommaren 1974 samlades grekerna till val för att lägga grunden för den nya demokratin. Striden stod mellan Ny demokratis väg mot EG och stabilitet mot oppositionens krav på Nato-utträde, förstatliganden och hårdare uppgörelse med diktaturen."
     }
   ]
 }
