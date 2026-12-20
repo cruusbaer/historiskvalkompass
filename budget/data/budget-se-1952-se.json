@@ -1,0 +1,512 @@
+{
+  "id": "se-1952",
+  "title": "Sverige 1952: Rekordårens välfärdsbygge",
+  "era": "Högkonjunktur • 1952–1956",
+  "scenarioType": "boom",
+  "startYear": 1952,
+  "maxYears": 4,
+  "description": "Koreakrigets råvaruboom har fyllt statskassan och svensk industri går för högtryck. Som finansminister i koalitionen mellan Socialdemokraterna och Bondeförbundet ska du finansiera folkhemmets stora reformer utan att driva upp inflationen eller splittra regeringen.",
+  "context": "Statsskulden är låg och tillväxten stark, men bostadsbrist, lönekrav och en het debatt om direkta kontra indirekta skatter prövar balansen mellan arbetare, medelklass/jordbruk och näringsliv.",
+  "initialState": {
+    "economyBase": 2000,
+    "debt": 620,
+    "baseGrowth": 0.032,
+    "baseInterestRate": 0.035,
+    "marketConfidence": 72,
+    "referenceDeficit": 15,
+    "moods": {
+      "popular": 32,
+      "middle": 35,
+      "elite": 38
+    }
+  },
+  "classLabels": {
+    "popular": {
+      "name": "Arbetare",
+      "desc": "LO-kollektivet, industriarbetare & barnfamiljer"
+    },
+    "middle": {
+      "name": "Medelklass & jordbruk",
+      "desc": "Tjänstemän, småföretagare & Bondeförbundets väljare"
+    },
+    "elite": {
+      "name": "Näringsliv & kapital",
+      "desc": "Exportindustri, banker & större arbetsgivare"
+    }
+  },
+  "crisisOutcomes": {
+    "bankruptcy": {
+      "badge": "Valuta- & förtroendekris",
+      "title": "Överhettningen knäckte förtroendet för kronan",
+      "lead": "Skentakt i utgifter och inflation fick räntorna att stiga och regeringen tvingades till akuta krispaket."
+    },
+    "popular": {
+      "badge": "Krav på avgång • Fackligt uppror",
+      "title": "Löntagarnas missnöje tvingade dig att avgå",
+      "lead": "Uteblivna reformer och höjda vardagskostnader fick partiet och LO att kräva en ny finansminister."
+    },
+    "middle": {
+      "badge: ": "Koalitionskris • Bondeförbundets avhopp",
+      "title": "Samarbetet i regeringen sprack",
+      "lead": "För stora pålagor på medelklass och jordbruk fick koalitionspartnern att fälla budgeten i riksdagen."
+    },
+    "elite": {
+      "badge": "Investeringsstopp • Industrikris",
+      "title": "Exportindustrin tappade tron på den ekonomiska politiken",
+      "lead": "Högt skattetryck och kostnadskris fick investeringarna att stanna av och tvingade fram ett ministerbyte."
+    }
+  },
+  "focusOptions": [
+    {
+      "id": "focus_welfare",
+      "title": "Bygga ut folkhemmets trygghet",
+      "description": "Prioritera reformer för arbetare och barnfamiljer med allmän sjukförsäkring och stärkta pensioner.",
+      "metric": "popular"
+    },
+    {
+      "id": "focus_growth",
+      "title": "Maximal industriell tillväxt",
+      "description": "Gynna exportindustrin, vattenkraften och vägbygget så att kakan växer så snabbt som möjligt.",
+      "metric": "growth"
+    },
+    {
+      "id": "focus_debt",
+      "title": "Stabil ekonomi & låg skuldkvot",
+      "description": "Håll tillbaka överhettningen, amortera statsskulden och bevara ett högt förtroende.",
+      "metric": "debt"
+    }
+  ],
+  "ideologyProfiles": [
+    {
+      "name": "Folkhemsbyggare (Erlander / Sköld)",
+      "description": "Bred välfärdsutbyggnad finansierad genom stark tillväxt och successivt höjda skatter.",
+      "targetTaxSum": 1.04,
+      "targetWelfareShare": 0.14,
+      "targetDebtRatio": 0.28
+    },
+    {
+      "name": "Koalitionspragmatiker",
+      "description": "Försiktig balans mellan arbetarnas reformer, jordbrukets villkor och stabila statsfinanser.",
+      "targetTaxSum": 0.94,
+      "targetWelfareShare": 0.12,
+      "targetDebtRatio": 0.26
+    },
+    {
+      "name": "Näringslivsvänlig liberal",
+      "description": "Lågt skattetryck, återhållsamhet i transfereringar och fokus på investeringar och export.",
+      "targetTaxSum": 0.80,
+      "targetWelfareShare": 0.10,
+      "targetDebtRatio": 0.22
+    }
+  ],
+  "revenues": [
+    {
+      "id": "income_tax",
+      "name": "Inkomstskatt (statlig)",
+      "description": "Progressiv skatt på löner och arbetsinkomster",
+      "baseShare": 0.56,
+      "rate": 0.30,
+      "defaultRate": 0.30,
+      "min": 0.16,
+      "max": 0.52,
+      "step": 0.01,
+      "elasticity": 0.20,
+      "growthSensitivity": 0.16,
+      "highWarnThreshold": 0.36,
+      "highStopThreshold": 0.43,
+      "lowWarnThreshold": 0.22,
+      "lowStopThreshold": 0.18,
+      "lafferSlope": 1.6,
+      "moodImpact": { "popular": 0.8, "middle": 1.1, "elite": 0.4 },
+      "highWarningText": "⚠ Varning: högre marginalskatter skapar irritation bland både tjänstemän och arbetare.",
+      "highStopText": "🛑 Rekommenderat stopp: extremt höga inkomstskatter dämpar arbetsviljan och skadar koalitionen.",
+      "lowWarningText": "⚠ Varning: sänkt inkomstskatt minskar utrymmet för årets välfärdsreformer.",
+      "lowStopText": "🛑 Rekommenderat stopp: för låg inkomstskatt driver upp underskotten mitt i högkonjunkturen."
+    },
+    {
+      "id": "consumption_tax",
+      "name": "Punktskatter & varuskatter",
+      "description": "Skatt på sprit, tobak, bensin, bilar och utvalda varor",
+      "baseShare": 0.48,
+      "rate": 0.20,
+      "defaultRate": 0.20,
+      "min": 0.08,
+      "max": 0.40,
+      "step": 0.01,
+      "elasticity": 0.16,
+      "growthSensitivity": 0.10,
+      "highWarnThreshold": 0.27,
+      "highStopThreshold": 0.33,
+      "lowWarnThreshold": 0.12,
+      "lowStopThreshold": 0.09,
+      "lafferSlope": 1.3,
+      "moodImpact": { "popular": 1.0, "middle": 0.7, "elite": 0.2 },
+      "highWarningText": "⚠ Varning: höjda punktskatter slår direkt mot hushållens vardagspriser.",
+      "highStopText": "🛑 Rekommenderat stopp: mycket höga varuskatter driver upp levnadskostnaderna och lönekraven.",
+      "lowWarningText": "⚠ Varning: svaga indirekta skatter gör budgeten mer sårbar för konjunktursvängningar.",
+      "lowStopText": "🛑 Rekommenderat stopp: för låga varuskatter riskerar att överhetta privatkonsumtionen."
+    },
+    {
+      "id": "corporate_tax",
+      "name": "Bolags- & exportavgifter",
+      "description": "Skatt på företagsvinster och konjunkturavgifter på skog/stål",
+      "baseShare": 0.28,
+      "rate": 0.38,
+      "defaultRate": 0.38,
+      "min": 0.18,
+      "max": 0.62,
+      "step": 0.01,
+      "elasticity": 0.26,
+      "growthSensitivity": 0.24,
+      "highWarnThreshold": 0.45,
+      "highStopThreshold": 0.52,
+      "lowWarnThreshold": 0.26,
+      "lowStopThreshold": 0.20,
+      "lafferSlope": 1.8,
+      "moodImpact": { "popular": -0.2, "middle": 0.2, "elite": 1.5 },
+      "highWarningText": "⚠ Varning: hård företagsbeskattning bromsar industrins nyinvesteringar.",
+      "highStopText": "🛑 Rekommenderat stopp: extrem bolagsskatt skapar kraftigt motstånd från exportindustrin.",
+      "lowWarningText": "⚠ Varning: mycket låg bolagsskatt kan sticka i ögonen på löntagarna under rekordåren.",
+      "lowStopText": "🛑 Rekommenderat stopp: urholkad företagsbeskattning tvingar fram högre skatter på hushållen."
+    },
+    {
+      "id": "wealth_tax",
+      "name": "Förmögenhets- & arvsskatt",
+      "description": "Skatt på större förmögenheter, fastigheter och arv",
+      "baseShare": 0.14,
+      "rate": 0.10,
+      "defaultRate": 0.10,
+      "min": 0.02,
+      "max": 0.28,
+      "step": 0.01,
+      "elasticity": 0.22,
+      "growthSensitivity": 0.12,
+      "highWarnThreshold": 0.16,
+      "highStopThreshold": 0.22,
+      "lowWarnThreshold": 0.04,
+      "lowStopThreshold": 0.02,
+      "lafferSlope": 1.4,
+      "moodImpact": { "popular": -0.2, "middle": 0.5, "elite": 1.2 },
+      "highWarningText": "⚠ Varning: skärpt förmögenhetsskatt oroar både kapitalägare och självägande bönder.",
+      "highStopText": "🛑 Rekommenderat stopp: mycket hög skatt på kapital och egendom utlöser starka protester.",
+      "lowWarningText": "⚠ Varning: låg kapitalskatt minskar statens intäkter från högkonjunkturens vinster.",
+      "lowStopText": "🛑 Rekommenderat stopp: nästan avskaffad förmögenhetsskatt ökar missnöjet bland löntagarna."
+    }
+  ],
+  "expenditures": [
+    {
+      "id": "welfare",
+      "name": "Folkpension, barnbidrag & försäkringar",
+      "description": "Transfereringar, allmän sjukförsäkring och bostadsstöd",
+      "amount": 220,
+      "baseline": 220,
+      "min": 140,
+      "max": 420,
+      "step": 10,
+      "growthSensitivity": 0.02,
+      "minRequired": 190,
+      "minStopThreshold": 160,
+      "maxWarnThreshold": 330,
+      "maxStopThreshold": 380,
+      "moodImpact": { "popular": 1.2, "middle": 0.6, "elite": -0.3 },
+      "lowWarningText": "⚠ Varning: låga anslag till pensioner och bidrag skapar oro i breda hushåll.",
+      "lowStopText": "🛑 Rekommenderat stopp: nedskärningar i folkhemmets kärna mitt i högkonjunkturen väcker folkstorm.",
+      "highWarningText": "⚠ Varning: kraftigt utbyggda transfereringar binder upp budgeten i många år framöver.",
+      "highStopText": "🛑 Rekommenderat stopp: för snabb reformtakt överhettar ekonomin och tömmer statskassan."
+    },
+    {
+      "id": "healthcare_school",
+      "name": "Sjukvård, enhetsskola & kommunbidrag",
+      "description": "Statsbidrag till sjukhus, läroverk och försöksverksamhet med 9-årig skola",
+      "amount": 180,
+      "baseline": 180,
+      "min": 120,
+      "max": 320,
+      "step": 10,
+      "growthSensitivity": 0.04,
+      "minRequired": 150,
+      "minStopThreshold": 130,
+      "maxWarnThreshold": 260,
+      "maxStopThreshold": 295,
+      "moodImpact": { "popular": 0.9, "middle": 0.9, "elite": 0.1 },
+      "lowWarningText": "⚠ Varning: eftersatt skola och sjukvård bromsar moderniseringen av landet.",
+      "lowStopText": "🛑 Rekommenderat stopp: bristande resurser till vård och skola slår hårt mot alla grupper.",
+      "highWarningText": "⚠ Varning: mycket stora satsningar skapar personalbrist och kostnadsökningar.",
+      "highStopText": "🛑 Rekommenderat stopp: okontrollerad expansion pressar budgetramarna över bristningsgränsen."
+    },
+    {
+      "id": "infrastructure",
+      "name": "Vägar, vattenkraft & bostadsbyggande",
+      "description": "Investeringar i bilismens vägnät, järnväg, kraftverk och statliga bostadslån",
+      "amount": 110,
+      "baseline": 110,
+      "min": 60,
+      "max": 240,
+      "step": 10,
+      "growthSensitivity": 0.09,
+      "minRequired": 80,
+      "minStopThreshold": 65,
+      "maxWarnThreshold": 185,
+      "maxStopThreshold": 220,
+      "moodImpact": { "popular": 0.5, "middle": 0.7, "elite": 0.8 },
+      "lowWarningText": "⚠ Varning: för lite investeringar skapar bostadsbrist och flaskhalsar för industrin.",
+      "lowStopText": "🛑 Rekommenderat stopp: investeringsstopp stryper rekordårens tillväxtmotor.",
+      "highWarningText": "⚠ Varning: för hög byggtakt driver upp råvarupriser och löneglidning.",
+      "highStopText": "🛑 Rekommenderat stopp: kraftig överhettning i byggsektorn pressar upp inflationen."
+    },
+    {
+      "id": "defense_admin",
+      "name": "Försvar, jordbruksstöd & förvaltning",
+      "description": "Kalla krigets försvarssatsning, prisreglering för jordbruket och statsförvaltning",
+      "amount": 140,
+      "baseline": 140,
+      "min": 90,
+      "max": 260,
+      "step": 10,
+      "growthSensitivity": 0.01,
+      "minRequired": 115,
+      "minStopThreshold": 95,
+      "maxWarnThreshold": 210,
+      "maxStopThreshold": 240,
+      "moodImpact": { "popular": 0.2, "middle": 0.9, "elite": 0.4 },
+      "lowWarningText": "⚠ Varning: lägre anslag till försvar och jordbruk väcker stark oro hos Bondeförbundet.",
+      "lowStopText": "🛑 Rekommenderat stopp: djupa nedskärningar riskerar att spräcka regeringskoalitionen.",
+      "highWarningText": "⚠ Varning: höga förvaltnings- och försvarsutgifter tar utrymme från välfärden.",
+      "highStopText": "🛑 Rekommenderat stopp: skenande utgifter här tränger undan både tillväxt och reformer."
+    }
+  ],
+  "yearlyEvents": [
+    {
+      "title": "Koreaboomen mattas av (1953)",
+      "description": "När striderna i Korea går mot vapenstillestånd faller världsmarknadspriserna på trä, massa och järnmalm. Exportintäkterna dämpas tillfälligt.",
+      "effectSummary": "Ekonomisk bas -2 %, tillväxt -0,6 procentenheter",
+      "effects": {
+        "economyBaseMod": -0.02,
+        "growthMod": -0.006,
+        "confidenceMod": -2,
+        "eliteMood": 4
+      }
+    },
+    {
+      "title": "Internationell högkonjunktur & arbetskraftsbrist (1954)",
+      "description": "Europas återuppbyggnad skapar rekordstor efterfrågan på svenska varor. Industrin skriker efter arbetskraft och lönekraven stiger.",
+      "effectSummary": "Ekonomisk bas +2 %, tillväxt +0,8 procentenheter, högre förväntningar",
+      "effects": {
+        "economyBaseMod": 0.02,
+        "growthMod": 0.008,
+        "interestRateMod": 0.004,
+        "popularMood": -3,
+        "eliteMood": -3
+      }
+    },
+    {
+      "title": "Inflationsoro & överhettad bilmarknad (1955)",
+      "description": "Rekordimport av bilar och stark inhemsk köpkraft pressar handelsbalansen. Riksbanken höjer räntan för att kyla ned ekonomin.",
+      "effectSummary": "Ränta +0,8 %, förtroende -3, ökat missnöje bland medelklassen",
+      "effects": {
+        "interestRateMod": 0.008,
+        "confidenceMod": -3,
+        "middleMood": 4,
+        "eliteMood": 3
+      }
+    }
+  ],
+  "yearlyActions": [
+    [
+      {
+        "id": "a52_health_prep",
+        "title": "Förbered den allmänna sjukförsäkringen",
+        "tag": "Välfärd",
+        "description": "Lägger grunden för reformen som ska ge alla rätt till ersättning vid sjukdom.",
+        "expenditureDeltas": { "welfare": 20 },
+        "moodEffects": { "popular": -4, "middle": -2 }
+      },
+      {
+        "id": "a52_korea_levy",
+        "title": "Investera konjunkturavgift från skog & stål",
+        "tag": "Inkomster",
+        "description": "Tar ut extra skatt på exportvinster under råvaruboomen.",
+        "revenueDeltas": { "corporate_tax": 0.03 },
+        "moodEffects": { "elite": 5 }
+      },
+      {
+        "id": "a52_roads_power",
+        "title": "Bygg ut vattenkraft och riksvägar",
+        "tag": "Tillväxt",
+        "description": "Stora statliga investeringar som ger billig el och bättre transporter.",
+        "expenditureDeltas": { "infrastructure": 20 },
+        "growthDelta": 0.004
+      },
+      {
+        "id": "a52_farm_deal",
+        "title": "Höj prisstöd och avtal med jordbruket",
+        "tag": "Koalition",
+        "description": "Säkrar Bondeförbundets stöd i riksdagen men kostar pengar.",
+        "expenditureDeltas": { "defense_admin": 10 },
+        "moodEffects": { "middle": -4 }
+      },
+      {
+        "id": "a52_freeze_income_tax",
+        "title": "Sänk statlig inkomstskatt marginellt",
+        "tag": "Inkomster",
+        "description": "Lättar marginalskattetrycket för växande löntagargrupper.",
+        "revenueDeltas": { "income_tax": -0.02 }
+      },
+      {
+        "id": "a52_auto_excise",
+        "title": "Skärp punktskatten på bilar och sprit",
+        "tag": "Inkomster",
+        "description": "Dämpar importen och förstärker statskassan.",
+        "revenueDeltas": { "consumption_tax": 0.02 }
+      }
+    ],
+    [
+      {
+        "id": "a53_health_pass",
+        "title": "Klubba igenom allmänna sjukförsäkringen",
+        "tag": "Välfärd",
+        "description": "Historiskt beslut som stärker tryggheten för hela befolkningen.",
+        "expenditureDeltas": { "welfare": 30 },
+        "moodEffects": { "popular": -7, "middle": -3 }
+      },
+      {
+        "id": "a53_school_reform",
+        "title": "Utöka försöken med 9-årig enhetsskola",
+        "tag": "Utbildning",
+        "description": "Fler kommuner får statsbidrag för moderniserad skolgång.",
+        "expenditureDeltas": { "healthcare_school": 20 },
+        "growthDelta": 0.003
+      },
+      {
+        "id": "a53_corp_relief",
+        "title": "Sänk bolagsskatten efter Koreadippen",
+        "tag": "Näringsliv",
+        "description": "Underlättar för exportindustrin när råvarupriserna faller.",
+        "revenueDeltas": { "corporate_tax": -0.03 },
+        "moodEffects": { "elite": -5 }
+      },
+      {
+        "id": "a53_housing_loans",
+        "title": "Öka statliga bostadslån i städerna",
+        "tag": "Bostäder",
+        "description": "Ska minska bostadsbristen i industriorterna.",
+        "expenditureDeltas": { "infrastructure": 20 },
+        "moodEffects": { "popular": -3, "middle": -3 }
+      },
+      {
+        "id": "a53_defense_trim",
+        "title": "Håll igen på förvaltning & övrig drift",
+        "tag": "Besparing",
+        "description": "Frigör budgetutrymme utan att röra välfärdsreformerna.",
+        "expenditureDeltas": { "defense_admin": -10 }
+      },
+      {
+        "id": "a53_debt_amortize",
+        "title": "Markera stram budget & extra amortering",
+        "tag": "Stabilitet",
+        "description": "Stärker förtroendet för den svenska kronan.",
+        "confidenceDelta": 4,
+        "directBudgetDelta": -10
+      }
+    ],
+    [
+      {
+        "id": "a54_pensions_up",
+        "title": "Räkna upp folkpension och barnbidrag",
+        "tag": "Välfärd",
+        "description": "Ger pensionärer och barnfamiljer större del av rekordårens tillväxt.",
+        "expenditureDeltas": { "welfare": 20 },
+        "moodEffects": { "popular": -5 }
+      },
+      {
+        "id": "a54_petrol_tax",
+        "title": "Höj bensinskatten för att bygga vägar",
+        "tag": "Inkomster",
+        "description": "Öronmärker medel till den växande bilismens infrastruktur.",
+        "revenueDeltas": { "consumption_tax": 0.02 },
+        "expenditureDeltas": { "infrastructure": 10 }
+      },
+      {
+        "id": "a54_inv_fee",
+        "title": "Inför tillfällig investeringsavgift",
+        "tag": "Avkylning",
+        "description": "Försöker bromsa överhettningen i näringslivet.",
+        "revenueDeltas": { "corporate_tax": 0.02 },
+        "confidenceDelta": 3,
+        "moodEffects": { "elite": 4 }
+      },
+      {
+        "id": "a54_health_hospitals",
+        "title": "Satsa på nya centrallasarett och vård",
+        "tag": "Vård",
+        "description": "Större statsbidrag för att möta växande vårdköer.",
+        "expenditureDeltas": { "healthcare_school": 20 }
+      },
+      {
+        "id": "a54_income_hike",
+        "title": "Finansiera reformer med höjd inkomstskatt",
+        "tag": "Inkomster",
+        "description": "Säkrar budgetöverskottet men möter kritik från tjänstemän.",
+        "revenueDeltas": { "income_tax": 0.02 }
+      },
+      {
+        "id": "a54_wealth_raise",
+        "title": "Skärp förmögenhets- och arvsskatten",
+        "tag": "Inkomster",
+        "description": "Omfördelar högkonjunkturens växande värden.",
+        "revenueDeltas": { "wealth_tax": 0.02 }
+      }
+    ],
+    [
+      {
+        "id": "a55_health_launch",
+        "title": "Sjösätt fullt utbyggd sjukförsäkring",
+        "tag": "Välfärd",
+        "description": "Reformen träder nu i kraft för hela landet.",
+        "expenditureDeltas": { "welfare": 20 },
+        "moodEffects": { "popular": -5, "middle": -2 }
+      },
+      {
+        "id": "a55_cool_boom",
+        "title": "Kyl ned överhettningen med skatteskärpning",
+        "tag": "Stabilitet",
+        "description": "Höjer punktskatter för att dämpa inflation och import.",
+        "revenueDeltas": { "consumption_tax": 0.02 },
+        "confidenceDelta": 4
+      },
+      {
+        "id": "a55_tax_cut_val",
+        "title": "Valårsgåva: sänk inkomstskatten",
+        "tag": "Inkomster",
+        "description": "Populär lättnad inför andrakammarvalet 1956.",
+        "revenueDeltas": { "income_tax": -0.02 },
+        "moodEffects": { "popular": -3, "middle": -4 }
+      },
+      {
+        "id": "a55_power_grid",
+        "title": "Fortsatt utbyggnad av Norrlands vattenkraft",
+        "tag": "Tillväxt",
+        "description": "Säkrar billig energi åt industrin under 1960-talet.",
+        "expenditureDeltas": { "infrastructure": 20 },
+        "growthDelta": 0.004
+      },
+      {
+        "id": "a55_export_tax_cut",
+        "title": "Lätta bolagsskatten för exportföretagen",
+        "tag": "Näringsliv",
+        "description": "Stärker konkurrenskraften inför hårdare europeisk konkurrens.",
+        "revenueDeltas": { "corporate_tax": -0.02 },
+        "moodEffects": { "elite": -4 }
+      },
+      {
+        "id": "a55_municipal_pause",
+        "title": "Bromsa kommunala nybyggen tillfälligt",
+        "tag": "Besparing",
+        "description": "Dämpar trycket i byggsektorn och statsbudgeten.",
+        "expenditureDeltas": { "healthcare_school": -10 },
+        "confidenceDelta": 2
+      }
+    ]
+  ],
+  "historicalOutcome": "Under mandatperioden 1952–1956 genomförde koalitionen mellan Socialdemokraterna och Bondeförbundet den allmänna sjukförsäkringen (beslut 1953, start 1955), byggde ut skola och infrastruktur samt hanterade en kraftig högkonjunktur med växande inflationsoro. Finanspolitiken stramades åt 1955 med höjda räntor och investeringsavgifter, vilket lade grunden till 1950-talets stora strid om allmän varuskatt (oms) och ATP-pensionen."
+}
