@@ -3,27 +3,37 @@
   "categories": [
     {
       "id": "Krisår",
-      "label": "Krisår & stålbad",
-      "description": "Akuta skuldkriser, inflation och statsfinansiella nödlägen där varje reglage gör ont.",
-      "bgColor": "#f7ecee"
+      "label": "Krisår",
+      "description": "Budgetsanering, räntetryck och svåra prioriteringar när statskassan blöder.",
+      "bgColor": "#f8f9fa"
     },
     {
-      "id": "Goda tider",
-      "label": "Goda tider & reformutrymme",
-      "description": "Högkonjunktur och tillväxt – utmaningen är att fördela överskott utan att överhetta ekonomin.",
-      "bgColor": "#e6f0ea"
+      "id": "Högkonjunktur",
+      "label": "Högkonjunktur",
+      "description": "Rekordår, reformer och balansen mellan välfärdsbygge och överhettning.",
+      "bgColor": "#f4f7f5"
     }
   ],
   "scenarios": [
     {
       "id": "se-1994",
-      "category": "Krisår",
-      "active": true,
-      "file": "budget-se-1994-se.json",
-      "title": "Sverige 1994: Saneringsprogrammet",
       "year": 1994,
-      "lead": "Rekordunderskott, skenande statsskuld och marknadens dom.",
-      "description": "Efter 90-talskrisens bankkrasch och valutafall tillträder en ny regering mitt i ett statsfinansiellt stålbad. Hur får du ihop budgeten fram till valet 1998 utan att slita sönder samhället?"
+      "category": "Krisår",
+      "title": "Sverige 1994: Saneringsåren",
+      "lead": "Budgetunderskott, skenande statsskuld och skyhöga räntor.",
+      "description": "Ta över finansdepartementet efter 90-talskrisen och försök vända skuldkvoten utan att utlösa regeringskris.",
+      "file": "budget-se-1994-se.json",
+      "active": true
+    },
+    {
+      "id": "se-1952",
+      "year": 1952,
+      "category": "Högkonjunktur",
+      "title": "Sverige 1952: Rekordårens välfärdsbygge",
+      "lead": "Stark export, låg statsskuld och växande krav på reformer.",
+      "description": "Styr Sveriges finanser under koalitionsregeringen mellan Socialdemokraterna och Bondeförbundet – bygg ut välfärden utan att överhetta ekonomin.",
+      "file": "budget-se-1952-se.json",
+      "active": true
     }
   ]
 }
