@@ -388,6 +388,56 @@
       "year": 1974,
       "lead": "Första fria valet efter sju års militärdiktatur och Cypernkrisen.",
       "description": "Efter militärjuntans fall sommaren 1974 samlades grekerna till val för att lägga grunden för den nya demokratin. Striden stod mellan Ny demokratis väg mot EG och stabilitet mot oppositionens krav på Nato-utträde, förstatliganden och hårdare uppgörelse med diktaturen."
+    },
+    {
+      "id": "uk-1164",
+      "category": "Brittiska val",
+      "active": true,
+      "file": "election-uk-1164-se.json",
+      "title": "Rådet i Clarendon 1164",
+      "year": 1164,
+      "lead": "Kungamakt, domsrätt och kyrkans frihet i 1100-talets England.",
+      "description": "Vid ett kungligt rådsmöte i Clarendon samlar Henrik II biskopar, abbotar och stormän för att slå fast sedvanerätt, skatter och lokal ordning. I centrum står spänningen mellan kronans domstolar, kyrkans oberoende och Thomas Beckets linje."
+    },
+    {
+      "id": "uk-1376",
+      "category": "Brittiska val",
+      "active": true,
+      "file": "election-uk-1376-se.json",
+      "title": "Parlamentsvalet i England 1376 (Good Parliament)",
+      "year": 1376,
+      "lead": "Krigsskatter, hovinflytande och medeltida parlamentarisk granskning.",
+      "description": "Efter år av dyra fälttåg och växande missnöje samlas riddare och borgare i Westminster för att granska kronans finanser och rådgivare. Valet och mötet rymmer både statsfinansiella konflikter och vardagsfrågor om mått, handel och ordning."
+    },
+    {
+      "id": "uk-1559",
+      "category": "Brittiska val",
+      "active": true,
+      "file": "election-uk-1559-se.json",
+      "title": "Parlamentsvalet i England 1559 (Religious Settlement)",
+      "year": 1559,
+      "lead": "Kyrkoskifte, myntreform och balansgång i Europa.",
+      "description": "Inför Elisabet I:s första parlament möts frågor om kyrkans överhöghet, liturgi, freden med Frankrike och tronföljden. Samtidigt brottas riket med underhaltigt mynt, handelstvister och lokal ordning."
+    },
+    {
+      "id": "uk-1832",
+      "category": "Brittiska val",
+      "active": true,
+      "file": "election-uk-1832-se.json",
+      "title": "Parlamentsvalet i Storbritannien 1832 (Great Reform Act)",
+      "year": 1832,
+      "lead": "Första valet efter reformlagen när valkretskartan ritas om.",
+      "description": "Efter decennier av tryck från industristäder och reformkrav går Storbritannien och Irland till val under nya regler. Striderna gäller valsystem, kyrkoskatter, fabriksarbete, Irland och modern infrastruktur."
+    },
+    {
+      "id": "uk-1906",
+      "category": "Brittiska val",
+      "active": true,
+      "file": "election-uk-1906-se.json",
+      "title": "Parlamentsvalet i Storbritannien 1906 (Edvardianskt genombrott)",
+      "year": 1906,
+      "lead": "Frihandel mot tullreform, facklig kamp och edvardianska vägval.",
+      "description": "Inför 1906 års val ställs imperietullar och författningsstrider mot frihandel, fackliga rättigheter och tidiga sociala trygghetsfrågor. Samtidigt sätter storstadens press, teknik och vardagsliv sin prägel på debatten."
     }
   ]
 }
