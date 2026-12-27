@@ -15,9 +15,9 @@
     "marketConfidence": 72,
     "referenceDeficit": 15,
     "moods": {
-      "popular": 32,
-      "middle": 35,
-      "elite": 38
+      "popular": 68,
+      "middle": 65,
+      "elite": 62
     }
   },
   "classLabels": {
@@ -46,7 +46,7 @@
       "lead": "Uteblivna reformer och höjda vardagskostnader fick partiet och LO att kräva en ny finansminister."
     },
     "middle": {
-      "badge: ": "Koalitionskris • Bondeförbundets avhopp",
+      "badge": "Koalitionskris • Bondeförbundets avhopp",
       "title": "Samarbetet i regeringen sprack",
       "lead": "För stora pålagor på medelklass och jordbruk fick koalitionspartnern att fälla budgeten i riksdagen."
     },
@@ -117,7 +117,7 @@
       "lowWarnThreshold": 0.22,
       "lowStopThreshold": 0.18,
       "lafferSlope": 1.6,
-      "moodImpact": { "popular": 0.8, "middle": 1.1, "elite": 0.4 },
+      "moodImpact": { "popular": -0.8, "middle": -1.1, "elite": -0.4 },
       "highWarningText": "⚠ Varning: högre marginalskatter skapar irritation bland både tjänstemän och arbetare.",
       "highStopText": "🛑 Rekommenderat stopp: extremt höga inkomstskatter dämpar arbetsviljan och skadar koalitionen.",
       "lowWarningText": "⚠ Varning: sänkt inkomstskatt minskar utrymmet för årets välfärdsreformer.",
@@ -140,7 +140,7 @@
       "lowWarnThreshold": 0.12,
       "lowStopThreshold": 0.09,
       "lafferSlope": 1.3,
-      "moodImpact": { "popular": 1.0, "middle": 0.7, "elite": 0.2 },
+      "moodImpact": { "popular": -1.0, "middle": -0.7, "elite": -0.2 },
       "highWarningText": "⚠ Varning: höjda punktskatter slår direkt mot hushållens vardagspriser.",
       "highStopText": "🛑 Rekommenderat stopp: mycket höga varuskatter driver upp levnadskostnaderna och lönekraven.",
       "lowWarningText": "⚠ Varning: svaga indirekta skatter gör budgeten mer sårbar för konjunktursvängningar.",
@@ -163,7 +163,7 @@
       "lowWarnThreshold": 0.26,
       "lowStopThreshold": 0.20,
       "lafferSlope": 1.8,
-      "moodImpact": { "popular": -0.2, "middle": 0.2, "elite": 1.5 },
+      "moodImpact": { "popular": 0.2, "middle": -0.2, "elite": -1.5 },
       "highWarningText": "⚠ Varning: hård företagsbeskattning bromsar industrins nyinvesteringar.",
       "highStopText": "🛑 Rekommenderat stopp: extrem bolagsskatt skapar kraftigt motstånd från exportindustrin.",
       "lowWarningText": "⚠ Varning: mycket låg bolagsskatt kan sticka i ögonen på löntagarna under rekordåren.",
@@ -186,7 +186,7 @@
       "lowWarnThreshold": 0.04,
       "lowStopThreshold": 0.02,
       "lafferSlope": 1.4,
-      "moodImpact": { "popular": -0.2, "middle": 0.5, "elite": 1.2 },
+      "moodImpact": { "popular": 0.2, "middle": -0.5, "elite": -1.2 },
       "highWarningText": "⚠ Varning: skärpt förmögenhetsskatt oroar både kapitalägare och självägande bönder.",
       "highStopText": "🛑 Rekommenderat stopp: mycket hög skatt på kapital och egendom utlöser starka protester.",
       "lowWarningText": "⚠ Varning: låg kapitalskatt minskar statens intäkter från högkonjunkturens vinster.",
@@ -284,7 +284,7 @@
         "economyBaseMod": -0.02,
         "growthMod": -0.006,
         "confidenceMod": -2,
-        "eliteMood": 4
+        "eliteMood": -4
       }
     },
     {
@@ -295,19 +295,19 @@
         "economyBaseMod": 0.02,
         "growthMod": 0.008,
         "interestRateMod": 0.004,
-        "popularMood": -3,
-        "eliteMood": -3
+        "popularMood": 3,
+        "eliteMood": 3
       }
     },
     {
       "title": "Inflationsoro & överhettad bilmarknad (1955)",
       "description": "Rekordimport av bilar och stark inhemsk köpkraft pressar handelsbalansen. Riksbanken höjer räntan för att kyla ned ekonomin.",
-      "effectSummary": "Ränta +0,8 %, förtroende -3, ökat missnöje bland medelklassen",
+      "effectSummary": "Ränta +0,8 %, förtroende -3, lägre nöjdhet bland medelklassen",
       "effects": {
         "interestRateMod": 0.008,
         "confidenceMod": -3,
-        "middleMood": 4,
-        "eliteMood": 3
+        "middleMood": -4,
+        "eliteMood": -3
       }
     }
   ],
@@ -319,7 +319,7 @@
         "tag": "Välfärd",
         "description": "Lägger grunden för reformen som ska ge alla rätt till ersättning vid sjukdom.",
         "expenditureDeltas": { "welfare": 20 },
-        "moodEffects": { "popular": -4, "middle": -2 }
+        "moodEffects": { "popular": 4, "middle": 2 }
       },
       {
         "id": "a52_korea_levy",
@@ -327,7 +327,7 @@
         "tag": "Inkomster",
         "description": "Tar ut extra skatt på exportvinster under råvaruboomen.",
         "revenueDeltas": { "corporate_tax": 0.03 },
-        "moodEffects": { "elite": 5 }
+        "moodEffects": { "elite": -5 }
       },
       {
         "id": "a52_roads_power",
@@ -343,7 +343,7 @@
         "tag": "Koalition",
         "description": "Säkrar Bondeförbundets stöd i riksdagen men kostar pengar.",
         "expenditureDeltas": { "defense_admin": 10 },
-        "moodEffects": { "middle": -4 }
+        "moodEffects": { "middle": 4 }
       },
       {
         "id": "a52_freeze_income_tax",
@@ -367,7 +367,7 @@
         "tag": "Välfärd",
         "description": "Historiskt beslut som stärker tryggheten för hela befolkningen.",
         "expenditureDeltas": { "welfare": 30 },
-        "moodEffects": { "popular": -7, "middle": -3 }
+        "moodEffects": { "popular": 7, "middle": 3 }
       },
       {
         "id": "a53_school_reform",
@@ -383,7 +383,7 @@
         "tag": "Näringsliv",
         "description": "Underlättar för exportindustrin när råvarupriserna faller.",
         "revenueDeltas": { "corporate_tax": -0.03 },
-        "moodEffects": { "elite": -5 }
+        "moodEffects": { "elite": 5 }
       },
       {
         "id": "a53_housing_loans",
@@ -391,7 +391,7 @@
         "tag": "Bostäder",
         "description": "Ska minska bostadsbristen i industriorterna.",
         "expenditureDeltas": { "infrastructure": 20 },
-        "moodEffects": { "popular": -3, "middle": -3 }
+        "moodEffects": { "popular": 3, "middle": 3 }
       },
       {
         "id": "a53_defense_trim",
@@ -416,7 +416,7 @@
         "tag": "Välfärd",
         "description": "Ger pensionärer och barnfamiljer större del av rekordårens tillväxt.",
         "expenditureDeltas": { "welfare": 20 },
-        "moodEffects": { "popular": -5 }
+        "moodEffects": { "popular": 5 }
       },
       {
         "id": "a54_petrol_tax",
@@ -433,7 +433,7 @@
         "description": "Försöker bromsa överhettningen i näringslivet.",
         "revenueDeltas": { "corporate_tax": 0.02 },
         "confidenceDelta": 3,
-        "moodEffects": { "elite": 4 }
+        "moodEffects": { "elite": -4 }
       },
       {
         "id": "a54_health_hospitals",
@@ -464,7 +464,7 @@
         "tag": "Välfärd",
         "description": "Reformen träder nu i kraft för hela landet.",
         "expenditureDeltas": { "welfare": 20 },
-        "moodEffects": { "popular": -5, "middle": -2 }
+        "moodEffects": { "popular": 5, "middle": 2 }
       },
       {
         "id": "a55_cool_boom",
@@ -480,7 +480,7 @@
         "tag": "Inkomster",
         "description": "Populär lättnad inför andrakammarvalet 1956.",
         "revenueDeltas": { "income_tax": -0.02 },
-        "moodEffects": { "popular": -3, "middle": -4 }
+        "moodEffects": { "popular": 3, "middle": 4 }
       },
       {
         "id": "a55_power_grid",
@@ -496,7 +496,7 @@
         "tag": "Näringsliv",
         "description": "Stärker konkurrenskraften inför hårdare europeisk konkurrens.",
         "revenueDeltas": { "corporate_tax": -0.02 },
-        "moodEffects": { "elite": -4 }
+        "moodEffects": { "elite": 4 }
       },
       {
         "id": "a55_municipal_pause",
