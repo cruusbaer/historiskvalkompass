@@ -1,4 +1,9 @@
-"electionResults": {
+{
+  "id": "uk-1376",
+  "title": "Parlamentsvalet i England 1376 (Good Parliament)",
+  "year": 1376,
+  "country": "England",
+  "electionResults": {
     "seatsTotal": 1,
     "summary": "Det så kallade Good Parliament 1376 var inget val med partier, mandat eller röstlängd. Som en stiliserad utfallsmarkör i befintlig resultatmodell anges 1 plats (100 %) till reformalliansen i Underhuset, eftersom riddare och borgare under talmannen Sir Peter de la Mare drev igenom riksrättsåtal mot hovets rådgivare och reformer på papperet – även om Johan av Gent senare rev upp flera av besluten.",
     "government": {
@@ -100,4 +105,183 @@
         "Q16": 1
       }
     }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Finanskontroll & Riksrätt",
+      "title": "Parlamentarisk granskning av kronans rådgivare",
+      "statement": "Underhuset bör kunna ställa kungens ministrar och finansförvaltare inför riksrätt vid korruption.",
+      "context": "Dyra krigskampanjer och skulder skapade krav på att parlamentet skulle granska hur skattemedel användes.",
+      "pro": "Skyddar skattebetalare och stävjar maktmissbruk vid hovet.",
+      "con": "Inskränker kungens rätt att fritt välja sina ämbetsmän.",
+      "outcome": "Flera kungliga rådgivare avsattes under mötet, men hovets makt återkom delvis därefter."
+    },
+    {
+      "id": "Q2",
+      "quick": true,
+      "category": "Hov & Inflytande",
+      "title": "Förbud mot kungliga mätressers ingripanden i ämbeten",
+      "statement": "Personer utan formellt ämbete bör förbjudas att påverka domstolar och utnämningar vid hovet.",
+      "context": "Kritiken mot Alice Perrers och hovets inre krets var en av de skarpaste symbolfrågorna 1376.",
+      "pro": "Återställer rättssäkerhet och förtroende för kronans domstolar.",
+      "con": "Kan uppfattas som ett angrepp på kungens privata hushåll och auktoritet.",
+      "outcome": "Kravet drevs igenom under Good Parliament men mötte motstånd i efterspelet."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Skatter & Tullar",
+      "title": "Begränsning av extra ulltullar utan ständigt samtycke",
+      "statement": "Nya avgifter på ullexport bör kräva uttryckligt godkännande av parlamentet.",
+      "context": "Ullen var Englands viktigaste exportvara och en central källa till kronans finansiering.",
+      "pro": "Ger köpmän och godsägare förutsägbarhet och skydd mot godtycke.",
+      "con": "Försvårar snabb finansiering vid akuta försvarsbehov.",
+      "outcome": "Tullfrågorna förblev en återkommande förhandlingspunkt mellan krona och parlament."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Marknad & Mått",
+      "title": "Enhetliga mått och vikter i hamn- och marknadsstäder",
+      "statement": "Lokala myndigheter bör tillämpa samma mått för spannmål och ull i hela riket.",
+      "context": "Skilda lokala mått försvårade handel mellan landsorten och London.",
+      "pro": "Minskar tvister och underlättar rättvis handel.",
+      "con": "Kräver tillsyn och kan störa äldre lokal sedvänja.",
+      "outcome": "Standardiseringskrav återkom i flera medeltida parlamentsförordningar."
+    },
+    {
+      "id": "Q5",
+      "quick": false,
+      "category": "Förvaltning & Ämbeten",
+      "title": "Förbud mot köp och arrende av domarämbeten",
+      "statement": "Kungliga domar- och fogdeämbeten bör inte få säljas till högstbjudande.",
+      "context": "Ämbetshandel riskerade att göra rättskipningen till ett vinstintresse.",
+      "pro": "Stärker opartiskheten i lokala domstolar.",
+      "con": "Minskar engångsintäkter till statskassan.",
+      "outcome": "Reformen fick stöd i princip men genomfördes ojämnt i praktiken."
+    },
+    {
+      "id": "Q6",
+      "quick": true,
+      "category": "Krig & Finansiering",
+      "title": "Krav på räkenskaper före nya krigsanslag",
+      "statement": "Parlamentet bör få insyn i tidigare utgifter innan nya gärder beviljas.",
+      "context": "Utdragna fälttåg på kontinenten hade dränerat resurserna utan avgörande framgångar.",
+      "pro": "Kopplar beskattning till ansvarstagande.",
+      "con": "Kan fördröja militära insatser i känsliga lägen.",
+      "outcome": "Principen om parlamentarisk finanskontroll stärktes långsiktigt."
+    },
+    {
+      "id": "Q7",
+      "quick": false,
+      "category": "Stadsordning & Gator",
+      "title": "Renhållning och avgift för marknadsavfall",
+      "statement": "Städer bör införa tydliga regler för bortforsling av slakt- och marknadsavfall.",
+      "context": "Trängsel och bristande sanitet i växande marknadsstäder skapade hygienproblem.",
+      "pro": "Förbättrar folkhälsa och framkomlighet.",
+      "con": "Lägger kostnader på hantverkare och marknadsstånd.",
+      "outcome": "Lokala ordningsstadgar skärptes gradvis i större städer."
+    },
+    {
+      "id": "Q8",
+      "quick": false,
+      "category": "Rättsväsende & Eder",
+      "title": "Skydd mot påtryckningar på edsvurna juryer",
+      "statement": "Lokala stormän bör förbjudas att påverka juryledamöter i egendomstvister.",
+      "context": "Patronatsband kunde snedvrida utfallet i grevskapsdomstolar.",
+      "pro": "Värnar den lokala rättens integritet.",
+      "con": "Svårt att bevisa och beivra i feodala miljöer.",
+      "outcome": "Frågan kvarstod som ett centralt tema i engelsk rättsutveckling."
+    },
+    {
+      "id": "Q9",
+      "quick": true,
+      "category": "Monopol & Handel",
+      "title": "Avskaffande av enskilda handelsmonopol",
+      "statement": "Särskilda kungliga privilegier för enskilda uppköpare bör dras in.",
+      "context": "Privilegierade mellanhänder drev upp priser på basvaror.",
+      "pro": "Öppnar marknaden för fler handlare och sänker priser.",
+      "con": "Minskar kronans möjlighet att finansiera tjänster via patent.",
+      "outcome": "Monopolfrågor återkom i skarpare form under senare århundraden."
+    },
+    {
+      "id": "Q10",
+      "quick": false,
+      "category": "Kyrka & Skatter",
+      "title": "Gräns för påvliga avgifter på engelska stift",
+      "statement": "Kyrkliga intäkter i England bör i högre grad stanna i landet.",
+      "context": "Spänningen mellan krona, parlament och Rom påverkade även beskattningen.",
+      "pro": "Håller kapital kvar i den inhemska ekonomin.",
+      "con": "Kan försvåra relationen till påvestolen.",
+      "outcome": "Lagstiftning mot provisioner och utländska anspråk prövades upprepade gånger."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Vardag & Gästgiverier",
+      "title": "Pristak på foder och hästskoning för resande",
+      "statement": "Lokala fogdar bör fastställa rimliga maxpriser för resandes hästar.",
+      "context": "Resande köpmän och bud var beroende av tillgång till foder längs huvudvägarna.",
+      "pro": "Motverkar ocker vid resor och transporter.",
+      "con": "Kan leda till brist när foderlagren är små.",
+      "outcome": "Lokala marknadsregleringar användes fortsatt vid prischocker."
+    },
+    {
+      "id": "Q12",
+      "quick": false,
+      "category": "Representation & Arvoden",
+      "title": "Säkrad ersättning till valda parlamentsombud",
+      "statement": "Grevskap och städer bör betala fast rese- och uppehällsersättning till sina ombud.",
+      "context": "Att delta i långa parlament i Westminster var kostsamt för lokala företrädare.",
+      "pro": "Gör det möjligt för fler att delta i rikets rådslag.",
+      "con": "Belastar lokala skattekistor.",
+      "outcome": "Ersättningsrutiner förblev lokalt reglerade."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Skog & Allmänning",
+      "title": "Tydligare gränser för kungliga jaktmarker",
+      "statement": "Jordbruksmark som lagts under skogslagar bör återföras till odling där det är möjligt.",
+      "context": "Konflikter om bete och skogsresurser var vanliga i gränsbygder.",
+      "pro": "Ökar livsmedelsproduktion och lokal försörjning.",
+      "con": "Minskar kronans jakt- och timmerresurser.",
+      "outcome": "Gränsdragningar förblev föremål för förhandling och undantag."
+    },
+    {
+      "id": "Q14",
+      "quick": true,
+      "category": "Hantverk & Skrå",
+      "title": "Öppen lärlingsantagning i stadsnäringarna",
+      "statement": "Skrån bör inte stänga ute dugliga gesäller genom oskäliga inträdesavgifter.",
+      "context": "Balansen mellan yrkeskvalitet och konkurrens präglade medeltida städer.",
+      "pro": "Främjar rörlighet och arbetsvilja.",
+      "con": "Kan försvaga yrkeskontroll och socialt stöd inom skrået.",
+      "outcome": "Skråväsendets regler fortsatte att skifta mellan städer."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Rättssäkerhet & Stämningar",
+      "title": "Skydd mot godtyckliga kungliga arresteringar",
+      "statement": "Ingen fri undersåte bör hållas fängslad utan laglig grund och prövning.",
+      "context": "Krav på lagbundenhet återkom när kronans makt prövades i kris.",
+      "pro": "Stärker rättssäkerheten mot övergrepp.",
+      "con": "Kan försvåra snabba ingripanden vid uppror.",
+      "outcome": "Principen åberopades i parlamentariska konflikter under århundraden."
+    },
+    {
+      "id": "Q16",
+      "quick": true,
+      "category": "Finansförvaltning",
+      "title": "Årlig revision av kungliga skatteuppbörder",
+      "statement": "Skattkammaruppgifter bör redovisas tydligare inför ständerna.",
+      "context": "Misstro mot uppbördsmän förstärkte kraven på kontroll.",
+      "pro": "Minskar svinn och stärker legitimiteten.",
+      "con": "Kräver administrativ kapacitet som inte alltid fanns.",
+      "outcome": "Revision och kontroll förblev en kärnfråga i parlamentets historia."
+    }
   ]
+}
