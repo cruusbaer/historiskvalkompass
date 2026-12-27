@@ -1,0 +1,287 @@
+{
+  "id": "uk-1164",
+  "title": "Rådet i Clarendon 1164 (Kungligt rådsmöte i England)",
+  "year": 1164,
+  "country": "England",
+  "electionResults": {
+    "seatsTotal": 90,
+    "summary": "Vid det kungliga rådsmötet i Clarendon i januari 1164 sammankallade Henrik II biskopar, abbotar och stormän för att slå fast kungens sedvanerätt i Constitutions of Clarendon. Mötet var inget allmänt parlamentsval utan en uppgörelse mellan kronan, kyrkan och lokala magnater om domsrätt, skatter och inre ordning.",
+    "government": {
+      "type": "Kungligt rådsmöte (curia regis) under Henrik II",
+      "primeMinister": "Kung Henrik II (med justitiarien Robert av Leicester som ledande ämbetsman)",
+      "rulingParties": [
+        "Kungens råd och kronjuristerna"
+      ],
+      "supportParties": [
+        "Moderata stormän och lokala domare"
+      ],
+      "opposition": [
+        "Kyrko- och Becket-fraktionen"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "crown-curia",
+      "name": "Kungens råd och kronjuristerna",
+      "shortName": "Kronan",
+      "color": "#8B1E3F",
+      "seats": 42,
+      "seatChange": 8,
+      "votePercentage": 46.7,
+      "description": "Henrik II, kungliga domare och lojala baroner. Ville återställa kungamakten, låta kungliga domstolar döma brottsliga klerker och begränsa påvliga ingrepp.",
+      "answers": {
+        "Q1": 2,
+        "Q2": -2,
+        "Q3": -2,
+        "Q4": 0,
+        "Q5": 2,
+        "Q6": 2,
+        "Q7": 1,
+        "Q8": 2,
+        "Q9": 1,
+        "Q10": 1,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 0,
+        "Q15": -2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "becket-church",
+      "name": "Kyrko- och Becket-fraktionen",
+      "shortName": "Kyrkan",
+      "color": "#C59B27",
+      "seats": 24,
+      "seatChange": -6,
+      "votePercentage": 26.7,
+      "description": "Thomas Becket och biskopar som försvarade kanonisk rätt, kyrklig immunitet, fria biskopsval och rätten att överklaga till påven.",
+      "answers": {
+        "Q1": -2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": -2,
+        "Q6": -1,
+        "Q7": 2,
+        "Q8": -2,
+        "Q9": 0,
+        "Q10": -1,
+        "Q11": 0,
+        "Q12": -1,
+        "Q13": 1,
+        "Q14": 1,
+        "Q15": 2,
+        "Q16": -1
+      }
+    },
+    {
+      "id": "moderate-magnates",
+      "name": "Moderata stormän och lokala domare",
+      "shortName": "Stormännen",
+      "color": "#2E6B9E",
+      "seats": 24,
+      "seatChange": -2,
+      "votePercentage": 26.6,
+      "description": "Grevar, sheriffer och godsägare som ville ha inre fred, tydliga regler för skatter och handel samt en kompromiss som undvek total brytning med Rom.",
+      "answers": {
+        "Q1": 1,
+        "Q2": -1,
+        "Q3": 0,
+        "Q4": 1,
+        "Q5": 0,
+        "Q6": 2,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 2,
+        "Q10": 2,
+        "Q11": 1,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 1,
+        "Q15": 0,
+        "Q16": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Domsrätt & Kyrka",
+      "title": "Kunglig domsrätt över brottsliga klerker",
+      "statement": "Präster och diakoner som anklagas för grova brott bör först prövas i kunglig domstol innan kyrkan utdömer straff.",
+      "context": "Frågan om huruvida klerker som begått allvarliga brott skulle omfattas av kunglig rätt eller enbart kyrklig disciplin var kärnan i striden mellan Henrik II och Thomas Becket.",
+      "pro": "Motverkar straffrihet och stärker enhetlig lagföring i hela riket.",
+      "con": "Bryter mot kyrkans immunitet och riskerar dubbel bestraffning.",
+      "outcome": "Constitutions of Clarendon krävde kunglig prövning, även om tvisten ledde till öppen konflikt med Rom."
+    },
+    {
+      "id": "Q2",
+      "quick": true,
+      "category": "Kyrka & Rom",
+      "title": "Överklaganden till påven utan kungligt tillstånd",
+      "statement": "Kyrkliga mål i England bör få överklagas direkt till påven utan kungens eller rådets förhandsgodkännande.",
+      "context": "Påvliga domstolar i Rom hade fått ökat inflytande under 1100-talet, vilket utmanade kronans kontroll över rättskipningen i England.",
+      "pro": "Värnar den andliga enheten och ger parter tillgång till högsta kyrkliga instans.",
+      "con": "Drar ut tvister och låter en utländsk makt ingripa i engelska angelägenheter.",
+      "outcome": "Kronan försökte begränsa överklaganden utan tillstånd, men påvens ställning förblev en tvistefråga."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Ämbeten & Kyrka",
+      "title": "Fria biskopsval utan kunglig inblandning",
+      "statement": "Val av biskopar och abbotar bör ske fritt av domkapitel och prästerskap utan kunglig inblandning.",
+      "context": "Kontrollen över stift och kloster var avgörande både för andlig auktoritet och för politiskt inflytande i rådet.",
+      "pro": "Stärker kyrkans oberoende och motverkar att ämbeten delas ut enbart som politisk belöning.",
+      "con": "Kan ge kronan sämre lojalitet från mäktiga godsägare i känsliga regioner.",
+      "outcome": "I praktiken fortsatte kunglig påverkan vid tillsättningar under lång tid trots formella ideal om fria val."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Gästfrihet & Kloster",
+      "title": "Öppen gästfrihet i klosterhärbärgen för pilgrimer",
+      "statement": "Kloster bör erbjuda tre nätters fri kost och vila för vandrare utan krav på rekommendationsbrev.",
+      "context": "Klostren fungerade som viktiga härbärgen längs pilgrims- och handelsleder, men resandetrycket kunde bli tungt för mindre ordenshus.",
+      "pro": "Upprätthåller barmhärtighet och trygghet för långväga resenärer.",
+      "con": "Kan tömma förråd och skapa ordningsproblem om kontrollen saknas.",
+      "outcome": "Gästfriheten förblev en central klosterplikt, men med lokal avgränsning vid bristår."
+    },
+    {
+      "id": "Q5",
+      "quick": false,
+      "category": "Kronogods & Vakanser",
+      "title": "Kvarhållande av kyrkliga intäkter vid vakanser",
+      "statement": "Kronan bör få förvalta stiftens och klostrens gods tills en ny biskop eller abbot är tillsatt.",
+      "context": "Vakansperioder gav betydande inkomster till statskassan, men väckte kritik för att dröja med tillsättningar.",
+      "pro": "Tillför kronan intäkter för rikets förvaltning och försvar.",
+      "con": "Kan leda till vanvård av kyrkogods och fördröjd själavård.",
+      "outcome": "Sedvanan tillämpades tidvis av kronan men utlöste återkommande protester från kyrkan."
+    },
+    {
+      "id": "Q6",
+      "quick": true,
+      "category": "Rättsväsende & Eder",
+      "title": "Gemensam jury- och grannskapseden vid mord",
+      "statement": "Härader bör införa hårdare kollektivt ansvar för att gripa okända våldsverkare.",
+      "context": "Lokala gemenskaper bar redan ett visst ansvar för ordning, och kronan ville skärpa incitamenten för snabb utredning.",
+      "pro": "Ökar samarbetet i bygden och minskar möjligheten att gömma brottslingar.",
+      "con": "Kan slå orättvist mot oskyldiga grannar i glesbefolkade områden.",
+      "outcome": "Kollektivt ansvar och edsvurna nämnder byggdes vidare ut under Henrik II:s rättsreformer."
+    },
+    {
+      "id": "Q7",
+      "quick": false,
+      "category": "Kyrkofrid & Handel",
+      "title": "Förbud mot marknadshandel i kyrkporten under högmässan",
+      "statement": "Försäljare av bröd, ost och linne bör flytta sina bord från kyrkbacken till torget.",
+      "context": "Marknader och gudstjänster sammanföll ofta i tid och rum, vilket skapade trängsel och buller kring kyrkan.",
+      "pro": "Värnar gudstjänstfriden och ger tydligare ordning på torgplatsen.",
+      "con": "Kan minska kundflödet för småhandlare som lever på söndagsresenärer.",
+      "outcome": "Kyrkliga och lokala påbud återkom under medeltiden för att flytta kommersen bort från kyrkogårdsmuren."
+    },
+    {
+      "id": "Q8",
+      "quick": false,
+      "category": "Utrikesresor & Ed",
+      "title": "Förbud för klerker att lämna riket utan tillstånd",
+      "statement": "Biskopar och präster bör avlägga ed om att inte resa utomlands eller söka påvligt ingripande mot kronan.",
+      "context": "Under konflikter kunde prelater söka stöd hos påven eller kontinentala furstar, vilket kronan såg som ett säkerhetshot.",
+      "pro": "Hindrar politiska stämplingar utomlands i tider av spänning.",
+      "con": "Begränsar kyrkans rörelsefrihet och kontakter med resten av kristenheten.",
+      "outcome": "Reseförbud och edskrav blev ett återkommande påtryckningsmedel i striden kring Becket."
+    },
+    {
+      "id": "Q9",
+      "quick": true,
+      "category": "Handel & Tullar",
+      "title": "Avskaffande av lokala tullstationer mellan grevskap",
+      "statement": "Inre väg- och brotullar som saknar kungligt patent bör dras in för att underlätta handel.",
+      "context": "Godtyckliga avgifter vid broar och vadställen fördyrade transporter av spannmål, ull och timmer.",
+      "pro": "Sänker transportkostnader och stärker den kungliga rättens auktoritet.",
+      "con": "Minskar lokala inkomster som ibland användes för bro- och vägunderhåll.",
+      "outcome": "Kronan hävdade rätten att granska och dra in olovliga avgifter."
+    },
+    {
+      "id": "Q10",
+      "quick": false,
+      "category": "Stånd & Prästvigning",
+      "title": "Förbud för prästvigning av livegna utan herrens lov",
+      "statement": "Söner till ofria bönder bör inte få prästvigas utan godkännande från den herre på vars mark de är födda.",
+      "context": "Prästvigning kunde i praktiken frigöra en person från livegenskap, vilket skapade friktion mellan godsägare och kyrka.",
+      "pro": "Skyddar jordägarnas arbetskraft och feodala rättigheter.",
+      "con": "Begränsar social rörlighet och kyrkans rekrytering.",
+      "outcome": "Bestämmelsen ingick i Clarendon-artiklarna som en del av den feodala gränsdragningen."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Stadsordning & Vakt",
+      "title": "Särskild ringklocka vid kvällsro och utegång i städerna",
+      "statement": "Stadsportarna bör stängas vid fast klockslag så att nattvaktens patruller lättare skiljer bofasta från främlingar.",
+      "context": "Nattlig osäkerhet och brandrisk gjorde att städerna sökte fasta signaler för när vardagsrörligheten skulle upphöra.",
+      "pro": "Ger tydligare ordning och bättre skydd mot nattliga brott.",
+      "con": "Kan hindra sena resenärer och hantverkare med oregelbundna arbetstider.",
+      "outcome": "Kvällsringning och portstängning förblev vanliga ordningsrutiner i medeltida städer."
+    },
+    {
+      "id": "Q12",
+      "quick": false,
+      "category": "Skatter & Krigstjänst",
+      "title": "Sköldpengar i stället för personligt uppbåd",
+      "statement": "Baroner och riddare bör kunna lösa ut personlig krigstjänst med en fast avgift i sköldpengar i stället för uppbåd.",
+      "context": "Kontanta avgifter gjorde det lättare för kronan att finansiera professionella trupper och fälttåg på kontinenten.",
+      "pro": "Ger flexibel finansiering och slipper tvinga alla länstagare ut i fält.",
+      "con": "Kan upplevas som en tung skatt om den tas ut för ofta utan motsvarande kampanj.",
+      "outcome": "Sköldpengar användes flitigt under Henrik II men blev senare en källa till politisk konflikt."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Rättsordning & Fejder",
+      "title": "Förbud mot blodshämnd och släktfejder i gränsbygder",
+      "statement": "Lokala domstolar bör ersätta privat hämnd med fastställda böter till kronan och målsäganden.",
+      "context": "Släktfejder drog in hela bygder i våldsspiraler som undergrävde både kunglig fred och lokal handel.",
+      "pro": "Dämpar långvarigt våld och kanaliserar upprättelse genom domstol.",
+      "con": "Kan uppfattas som otillräcklig upprättelse för familjer med stark hederskultur.",
+      "outcome": "Kungliga domstolar trängde gradvis undan privat hämnd genom bötes- och straffsystem."
+    },
+    {
+      "id": "Q14",
+      "quick": true,
+      "category": "Dryck & Priskontroll",
+      "title": "Enhetligt pris på svagdricka och öl i sockenstugor",
+      "statement": "Lokala domare bör fastställa ett takpris på vardagsöl för att motverka ocker under skördetiden.",
+      "context": "Öl var en basvara i kosten, och prisrusningar vid missväxt eller stor arbetsstyrka skapade snabbt missnöje.",
+      "pro": "Skyddar hushåll och arbetare mot plötsliga prishöjningar.",
+      "con": "Kan leda till sämre kvalitet eller att bryggare håller tillbaka försäljningen.",
+      "outcome": "Pris- och kvalitetskontroll av öl och bröd utvecklades vidare genom lokala förordningar."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Asylrätt & Kyrka",
+      "title": "Bevarad rätt till kyrklig asyl för flyktingar",
+      "statement": "Kyrkor och kloster bör behålla rätten att skydda den som söker tillflykt från omedelbar hämnd.",
+      "context": "Kyrklig asyl gav en kort frist för förhandling eller exil, men kunde också försvåra gripanden.",
+      "pro": "Förhindrar omedelbar blodspillan och ger utrymme för medling.",
+      "con": "Kan utnyttjas av brottslingar för att undgå rättvisan.",
+      "outcome": "Asylrätten bestod i olika former under medeltiden, men under allt striktare villkor."
+    },
+    {
+      "id": "Q16",
+      "quick": true,
+      "category": "Polis & Härbärgen",
+      "title": "Skärpt ansvar för värdshus och nattliga härbärgen",
+      "statement": "Gästgivare bör åläggas att anmäla okända resenärer till den lokala fogden.",
+      "context": "Rörligheten längs vägarna väckte oro för rymlingar, fredlösa och spioner.",
+      "pro": "Stärker den lokala säkerheten och underlättar efterlysningar.",
+      "con": "Skapar administrativ börda och kan avskräcka hederliga resenärer.",
+      "outcome": "Uppsikt över härbärgen och resande ingick i den lokala ordningshållningen."
+    }
+  ]
+}
