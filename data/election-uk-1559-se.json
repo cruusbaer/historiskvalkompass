@@ -1,0 +1,287 @@
+{
+  "id": "uk-1559",
+  "title": "Parlamentsvalet i England 1559 (Religious Settlement)",
+  "year": 1559,
+  "country": "England",
+  "electionResults": {
+    "seatsTotal": 150,
+    "summary": "Inför Elisabet I:s första parlament, som öppnade i Westminster den 23 januari 1559, styrde kronan och lokala magnater valet hårt genom patronage och gav Underhuset en tydlig protestantisk majoritet. Genom Act of Supremacy och Act of Uniformity återupprättades en protestantisk statskyrka med en kompromissbetonad liturgi, medan det katolska motståndet i överhuset och på landsbygden förblev starkt och spänningarna kring tronföljd, myntreform och utrikespolitik fortsatte.",
+    "government": {
+      "type": "Kunglig råd- och hovledning med protestantisk majoritet i Underhuset",
+      "primeMinister": "Drottning Elisabet I (med William Cecil som ledande statssekreterare)",
+      "rulingParties": [
+        "Hov- och reformfraktionen (Elisabet & William Cecil)"
+      ],
+      "supportParties": [
+        "Protestantiska exil- och landsortsfalangen"
+      ],
+      "opposition": [
+        "Marian-katolska och konservativa oppositionen"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "elizabethan-court",
+      "name": "Hov- och reformfraktionen (Elisabet & William Cecil)",
+      "shortName": "Hovfraktionen",
+      "color": "#1B4F72",
+      "seats": 72,
+      "seatChange": 24,
+      "votePercentage": 48.0,
+      "description": "Kretsen kring statssekreteraren William Cecil och drottningens råd. Ville säkra en stabil protestantisk statskyrka, undvika öppet religionskrig med Spanien och Frankrike, sanera myntet och hålla parlamentets krav på giftermål och tronföljd i schack.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 0,
+        "Q3": 2,
+        "Q4": -1,
+        "Q5": 2,
+        "Q6": 2,
+        "Q7": -1,
+        "Q8": -1,
+        "Q9": 2,
+        "Q10": -1,
+        "Q11": 2,
+        "Q12": 1,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": -2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "puritan-commons",
+      "name": "Protestantiska exil- och landsortsfalangen",
+      "shortName": "Reformivrarna",
+      "color": "#2E7D32",
+      "seats": 46,
+      "seatChange": 22,
+      "votePercentage": 31.0,
+      "description": "Återvändande exilprotestanter från kontinenten samt reformvänliga borgare och grevskapsombud. Drev hårdare utrensning av katolska ritualer, skarpare motstånd mot Spanien, snabbare skuldsanering och tydligare garantier för tronföljden.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 0,
+        "Q3": -2,
+        "Q4": 2,
+        "Q5": 2,
+        "Q6": 2,
+        "Q7": -2,
+        "Q8": 2,
+        "Q9": -1,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": -2,
+        "Q14": 2,
+        "Q15": -2,
+        "Q16": 0
+      }
+    },
+    {
+      "id": "catholic-conservative",
+      "name": "Marian-katolska och konservativa oppositionen",
+      "shortName": "Katolska blocket",
+      "color": "#7D3C98",
+      "seats": 32,
+      "seatChange": -46,
+      "votePercentage": 21.0,
+      "description": "Biskopar i överhuset, konservativa godsägare och anhängare av Maria I:s kyrkopolitik. Försvarade påvens överhöghet, mässans traditionella form, klostergodsens arv och försiktighet mot protestantisk radikalism.",
+      "answers": {
+        "Q1": -2,
+        "Q2": -1,
+        "Q3": 1,
+        "Q4": -2,
+        "Q5": -2,
+        "Q6": -2,
+        "Q7": 1,
+        "Q8": -2,
+        "Q9": 2,
+        "Q10": -2,
+        "Q11": -1,
+        "Q12": -2,
+        "Q13": 2,
+        "Q14": 1,
+        "Q15": 2,
+        "Q16": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Kyrka & Överhöghet",
+      "title": "Återinförande av kunglig överhöghet över kyrkan",
+      "statement": "Kronan bör återta den högsta myndigheten över den engelska kyrkan och bryta lydnaden under påven i Rom.",
+      "context": "Efter Maria I:s katolska restauration stod den nya drottningen Elisabet I inför frågan om kyrkans konstitutionella ställning och om England åter skulle bryta med Rom.",
+      "pro": "Kunglig överhöghet skyddar rikets suveränitet och hindrar en utländsk makt i Rom från att styra engelsk politik.",
+      "con": "Att bryta med påven river upp den kyrkliga enheten och riskerar djupa konflikter både hemma och i Europa.",
+      "outcome": "Act of Supremacy (1559) återinförde kronans överhöghet över kyrkan, med Elisabet som Supreme Governor."
+    },
+    {
+      "id": "Q2",
+      "quick": false,
+      "category": "Försörjning & Tullar",
+      "title": "Sänkta tullar på import av spannmål vid missväxt",
+      "statement": "Kronan bör tillfälligt lätta spannmålstullar när skördarna slår fel för att dämpa hungersnöd.",
+      "context": "Skördekriser och sjukdomar drabbade delar av England i slutet av 1550-talet, vilket satte lokala spannmålspriser och försörjning under hårt tryck.",
+      "pro": "Lägre tullar i kristider ger snabbare tillgång till mat och minskar risken för svält och upplopp.",
+      "con": "Importlättnader kan slå mot inhemska odlare och störa etablerade marknadsordningar.",
+      "outcome": "Spannmålshandeln reglerades fortsatt genom lokala marknadspåbud, exportstopp vid nöd och skördar som stabiliserades under 1560-talet."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Utrikespolitik & Fred",
+      "title": "Fredsavtal med Frankrike som godtar förlusten av Calais",
+      "statement": "England bör sluta fred i Cateau-Cambrésis och acceptera fransk kontroll över Calais för att frigöra trupper.",
+      "context": "Förlusten av Calais i januari 1558 var ett nationellt trauma, men statskassan var uttömd och kriget på kontinenten kostade mer än riket bar.",
+      "pro": "Ett realistiskt fredsavtal sparar pengar, säkrar gränserna och låter kronan fokusera på inre stabilitet.",
+      "con": "Att godta förlusten av Calais skadar Englands prestige och lämnar kanalen mer sårbar.",
+      "outcome": "Freden i Cateau-Cambrésis (1559) innebar att Calais förblev i franska händer mot en tidsbegränsad återköpsklausul som aldrig infriades."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Tronföljd & Dynasti",
+      "title": "Drottningens giftermål och fastställd tronföljd",
+      "statement": "Parlamentet bör formellt uppmana Elisabet I att gifta sig och fastställa en officiell tronföljare för att förebygga inbördeskrig.",
+      "context": "Som ogift regent utan självklar efterträdare väckte Elisabet I:s tronföljd stor oro i både Underhuset och rådet.",
+      "pro": "Ett tydligt äktenskap och en namngiven tronföljare minskar risken för maktkamp och tronföljdskrig.",
+      "con": "Att binda kronan vid en make eller arvinge kan skapa rivaliserande hov och försvaga drottningens handlingsfrihet.",
+      "outcome": "Elisabet I förblev ogift och undvek att namnge en officiell tronföljare under hela sin regeringstid."
+    },
+    {
+      "id": "Q5",
+      "quick": false,
+      "category": "Kyrkogård & Ordning",
+      "title": "Förbud mot bollspel och bågskytte på kyrkogårdar",
+      "statement": "Lokala myndigheter bör flytta söndagens idrott och nöjen till allmänna ängar utanför kyrkogårdsmuren.",
+      "context": "Kyrkogårdar och sockenplaner användes ofta som samlingsplats för lekar, marknader och övningar, vilket skapade friktion kring gudstjänstfrid och gravvård.",
+      "pro": "Att skilja lekar från kyrkogården värnar gravfrid och skapar ordning runt församlingens helgedom.",
+      "con": "Förbud som flyttar folkliga lekar kan väcka motstånd i socknar där kyrkogården är den naturliga mötesplatsen.",
+      "outcome": "Ordningen kring kyrkor och sockenplaner skärptes gradvis genom biskopliga visitationer och lokala påbud."
+    },
+    {
+      "id": "Q6",
+      "quick": true,
+      "category": "Krigsfinansiering & Skatter",
+      "title": "Samlad försvarsskatt på både adel och prästerskap",
+      "statement": "En ny subvention på jord och inkomster bör tas ut för att rusta flottan och gränsfästningarna.",
+      "context": "Efter år av krig och skulder behövde kronan intäkter för att reparera fästningar, fartyg och förråd utan att helt lita till lån.",
+      "pro": "En bred försvarsskatt fördelar kostnaden för rikets säkerhet mellan flera bärkraftiga grupper.",
+      "con": "Nya subventioner pressar redan hårt ansträngda gods och församlingar.",
+      "outcome": "Parlamentet beviljade skattemedel till kronan under 1559 som ett led i att sanera statsfinanserna."
+    },
+    {
+      "id": "Q7",
+      "quick": false,
+      "category": "Handel & Skråväsen",
+      "title": "Begränsning av utländska hantverkares verkstäder",
+      "statement": "Hantverksskrån bör få stoppa invandrade vävare och guldsmeder från att konkurrera i städerna.",
+      "context": "Städernas skrån värnade sina monopol och privilegier, samtidigt som utländska hantverkare ibland förde med sig ny teknik och yrkesskicklighet.",
+      "pro": "Skråskydd bevarar yrkesstandard, lärlingssystem och försörjning för bofasta stadsbor.",
+      "con": "Alltför hårda spärrar kan hämma innovation, export och hantverkets utveckling.",
+      "outcome": "Skråregler och kungliga skyddsbrev fortsatte att samexistera, med lokala konflikter i London och andra handelsstäder."
+    },
+    {
+      "id": "Q8",
+      "quick": true,
+      "category": "Parlament & Stånd",
+      "title": "Avskaffande av biskoparnas rösträtt i överhuset",
+      "statement": "Biskoparna bör fråntas sin rösträtt i överhuset så att kyrkliga intressen inte blockerar statslagar.",
+      "context": "Vid parlamentets öppnande 1559 hade katolska prelater starkt inflytande i Lords, vilket skapade låsningar kring kyrkolagarna.",
+      "pro": "En tydligare gräns mellan andligt stånd och världslig lagstiftning gör det lättare att genomföra statsreformer.",
+      "con": "Att ta bort biskoparnas röst bryter mot uråldrig författningstradition och försvagar jämvikten i parlamentet.",
+      "outcome": "Biskoparna behöll sina platser och röster i överhuset, medan den religiösa uppgörelsen ändå drev igenom med knapp marginal."
+    },
+    {
+      "id": "Q9",
+      "quick": true,
+      "category": "Nöjen & Djurskydd",
+      "title": "Förbud mot björnhetsning och tuppfäktning på vardagar",
+      "statement": "Djurhetsning bör begränsas till särskilda marknadsdagar i stället för att störa hantverk och handel.",
+      "context": "Björnhetsning och tuppfäktning var populära folknöjen men kunde dra arbetare från verkstäder och skapa ordningsstörningar under arbetsveckan.",
+      "pro": "Att styra nöjena till marknadsdagar minskar frånvaro i arbetet och håller stadens ordning bättre.",
+      "con": "Ingrepp i folkliga skådespel möter motstånd både hos publiken och hos dem som lever på arrangemangen.",
+      "outcome": "Arenor och spelplatser fortsatte att verka under resten av seklet, men under stramare lokal uppsikt."
+    },
+    {
+      "id": "Q10",
+      "quick": true,
+      "category": "Allianser & Europa",
+      "title": "Offentlig allians med protestantiska furstar mot Spanien",
+      "statement": "Kronan bör söka aktivt förbund med tyska protestanter och Nederländerna för att dämma upp spanskt inflytande.",
+      "context": "Spanien var en stormakt med nära dynastiska band till den tidigare katolska regimen, vilket gjorde balansen mellan diplomati och konfrontation avgörande.",
+      "pro": "Protestantiska allianser skapar motvikt mot habsburgskt tryck och stärker trosfränders ställning i Europa.",
+      "con": "Öppen konfrontation med Spanien riskerar ett förödande krig som England saknar resurser för.",
+      "outcome": "Elisabet I valde i huvudsak en försiktig och pragmatisk balanspolitik gentemot Spanien under sina första regeringsår."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Valuta & Mynt",
+      "title": "Utmyntning av nytt silvermynt och indragning av underhaltig valuta",
+      "statement": "Kronan bör stoppa myntförsämringen och byta ut utspädda mynt mot silvermynt med fast halt.",
+      "context": "Flera decenniers myntförsämring hade drivit upp priserna och skadat förtroendet för den engelska valutan i både inrikes- och utrikeshandel.",
+      "pro": "Ett stabilt silvermynt återställer prisbilden, stärker handeln och höjer kronans anseende.",
+      "con": "En myntreform kräver stora förberedelser och kan kortsiktigt skapa förluster vid inlösen.",
+      "outcome": "Den stora myntreformen (Great Recoinage) genomfördes 1560–1561 och återställde förtroendet för den engelska valutan."
+    },
+    {
+      "id": "Q12",
+      "quick": false,
+      "category": "Religionsbrott & Ordning",
+      "title": "Skarpare straff mot hemliga katolska mässor",
+      "statement": "Privata gudstjänster som avviker från statskyrkans ordning bör beläggas med hårda böter och fängelse.",
+      "context": "Efter kyrkoskiftet blev frågan om hur hårt avvikande gudstjänster skulle beivras en vattendelare mellan kompromisslinje och hård kontroll.",
+      "pro": "Tydliga sanktioner motverkar parallella lojaliteter och upprätthåller den nya kyrkoordningen.",
+      "con": "Hårda straff mot samvetsfrågor föder bitterhet, hemlighetsmakeri och risk för politisk oro.",
+      "outcome": "Böter för utebliven kyrkogång (recusancy) ingick i regelverket, men tillämpningen varierade kraftigt över tid och plats."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Fattigvård & Ordning",
+      "title": "Skärpt förbud mot tiggeri och lösdriveri i marknadsstäder",
+      "statement": "Kommuner bör införa hårdare pass- och vistelsekrav för kringvandrande tiggare och daglönare.",
+      "context": "Ekonomisk omställning och fattigdom ledde till ökad rörlighet på vägarna, vilket städerna försökte hantera med kontroll och lokala regler.",
+      "pro": "Tydligare regler hjälper kommuner att skilja lokalt behövande från kringresande oro och brottslighet.",
+      "con": "Hårda förbud slår mot fattiga som saknar arbete och löser inte nödens orsaker.",
+      "outcome": "Lösdrivar- och fattiglagstiftningen skärptes vidare under Elisabet I:s regeringstid med en kombination av tvång och sockenstöd."
+    },
+    {
+      "id": "Q14",
+      "quick": true,
+      "category": "Dryck & Mått",
+      "title": "Standardiserad storlek och pris på ölkrus i värdshusen",
+      "statement": "Krögare bör använda krönta mått i tenn eller trä så att gästerna får full mängd öl för pengarna.",
+      "context": "Öl var en daglig dryck i hushållen, och fusk med mått och styrka var en återkommande källa till tvister i städernas värdshus.",
+      "pro": "Krönta mått ger förutsägbarhet för kunderna och stärker förtroendet för hederliga krögare.",
+      "con": "Detaljkrav på krus och kontroller kan tynga mindre värdshus och kräva tät tillsyn.",
+      "outcome": "Lokala marknads- och måttkontroller fortsatte att utövas av borgmästare, gillen och fredsdomare."
+    },
+    {
+      "id": "Q15",
+      "quick": false,
+      "category": "Liturgi & Gudstjänst",
+      "title": "Bevarad latinsk mässa i socknarna",
+      "statement": "Den katolska mässordningen och erkännandet av påvens andliga primat bör behållas för att undvika schism med kristenheten.",
+      "context": "Under Maria I hade den latinska mässan återinförts, och frågan om den skulle bevaras eller ersättas av engelsk liturgi stod i centrum 1559.",
+      "pro": "En gemensam liturgi bevarar kontinuiteten med kyrkans historia och underlättar relationerna till katolska furstar.",
+      "con": "En latinsk ordning stänger ute vanliga församlingsbor från att förstå bön och skrift på sitt eget språk.",
+      "outcome": "Act of Uniformity (1559) ersatte den latinska mässan med en reviderad engelsk Book of Common Prayer."
+    },
+    {
+      "id": "Q16",
+      "quick": false,
+      "category": "Gränssäkerhet & Försvar",
+      "title": "Gemensam gränspolis mot border reivers",
+      "statement": "Kronan bör finansiera permanenta garnisoner längs gränsen mot Skottland för att stoppa räder.",
+      "context": "Gränsbygderna i norr präglades av återkommande räder och blodshämnd mellan klaner och familjer, vilket försvårade både handel och kunglig kontroll.",
+      "pro": "Fasta garnisoner ger bättre avskräckning och skyddar byar och handelsvägar i norr.",
+      "con": "Dyra garnisoner är svåra att underhålla och kan inte ensamma lösa lokala lojalitetskonflikter.",
+      "outcome": "Gränsförsvaret förblev en kombination av lokala wardens, befästningar och kronans insatser fram till personalunionen 1603."
+    }
+  ]
+}
