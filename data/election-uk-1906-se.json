@@ -1,0 +1,316 @@
+{
+  "id": "uk-1906",
+  "title": "Parlamentsvalet i Storbritannien 1906 (Edvardianskt genombrott)",
+  "year": 1906,
+  "country": "Storbritannien",
+  "electionResults": {
+    "seatsTotal": 670,
+    "summary": "Efter tio år av konservativt styre och en djup spricka kring Joseph Chamberlains tullreform vann Liberalerna under Sir Henry Campbell-Bannerman en jordskredsseger i januari–februari 1906. Samtidigt fick Labour Representation Committee sitt parlamentariska genombrott, medan Irish Parliamentary Party behöll en avgörande roll i Westminster och lade grunden till de edvardianska välfärds- och författningsreformerna.",
+    "government": {
+      "type": "Liberal majoritetsregering med stöd från Labour och Irish Parliamentary Party",
+      "primeMinister": "Sir Henry Campbell-Bannerman",
+      "rulingParties": [
+        "Liberal Party"
+      ],
+      "supportParties": [
+        "Labour Representation Committee / Labour",
+        "Irish Parliamentary Party"
+      ],
+      "opposition": [
+        "Conservative & Unionist Party"
+      ]
+    }
+  },
+  "parties": [
+    {
+      "id": "liberals",
+      "name": "Liberal Party",
+      "shortName": "Liberalerna",
+      "color": "#FAA61A",
+      "seats": 399,
+      "seatChange": 130,
+      "votePercentage": 49.4,
+      "description": "Sir Henry Campbell-Bannermans breda koalition av frihandlare, nonkonformister och ny-liberaler. Försvarade frihandeln, ville bygga ut social trygghet, beskatta stora jordvärden och begränsa överhusets veto.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 1,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 2,
+        "Q6": -2,
+        "Q7": 2,
+        "Q8": 2,
+        "Q9": 2,
+        "Q10": 1,
+        "Q11": 1,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": -1,
+        "Q15": 2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "conservatives",
+      "name": "Conservative & Unionist Party",
+      "shortName": "Tories",
+      "color": "#0087DC",
+      "seats": 156,
+      "seatChange": -246,
+      "votePercentage": 43.4,
+      "description": "Balfours och Chamberlains parti, splittrat mellan tullreformatorer och frihandelskonservativa. Betonade imperiets försvar, egendomsrätt, kyrkliga skolor och motstånd mot irländsk Home Rule.",
+      "answers": {
+        "Q1": -2,
+        "Q2": -2,
+        "Q3": -1,
+        "Q4": 1,
+        "Q5": -2,
+        "Q6": 2,
+        "Q7": -2,
+        "Q8": 0,
+        "Q9": -2,
+        "Q10": -2,
+        "Q11": 0,
+        "Q12": -2,
+        "Q13": -1,
+        "Q14": 1,
+        "Q15": 1,
+        "Q16": -1
+      }
+    },
+    {
+      "id": "labour",
+      "name": "Labour Representation Committee / Labour",
+      "shortName": "Labour",
+      "color": "#E4003B",
+      "seats": 29,
+      "seatChange": 29,
+      "votePercentage": 5.3,
+      "description": "Fackföreningsstödd arbetarrepresentation under Keir Hardie och Ramsay MacDonald. Krävde strejk- och skadeståndsfrihet, statliga pensioner, skolmåltider, arbetslöshetsförsäkring och hårdare beskattning av kapital.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 2,
+        "Q6": -2,
+        "Q7": 2,
+        "Q8": 2,
+        "Q9": 1,
+        "Q10": 2,
+        "Q11": 1,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": -2,
+        "Q15": 2,
+        "Q16": 2
+      }
+    },
+    {
+      "id": "ipp",
+      "name": "Irish Parliamentary Party",
+      "shortName": "Irländarna",
+      "color": "#169B62",
+      "seats": 83,
+      "seatChange": 1,
+      "votePercentage": 1.9,
+      "description": "John Redmonds nationalistiska block. Drev Home Rule för Irland, jordreformer för arrendatorer och stödde liberala reform- och frihandelslinjer i Westminster.",
+      "answers": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 1,
+        "Q4": 0,
+        "Q5": 2,
+        "Q6": -1,
+        "Q7": 1,
+        "Q8": 1,
+        "Q9": 2,
+        "Q10": 1,
+        "Q11": 0,
+        "Q12": 1,
+        "Q13": 1,
+        "Q14": 0,
+        "Q15": 0,
+        "Q16": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "quick": true,
+      "category": "Handel & Tullar",
+      "title": "Bevarad frihandel framför Tariff Reform",
+      "statement": "Storbritannien bör behålla tullfri import av livsmedel och råvaror i stället för att införa imperietullar.",
+      "context": "Frågan om skyddstullar och imperiepreferenser splittrade Tories och blev den mest avgörande vattendelaren i 1906 års valrörelse.",
+      "pro": "Låga priser på mat och råvaror skyddar arbetarhushållen och bevarar Storbritanniens roll som världshandelns nav.",
+      "con": "Utan tullskydd pressas inhemskt jordbruk och industri, samtidigt som imperiet saknar gemensamma handelsband.",
+      "outcome": "Frihandeln bevarades under den liberala regeringen och tullreformen föll i valet."
+    },
+    {
+      "id": "Q2",
+      "quick": true,
+      "category": "Arbetsrätt & Fack",
+      "title": "Återställd strejk- och skadeståndsfrihet för fackförbund",
+      "statement": "Lagstiftningen bör upphäva Taff Vale-domen så att fackföreningar inte kan stämmas i konkurs vid strejker.",
+      "context": "Domstolsutslaget i Taff Vale-målet (1901) hade gjort fackförbund ekonomiskt ansvariga för strejkskador och mobiliserat arbetarrörelsen.",
+      "pro": "Återställer fackföreningarnas förmåga att förhandla och skyddar kollektiva stridsåtgärder.",
+      "con": "Kan upplevas som ett privilegium som gör det svårare för företag att få ersättning vid olagliga blockader.",
+      "outcome": "Trade Disputes Act 1906 återställde fackföreningarnas skadeståndsskydd vid arbetskonflikter."
+    },
+    {
+      "id": "Q3",
+      "quick": true,
+      "category": "Välfärd & Pensioner",
+      "title": "Statliga ålderspensioner skattefinansierade",
+      "statement": "Personer över 70 år med låga inkomster bör få en fast statlig pension utan krav på eget sparande.",
+      "context": "Äldre utan familjestöd var kraftigt överrepresenterade i fattighusen, och kravet på en statlig pension växte sig starkt kring sekelskiftet.",
+      "pro": "Ger äldre en värdig grundtrygghet och minskar beroendet av fattigvården.",
+      "con": "Skapar nya fasta statsutgifter som kräver höjda skatter eller omprioriteringar.",
+      "outcome": "Old Age Pensions Act 1908 införde behovsprövade statliga pensioner från 70 års ålder."
+    },
+    {
+      "id": "Q4",
+      "quick": true,
+      "category": "Stadsrum & Belysning",
+      "title": "Elektrisk gatubelysning framför gaslyktor i innerstäderna",
+      "statement": "Kommuner bör byta ut äldre gaslyktor mot elektriska gatlampor längs huvudstråk och stationer.",
+      "context": "Övergången från gas till el pågick i brittiska storstäder och påverkade både kvällstrafik, butiksliv och kommunala elverk.",
+      "pro": "Starkare och jämnare belysning förbättrar tryggheten och moderniserar stadskärnorna.",
+      "con": "Höga anläggningskostnader och risk för driftavbrott gör att gaslyktor fortfarande har praktiska fördelar.",
+      "outcome": "Elektrisk gatubelysning byggdes ut successivt under 1900-talets första decennier, parallellt med gasnäten i många sidogator."
+    },
+    {
+      "id": "Q5",
+      "quick": true,
+      "category": "Författning & Lords",
+      "title": "Begränsning av House of Lords veto i budgetfrågor",
+      "statement": "Överhuset bör inte kunna stoppa eller ändra finanslagar som antagits av Underhuset.",
+      "context": "Spänningen mellan det folkvalda Underhuset och det ärftliga överhuset skärptes under 1906 års reformarbete.",
+      "pro": "Säkrar att finans- och skattepolitik avgörs av folkets valda representanter.",
+      "con": "Försvagar den konstitutionella bromsen mot förhastade eller radikala lagförslag.",
+      "outcome": "Konflikten kulminerade i budgetkrisen 1909 och Parliament Act 1911 som begränsade överhusets veto."
+    },
+    {
+      "id": "Q6",
+      "quick": false,
+      "category": "Imperium & Arbetskraft",
+      "title": "Tidsbegränsade arbetskontrakt i Sydafrikas gruvor",
+      "statement": "Storbritannien bör tillåta tidsbegränsade arbetskontrakt för utländska gruvarbetare i Sydafrika när lokalt arbetskraftsutbud saknas.",
+      "context": "Efter boerkriget användes kontrakterad kinesisk arbetskraft i Witwatersrands guldgruvor, vilket väckte skarpa moraliska och ekonomiska strider i London.",
+      "pro": "Håller igång gruvproduktionen, stärker imperiets exportintäkter och ger tydliga villkor för utländsk arbetskraft.",
+      "con": "Kritiker beskrev systemet som tvångsarbete och menade att det pressade ner löner och arbetsvillkor.",
+      "outcome": "Nyrekryteringen av kinesiska gruvarbetare stoppades av den liberala regeringen och avtalen avvecklades gradvis."
+    },
+    {
+      "id": "Q7",
+      "quick": false,
+      "category": "Skatter & Kapital",
+      "title": "Höjd inkomstskatt på unearned income (kapital och arrenden)",
+      "statement": "Kapitalinkomster bör beskattas hårdare än arbetslöner.",
+      "context": "Debatten om skattesystemets rättvisa ställde löntagares beskattning mot förmögenheter från mark, räntor och aktier.",
+      "pro": "Ökar skatteförmågan i systemet och finansierar sociala reformer utan att straffa arbete.",
+      "con": "Kan hämma investeringar, kapitalbildning och långsiktigt jordbruks- och företagsägande.",
+      "outcome": "Differentierad inkomstskatt och högre skatter på höga inkomster slog igenom i den edvardianska finanspolitiken."
+    },
+    {
+      "id": "Q8",
+      "quick": true,
+      "category": "Kultur & Bibliotek",
+      "title": "Kommunala läsrum och kvällsöppna bibliotek",
+      "statement": "Stadsfullmäktige bör hålla bibliotek öppna till klockan 22 för arbetare och kontorister.",
+      "context": "I det edvardianska London – där kvällstidningar och följetonger som Sherlock Holmes i The Strand Magazine lockade breda läsare – blev kvällsöppna läsrum en viktig folkbildningsfråga.",
+      "pro": "Ger arbetare och tjänstemän tillgång till böcker, dagspress och bildning efter arbetsdagens slut.",
+      "con": "Ökade personalkostnader och uppvärmning belastar hårt pressade kommunala budgetar.",
+      "outcome": "Flera större stadsbibliotek utökade kvällsöppettiderna, även om finansieringen förblev ojämn mellan kommuner."
+    },
+    {
+      "id": "Q9",
+      "quick": false,
+      "category": "Union & Irland",
+      "title": "Förnyad satsning på irländskt självstyre (Home Rule)",
+      "statement": "Regeringen bör lägga fram en ny lag om ett parlament i Dublin.",
+      "context": "Irländskt självstyre var en central fråga för Irish Parliamentary Party och en ständig stötesten för unionisterna.",
+      "pro": "Minskar den parlamentariska låsningen i Westminster och ger Irland större ansvar för sin egen utveckling.",
+      "con": "Riskerar att försvaga unionen och väcker starkt motstånd hos unionister i Ulster.",
+      "outcome": "Den liberala regeringen prioriterade först andra reformer innan Government of Ireland Act 1914 drevs igenom."
+    },
+    {
+      "id": "Q10",
+      "quick": false,
+      "category": "Försvar & Flotta",
+      "title": "Mindre flottprogram än Tysklands upptrappning",
+      "statement": "Storbritannien bör bromsa byggandet av nya Dreadnought-slagskepp för att hålla nere skatterna.",
+      "context": "Kapprustningen till sjöss ställde ekonomisk sparsamhet och liberal internationalism mot krav på oinskränkt sjöherravälde.",
+      "pro": "Frigör medel till sociala reformer och dämpar den europeiska kapprustningsspiralen.",
+      "con": "Riskerar att urholka Royal Navys marginaler om Tyskland fortsätter sin flottutbyggnad.",
+      "outcome": "Efter diplomatiska försök till begränsning valde regeringen ändå att upprätthålla ett omfattande Dreadnought-program."
+    },
+    {
+      "id": "Q11",
+      "quick": false,
+      "category": "Kollektivtrafik & Hälsa",
+      "title": "Gemensam rökförbudszon i tunnelbanans vagnar",
+      "statement": "Bolagen bör reservera minst hälften av vagnarna för rökfria resenärer under rusningstid.",
+      "context": "Elektrifieringen av tunnelbanan gjorde resorna snabbare men förstärkte konflikten mellan rökare och övriga pendlare i trånga vagnar.",
+      "pro": "Bättre luftkvalitet och tydligare valmöjligheter för resenärer i rusningstrafik.",
+      "con": "Svårare att övervaka i fullsatta tåg och kan uppfattas som onödig detaljreglering.",
+      "outcome": "Rökfria kupéer och zoner blev gradvis standard i takt med att järnvägs- och tunnelbanenäten moderniserades."
+    },
+    {
+      "id": "Q12",
+      "quick": false,
+      "category": "Rösträtt & Egendom",
+      "title": "Avskaffande av pluralrösträtt för fastighetsägare",
+      "statement": "En väljare bör bara få rösta i en valkrets oavsett hur många fastigheter han äger.",
+      "context": "Möjligheten att rösta i flera valkretsar genom egendom gav välbeställda män extra politisk tyngd.",
+      "pro": "Gör rösträtten mer jämlik och minskar förmögenhetsbaserad överrepresentation.",
+      "con": "Bryter mot principen att egendomsägare med intressen i flera distrikt ska ha röst där.",
+      "outcome": "Pluralrösträtten avskaffades i huvudsak först genom Representation of the People Act 1918."
+    },
+    {
+      "id": "Q13",
+      "quick": false,
+      "category": "Trygghet & Försäkring",
+      "title": "Statsunderstödd arbetslöshetsförsäkring i nyckelbranscher",
+      "statement": "Staten bör medfinansiera kassor mot ofrivillig arbetslöshet.",
+      "context": "Konjunktursvängningar i varv, bygg och verkstad slog hårt mot hushåll utan sparade buffertar.",
+      "pro": "Stabiliserar köpkraften och ger arbetare ett skyddsnät vid ofrivillig arbetslöshet.",
+      "con": "Skapar nya statsfinansiella åtaganden och risk för moralisk hazard vid svag tillsyn.",
+      "outcome": "National Insurance Act 1911 införde obligatorisk arbetslöshets- och sjukförsäkring i utvalda branscher."
+    },
+    {
+      "id": "Q14",
+      "quick": false,
+      "category": "Press & Reklam",
+      "title": "Fri annonsering för hälsopreparat i pressen",
+      "statement": "Tidningar bör få publicera annonser för patentmediciner och hälsokurer utan förhandsgranskning från statliga myndigheter.",
+      "context": "Annonsintäkter från patentmediciner var en viktig inkomstkälla för tidningar, samtidigt som läkare och nykterhetsförespråkare varnade för vilseledande kurer.",
+      "pro": "Värnar pressfriheten, undviker statlig censur och håller nere tidningarnas försäljningspris.",
+      "con": "Öppnar för oseriösa hälsopåståenden och beroendeframkallande preparat riktade mot sårbara grupper.",
+      "outcome": "Annonsregleringen förblev i huvudsak självreglerad under 1906 års parlament, med skärpta krav först senare under 1900-talet."
+    },
+    {
+      "id": "Q15",
+      "quick": true,
+      "category": "Cykel & Stationer",
+      "title": "Avgiftsfri cykelfil och parkeringsställ vid järnvägsstationer",
+      "statement": "Kommuner bör anlägga säkra cykelställ och enklare banor vid större pendelstationer.",
+      "context": "Cykeln hade blivit ett vardagsfordon för både pendlare och bud, men saknade ofta ordnad uppställning vid stationerna.",
+      "pro": "Underlättar arbetsresor, minskar trängsel vid entréer och uppmuntrar aktiv transport.",
+      "con": "Tar värdefull mark vid stationerna och kräver tillsyn mot stölder och skadegörelse.",
+      "outcome": "Cykelförvaring och enklare banor byggdes ut successivt i kommunal och järnvägsanknuten planering."
+    },
+    {
+      "id": "Q16",
+      "quick": true,
+      "category": "Telekom & Stat",
+      "title": "Förstatligande av telefonnätet vid löptidsutgång",
+      "statement": "Staten bör ta över lokala telefonbolag för att sänka abonnemangspriser.",
+      "context": "Telefoni höll på att bli kritisk infrastruktur för näringsliv och myndigheter, vilket väckte frågan om statligt ägande likt postverket.",
+      "pro": "Ger enhetligare taxa, bättre sammankoppling mellan städer och långsiktig infrastrukturplanering.",
+      "con": "Medför stora inlösenkostnader och risk för långsammare teknisk förnyelse under statlig drift.",
+      "outcome": "General Post Office tog över National Telephone Companys nät 1912 efter fleråriga förhandlingar."
+    }
+  ]
+}
