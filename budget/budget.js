@@ -7,16 +7,6 @@ let simState = null;
 let selectedFocusId = null;
 let yearLog = [];
 
-// Intern hjälpfunktion: JSON-data lagrar historiskt missnöje/friktion (0–100).
-// I UI och spelmekanik vänder vi till nöjdhet/stöd (0–100, där 100 = fullt stöd och 0 = kris).
-function frictionToSatisfaction(val) {
-  return clamp(Math.round(100 - (val ?? 50)), 0, 100);
-}
-
-function satisfactionToFriction(val) {
-  return clamp(Math.round(100 - (val ?? 50)), 0, 100);
-}
-
 document.addEventListener("DOMContentLoaded", async () => {
   const headerTitle = document.getElementById("header-title");
   if (headerTitle) {
@@ -370,9 +360,9 @@ function beginMandate() {
     baseInterestRate: init.baseInterestRate,
     marketConfidence: init.marketConfidence,
     moods: {
-      popular: frictionToSatisfaction(init.moods.popular),
-      middle: frictionToSatisfaction(init.moods.middle),
-      elite: frictionToSatisfaction(init.moods.elite)
+      popular: clamp(Math.round(init.moods.popular), 0, 100),
+      middle: clamp(Math.round(init.moods.middle), 0, 100),
+      elite: clamp(Math.round(init.moods.elite), 0, 100)
     },
     revenues: currentScenario.revenues.map(r => ({
       ...r,
@@ -485,7 +475,7 @@ function resetAllSliders() {
   updateLivePreview();
 }
 
-// --- BERÄKNINGSMOTOR (0–100 NÖJDHET / STÖD) ---
+// --- BERÄKNINGSMOTOR (0–100 NÖJDHET / STÖD DIREKT I JSON & MOTOR) ---
 function calculateYearProjection(state) {
   const ev = state.activeEvent?.effects || {};
   const effectiveEconomyBase = state.economyBase * (1 + (ev.economyBaseMod || 0));
@@ -497,11 +487,11 @@ function calculateYearProjection(state) {
   let taxBaseDragNextYear = 0;
   let worsenedSparks = 0;
 
-  // Positiva värden i moodDelta = ökad nöjdhet; negativa = lägre nöjdhet
+  // Positiva värden = ökad nöjdhet; negativa = lägre nöjdhet
   let moodDelta = {
-    popular: -(ev.popularMood || 0),
-    middle: -(ev.middleMood || 0),
-    elite: -(ev.eliteMood || 0)
+    popular: ev.popularMood || 0,
+    middle: ev.middleMood || 0,
+    elite: ev.eliteMood || 0
   };
 
   let directBudgetDelta = 0;
@@ -574,9 +564,9 @@ function calculateYearProjection(state) {
     }
 
     if (rev.moodImpact) {
-      moodDelta.popular -= deltaFromEntry * 220 * (rev.moodImpact.popular || 0);
-      moodDelta.middle -= deltaFromEntry * 220 * (rev.moodImpact.middle || 0);
-      moodDelta.elite -= deltaFromEntry * 220 * (rev.moodImpact.elite || 0);
+      moodDelta.popular += deltaFromEntry * 220 * (rev.moodImpact.popular || 0);
+      moodDelta.middle += deltaFromEntry * 220 * (rev.moodImpact.middle || 0);
+      moodDelta.elite += deltaFromEntry * 220 * (rev.moodImpact.elite || 0);
     }
 
     return { id: rev.id, name: rev.name, rate: rev.rate, amount };
@@ -1097,10 +1087,8 @@ function showEndSummary(reason) {
   const titleEl = document.getElementById("summary-title");
   const leadEl = document.getElementById("summary-lead");
   const survivalBtn = document.getElementById("survival-btn");
-  const retryBtn = document.getElementById("retry-checkpoint-btn");
 
   survivalBtn.style.display = "none";
-  if (retryBtn) retryBtn.style.display = "none";
 
   const outcomes = currentScenario.crisisOutcomes || {
     bankruptcy: {
@@ -1164,7 +1152,7 @@ function renderFocusEvaluation() {
   let verdictText = "";
   let achieved = false;
 
-  const startPopularSat = frictionToSatisfaction(init.moods.popular);
+  const startPopularSat = init.moods.popular;
 
   if (focusObj.metric === "debt") {
     achieved = endDebtRatio <= startDebtRatio - 4 && simState.marketConfidence >= 52;
@@ -1197,7 +1185,7 @@ function renderClassesVerdict() {
 
   list.innerHTML = "";
   ["popular", "middle", "elite"].forEach(key => {
-    const startVal = frictionToSatisfaction(initMoods[key]);
+    const startVal = initMoods[key];
     const endVal = simState.moods[key];
     const diff = endVal - startVal;
     const info = getMoodFaceAndStatus(endVal);
